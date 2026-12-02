@@ -507,6 +507,7 @@ function renderAuth() {
   $("#btnPw").hidden = !(user && !user.isAnonymous && (user.providerData || []).some(p => p.providerId === "password"));
   if (!$("#btnScan").disabled) $("#adminNote").textContent = canUp() ? (settings ? (driveTok ? "Đã kết nối Drive" + (driveWho && driveWho.email ? " (" + driveWho.email + ")" : "") + (settings.lastScan ? " · quét lần cuối " + new Date(settings.lastScan).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "") + "." : "Drive sẽ tự kết nối lại khi bấm Quét hoặc Tải lên.") : "Chưa có cây thư mục: bấm Khởi tạo.") : "";
   $("#btnInit").hidden = !!settings || !isAdmin;
+  renderPNW();
   void g;
 }
 function currentCatKey() {
@@ -4077,3 +4078,75 @@ onAuthStateChanged(auth, async u => {
   if (!loaded.tree) { await loadSettings(); await loadTree(); }
   await afterAuth();
 });
+
+/* ===== Phúc Nguyên Work trong PND (02/12/2026) =====
+   Đọc thẳng dữ liệu PNW trên cùng Firestore (pnw/meta, pnw/meta/events, pnw/meta/tasks — quy tắc cho đọc công khai).
+   Chỉ quản trị thấy khung này; sửa lịch vẫn làm trong PNW (nút Mở → toàn màn hình). */
+const PNW_SES = { 1: "Sáng", 2: "Chiều", 3: "Tối" }, PNW_DOW = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+let pnwData = null, pnwAt = 0, pnwBusy = null;
+const pnwIso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const pnwAdd = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return pnwIso(d); };
+function pnwDay(s) {
+  if (s === pnwAdd(0)) return "Hôm nay";
+  if (s === pnwAdd(1)) return "Ngày mai";
+  const [y, m, d] = s.split("-").map(Number), dt = new Date(y, m - 1, d);
+  return PNW_DOW[dt.getDay()] + " " + String(d).padStart(2, "0") + "/" + String(m).padStart(2, "0");
+}
+function pnwTime(e) {
+  if (e.mode === "session") return PNW_SES[e.session] || "";
+  if (e.mode === "allday") return "Cả ngày";
+  if (e.mode === "deadline") return "Hạn";
+  return (e.start || "") + (e.end ? "–" + e.end : "");
+}
+const pnwKey = e => e.date + (e.mode === "time" ? (e.start || "99") : e.mode === "session" ? ["", "08", "14", "18"][e.session] || "99" : e.mode === "allday" ? "07" : "00");
+async function pnwLoad() {
+  const from = pnwAdd(0), to = pnwAdd(7);
+  const [meta, evs, tks] = await Promise.all([
+    getDoc(doc(db, "pnw", "meta")),
+    getDocs(query(collection(db, "pnw", "meta", "events"), where("date", ">=", from), where("date", "<=", to))),
+    getDocs(collection(db, "pnw", "meta", "tasks"))
+  ]);
+  const cats = {}; ((meta.exists() && meta.data().categories) || []).forEach(c => cats[c.id] = c);
+  const events = evs.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => pnwKey(a) < pnwKey(b) ? -1 : 1);
+  const lim = pnwAdd(14);
+  const tasks = tks.docs.map(d => d.data()).filter(t => t.han && !t.ngayHT && !t.ketThuc && t.han <= lim).sort((a, b) => a.han < b.han ? -1 : 1);
+  return { cats, events, tasks };
+}
+async function renderPNW(force) {
+  const box = $("#pnwBox"); if (!box) return;
+  box.hidden = !isAdmin; if (!isAdmin) return;
+  const body = $("#pnwBody");
+  if (force || !pnwData || Date.now() - pnwAt > 5 * 60e3) {
+    if (!pnwData) body.innerHTML = `<p class="muted">Đang tải lịch…</p>`;
+    try { pnwData = await (pnwBusy = pnwBusy || pnwLoad()); pnwAt = Date.now(); }
+    catch (x) { body.innerHTML = `<p class="err">Chưa đọc được lịch PNW: ${esc(x.message)}</p>`; return; }
+    finally { pnwBusy = null; }
+  }
+  const { cats, events, tasks } = pnwData, today = pnwAdd(0);
+  const evMax = 10, ev = events.slice(0, evMax);
+  let last = "", h = `<div class="pnw-sub">7 NGÀY TỚI</div>`;
+  if (!ev.length) h += `<p class="muted">Không có lịch trong 7 ngày tới.</p>`;
+  ev.forEach(e => {
+    if (e.date !== last) { h += `<div class="pnw-day${e.date === today ? " today" : ""}">${pnwDay(e.date)}</div>`; last = e.date; }
+    const c = cats[e.category] || {}, col = /^#[0-9a-fA-F]{3,8}$/.test(c.color || "") ? c.color : "var(--navy)";
+    h += `<div class="pnw-ev" style="--c:${col}"><span class="pnw-t">${esc(pnwTime(e))}</span><span class="pnw-n"><b>${esc(e.title || "")}</b>${c.name ? `<small>${esc(c.name)}${e.location ? " · " + esc(e.location) : ""}</small>` : ""}</span></div>`;
+  });
+  if (events.length > evMax) h += `<p class="muted">… và ${events.length - evMax} việc nữa — bấm ⛶ Mở để xem đủ.</p>`;
+  h += `<div class="pnw-sub">VIỆC ĐẾN HẠN (14 NGÀY)</div>`;
+  if (!tasks.length) h += `<p class="muted">Không có việc đến hạn.</p>`;
+  tasks.slice(0, 6).forEach(t => {
+    const over = t.han < today, name = t.ten || ((t.hp || "") + (t.lop ? " – " + t.lop : "")) || "Đầu việc";
+    h += `<div class="pnw-task${over ? " over" : ""}"><span>${esc(name)}</span><b>${over ? "Quá hạn " : ""}${pnwDay(t.han)}</b></div>`;
+  });
+  if (tasks.length > 6) h += `<p class="muted">… và ${tasks.length - 6} việc nữa.</p>`;
+  body.innerHTML = h;
+}
+function pnwOpenFull() {
+  const url = (CFG.LINKS || {}).pnw; if (!url) return;
+  const f = $("#pnwFrame"); if (!f.src) f.src = url;
+  $("#pnwTab").href = url; $("#pnwFull").hidden = false; document.body.style.overflow = "hidden";
+}
+function pnwCloseFull() { $("#pnwFull").hidden = true; document.body.style.overflow = ""; renderPNW(true); }
+$("#pnwOpen").onclick = pnwOpenFull;
+$("#pnwClose").onclick = pnwCloseFull;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pnwFull").hidden) pnwCloseFull(); });

@@ -687,3 +687,23 @@ body.ai-open .ai-fab{display:none}
 .w-table-actions{margin-top:8px;padding-top:8px;border-top:1px solid #cbd5e1}
 .w-column-edge,.w-column-edge *{cursor:col-resize}
 @media(max-width:700px){.ribbon:has(.w-table-menu:not([hidden])){max-height:none;overflow:visible}}
+
+/* Phúc Nguyên Work trong PND */
+.pnw-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pnw-title .linkish{font-size:12.5px;font-weight:700}
+.pnw-body{font-size:13px}
+.pnw-sub{font:700 11.5px/1.2 var(--sans);color:#64748b;letter-spacing:.04em;margin:12px 0 6px}
+.pnw-sub:first-child{margin-top:0}
+.pnw-day{font-weight:700;color:var(--navy);margin:8px 0 4px}
+.pnw-day.today{color:#b3261e}
+.pnw-ev{display:flex;gap:8px;padding:4px 0 4px 8px;border-left:3px solid var(--c);margin-bottom:4px}
+.pnw-t{flex:0 0 62px;color:#475569;font-variant-numeric:tabular-nums}
+.pnw-n{min-width:0}.pnw-n b{font-weight:600;display:block}.pnw-n small{color:#64748b}
+.pnw-task{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line-2)}
+.pnw-task b{white-space:nowrap;font-weight:600;color:var(--navy)}
+.pnw-task.over b{color:#b3261e}
+.pnw-full{position:fixed;inset:0;z-index:900;background:#fff;display:flex;flex-direction:column}
+.pnw-full[hidden]{display:none}
+.pnw-full-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--navy);color:#fff}
+.pnw-full-bar .btn{background:#fff}
+.pnw-full iframe{flex:1;width:100%;border:0}

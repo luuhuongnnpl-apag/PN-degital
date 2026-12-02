@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/pnd.css?v=20261114-table">
+<link rel="stylesheet" href="./assets/pnd.css?v=20261202-pnw">
 </head>
 <body>
 <header class="top">
@@ -56,6 +56,10 @@
   </div>
 
   <aside class="side-extra" id="toolsCol" aria-label="Tổng quan và công cụ">
+    <section class="sbox pnw-box" id="pnwBox" hidden>
+      <h3 class="sbox-title pnw-title"><span>LỊCH CÔNG TÁC · PN WORK</span><button type="button" class="linkish" id="pnwOpen" title="Mở Phúc Nguyên Work toàn màn hình">⛶ Mở</button></h3>
+      <div id="pnwBody" class="pnw-body"></div>
+    </section>
     <section class="sbox">
       <h3 class="sbox-title">TỔNG QUAN KHO TÀI LIỆU</h3>
       <dl id="stats" class="stats"></dl>
@@ -281,10 +285,15 @@
     <div class="dlg-act"><button type="button" class="btn" id="mvNew">＋ Thư mục mới ở đây</button><span style="flex:1"></span><button type="button" class="btn" data-close>Hủy</button><button type="button" class="btn primary" id="mvGo" disabled>Chuyển vào đây</button></div>
   </div>
 </dialog>
+<!-- Phúc Nguyên Work mở toàn màn hình ngay trong PND (cùng Firebase, cùng tài khoản) -->
+<div class="pnw-full" id="pnwFull" hidden role="dialog" aria-label="Phúc Nguyên Work">
+  <div class="pnw-full-bar"><b>PHÚC NGUYÊN WORK</b><span style="flex:1"></span><a class="btn sm" id="pnwTab" target="_blank" rel="noopener">↗ Mở thẻ mới</a><button type="button" class="btn sm" id="pnwClose">× Đóng</button></div>
+  <iframe id="pnwFrame" title="Phúc Nguyên Work"></iframe>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script src="./config.js?v=20261112b"></script>
-<script type="module" src="./assets/pnd.js?v=20261114-table"></script>
+<script type="module" src="./assets/pnd.js?v=20261202-pnw"></script>
 </body>
 </html>
