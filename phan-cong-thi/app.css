@@ -93,3 +93,19 @@ details.past{margin-top:16px}details.past summary{cursor:pointer;font-weight:700
   .day-table td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
   .tl-row{grid-template-columns:86px 1fr}.wr-c{grid-template-columns:1fr}
 }
+
+/* Đánh dấu, coi hộ, ghi chú */
+.c-who .w-done{border-color:var(--hoi);color:var(--hoi);font-weight:700}
+.c-who .w-me.w-done{background:var(--hoi);border-color:var(--hoi);color:#fff}
+.c-who s{opacity:.7}.c-who i{font-style:normal;font-size:10.5px;opacity:.85}
+.c-memo{margin-top:4px;font-size:11.5px;color:#7a4b00;background:#fff7e6;border-radius:4px;padding:2px 6px}
+.okb{color:var(--hoi);font-weight:700;font-size:12px;white-space:nowrap}
+.ed{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:5px;padding:6px 9px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:6px;font-size:12.5px}
+.ed-chk{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--hoi);cursor:pointer}
+.ed-chk input{width:17px;height:17px}
+.ed-sel{display:flex;align-items:center;gap:5px;color:var(--muted)}
+.ed-sel select{padding:3px 5px;border:1px solid #cbd5e1;border-radius:5px;max-width:190px}
+.ed input[type=text]{flex:1 1 180px;min-width:140px;padding:4px 7px;border:1px solid #cbd5e1;border-radius:5px}
+.ed-st{font-size:11.5px;color:var(--muted)}.ed-st.ok{color:var(--hoi)}.ed-st.bad{color:var(--red)}
+.ed-sub{border-style:solid;border-color:var(--hoi);color:var(--hoi)}
+.hint{flex:1 1 260px;align-self:center}

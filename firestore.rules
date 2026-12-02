@@ -102,5 +102,25 @@ service cloud.firestore {
       allow create: if signedIn();
       allow read, delete: if isAdmin();
     }
+      // ===== Phân công thi (02/12/2026) — công khai: ai cũng xem; ghi đánh dấu/ghi chú cần đăng nhập ẩn danh =====
+    match /pct_note/{id} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['done', 'thay', 'note', 'by', 't'])
+        && request.resource.data.done is bool
+        && request.resource.data.thay is string && request.resource.data.thay.size() <= 60
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.by is string && request.resource.data.by.size() <= 60
+        && request.resource.data.t == request.time;
+      allow delete: if isAdmin();
+    }
+    match /pct_log/{id} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['k', 'done', 'thay', 'note', 'by', 't'])
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.t == request.time;
+      allow update, delete: if isAdmin();
+    }
   }
 }

@@ -6,7 +6,7 @@
 <title>Phân công thi · Tổ Lý luận NN&amp;PL – Kỹ năng</title>
 <meta name="description" content="Lịch ra đề, coi thi, hỏi thi, chấm thi của Tổ Lý luận Nhà nước và pháp luật – Kỹ năng, Khoa Luật.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="./app.css?v=20261202a">
+<link rel="stylesheet" href="./app.css?v=20261202b">
 </head>
 <body>
 <header class="top">
@@ -48,6 +48,7 @@
   <section id="p-toi" class="panel" hidden>
     <div class="filters">
       <label>Tôi là<select id="meSel"></select></label>
+      <span class="muted hint">Đánh dấu ✓, nhờ coi hộ, ghi chú ngay dưới mỗi việc của mình — tự lưu, mọi người cùng thấy.</span>
       <button type="button" class="btn primary" id="icsBtn">⬇ Tải lịch về điện thoại / Google Calendar (.ics)</button>
     </div>
     <div id="meBody"></div>
@@ -69,6 +70,9 @@
 </main>
 <footer class="foot">Phúc Nguyên · Phân công thi — công khai để mọi thành viên cùng theo dõi. Dữ liệu cập nhật: <span id="updated"></span></footer>
 <div class="toast" id="toast" hidden></div>
-<script src="./app.js?v=20261202a"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="./app.js?v=20261202c"></script>
 </body>
 </html>

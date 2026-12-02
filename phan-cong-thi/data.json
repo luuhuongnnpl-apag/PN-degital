@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T20:11",
+ "updated": "2026-12-02T21:24",
  "rules": {
   "hanDe": 7,
   "nhapDiem": 10
@@ -799,7 +799,7 @@
    ],
    "date": "2026-11-30",
    "note": "Hạn nộp đề",
-   "id": "r001"
+   "id": "2b7a39ce06"
   },
   {
    "type": "phuckhao",
@@ -810,7 +810,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r002"
+   "id": "763f8ad062"
   },
   {
    "type": "hoithi",
@@ -823,7 +823,7 @@
    "time": "08:00",
    "lop": "2505LHOA",
    "note": "Hỏi thi và chấm vấn đáp",
-   "id": "r003"
+   "id": "08a9ea01db"
   },
   {
    "type": "hoithi",
@@ -836,7 +836,7 @@
    "time": "08:00",
    "lop": "2505LHOB",
    "note": "Hỏi thi và chấm vấn đáp",
-   "id": "r004"
+   "id": "ae6715bcb7"
   },
   {
    "type": "hoithi",
@@ -849,7 +849,7 @@
    "time": "08:00",
    "lop": "2505LHOC",
    "note": "Hỏi thi và chấm vấn đáp",
-   "id": "r005"
+   "id": "e1e52b3d88"
   },
   {
    "type": "hoithi",
@@ -862,7 +862,7 @@
    "time": "08:00",
    "lop": "2505LHOD",
    "note": "Hỏi thi và chấm vấn đáp",
-   "id": "r006"
+   "id": "f0a27b6644"
   },
   {
    "type": "hoithi",
@@ -875,7 +875,7 @@
    "time": "08:00",
    "lop": "2505TTRA",
    "note": "Hỏi thi và chấm vấn đáp",
-   "id": "r007"
+   "id": "e99b3a8509"
   },
   {
    "type": "rade",
@@ -885,7 +885,7 @@
    ],
    "date": "2026-11-27",
    "note": "Hạn nộp đề",
-   "id": "r008"
+   "id": "88bbf5de0c"
   },
   {
    "type": "phuckhao",
@@ -896,7 +896,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r009"
+   "id": "ac3a252195"
   },
   {
    "type": "cham",
@@ -908,7 +908,7 @@
    ],
    "date": "2027-01-07",
    "note": "Chấm thi 01/01/2027 – 07/01/2027",
-   "id": "r010",
+   "id": "a6bfe0c6b0",
    "from": "2027-01-01"
   },
   {
@@ -919,7 +919,7 @@
    ],
    "date": "2026-12-21",
    "note": "Hạn nộp đề",
-   "id": "r011"
+   "id": "e6d1b4ce87"
   },
   {
    "type": "coithi",
@@ -937,7 +937,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r012"
+   "id": "da872c462d"
   },
   {
    "type": "coithi",
@@ -955,7 +955,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r013"
+   "id": "6e646359da"
   },
   {
    "type": "coithi",
@@ -973,7 +973,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r014"
+   "id": "8f52035988"
   },
   {
    "type": "coithi",
@@ -991,7 +991,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r015"
+   "id": "215cbf1e9f"
   },
   {
    "type": "coithi",
@@ -1009,7 +1009,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r016"
+   "id": "fdda6ad682"
   },
   {
    "type": "coithi",
@@ -1027,7 +1027,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r017"
+   "id": "37e008b563"
   },
   {
    "type": "coithi",
@@ -1044,7 +1044,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r018"
+   "id": "b89f21f910"
   },
   {
    "type": "coithi",
@@ -1061,7 +1061,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r019"
+   "id": "91b5162533"
   },
   {
    "type": "coithi",
@@ -1079,7 +1079,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r020"
+   "id": "fa9581e33e"
   },
   {
    "type": "coithi",
@@ -1097,7 +1097,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r021"
+   "id": "e485c09e5f"
   },
   {
    "type": "coithi",
@@ -1114,7 +1114,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r022"
+   "id": "f0f1c64799"
   },
   {
    "type": "coithi",
@@ -1131,7 +1131,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r023"
+   "id": "df63d37451"
   },
   {
    "type": "coithi",
@@ -1149,7 +1149,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r024"
+   "id": "872dd36174"
   },
   {
    "type": "coithi",
@@ -1167,7 +1167,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r025"
+   "id": "cdb7c38844"
   },
   {
    "type": "coithi",
@@ -1184,7 +1184,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r026"
+   "id": "c78b734e64"
   },
   {
    "type": "coithi",
@@ -1202,7 +1202,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r027"
+   "id": "7c3d7c1517"
   },
   {
    "type": "coithi",
@@ -1220,7 +1220,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r028"
+   "id": "e0ba2ab26b"
   },
   {
    "type": "coithi",
@@ -1237,7 +1237,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r029"
+   "id": "590da99cc4"
   },
   {
    "type": "coithi",
@@ -1254,7 +1254,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r030"
+   "id": "e62ccbeb64"
   },
   {
    "type": "coithi",
@@ -1272,7 +1272,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r031"
+   "id": "3d18d82284"
   },
   {
    "type": "coithi",
@@ -1291,7 +1291,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r032"
+   "id": "4ed1237192"
   },
   {
    "type": "coithi",
@@ -1309,7 +1309,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r033"
+   "id": "c5257f66db"
   },
   {
    "type": "coithi",
@@ -1326,7 +1326,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r034"
+   "id": "cdc37b950d"
   },
   {
    "type": "coithi",
@@ -1343,7 +1343,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r035"
+   "id": "f9ad083c33"
   },
   {
    "type": "coithi",
@@ -1360,7 +1360,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r036"
+   "id": "f0c1c7f5b8"
   },
   {
    "type": "coithi",
@@ -1377,7 +1377,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r037"
+   "id": "8eaa2fa0e9"
   },
   {
    "type": "coithi",
@@ -1394,7 +1394,7 @@
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
    "src": "s1",
-   "id": "r038"
+   "id": "4d9c47c9d2"
   },
   {
    "type": "rade",
@@ -1404,7 +1404,7 @@
    ],
    "date": "2026-12-01",
    "note": "Hạn nộp đề",
-   "id": "r039"
+   "id": "2d201ba2a3"
   },
   {
    "type": "phuckhao",
@@ -1415,7 +1415,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r040"
+   "id": "d6e5178cc8"
   },
   {
    "type": "cham",
@@ -1426,7 +1426,7 @@
    ],
    "date": "2026-12-18",
    "note": "Chấm thi 11/12/2026 – 18/12/2026",
-   "id": "r041",
+   "id": "f3ffd1a8a4",
    "from": "2026-12-11"
   },
   {
@@ -1437,7 +1437,7 @@
    ],
    "date": "2026-12-01",
    "note": "Hạn nộp đề",
-   "id": "r042"
+   "id": "b8fec7fc44"
   },
   {
    "type": "phuckhao",
@@ -1448,7 +1448,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r043"
+   "id": "19e94c0532"
   },
   {
    "type": "cham",
@@ -1459,7 +1459,7 @@
    ],
    "date": "2026-12-18",
    "note": "Chấm thi 11/12/2026 – 18/12/2026",
-   "id": "r044",
+   "id": "7876ba5f89",
    "from": "2026-12-11"
   },
   {
@@ -1470,7 +1470,7 @@
    ],
    "date": "2026-12-03",
    "note": "Hạn nộp đề",
-   "id": "r045"
+   "id": "a268de836e"
   },
   {
    "type": "phuckhao",
@@ -1481,7 +1481,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r046"
+   "id": "7125bb9429"
   },
   {
    "type": "cham",
@@ -1492,7 +1492,7 @@
    ],
    "date": "2026-12-22",
    "note": "Chấm thi 15/12/2026 – 22/12/2026",
-   "id": "r047",
+   "id": "6bfc8aeb5c",
    "from": "2026-12-15"
   },
   {
@@ -1503,7 +1503,7 @@
    ],
    "date": "2026-12-03",
    "note": "Hạn nộp đề",
-   "id": "r048"
+   "id": "1a8a14cbe9"
   },
   {
    "type": "phuckhao",
@@ -1514,7 +1514,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r049"
+   "id": "bf9689892d"
   },
   {
    "type": "cham",
@@ -1525,7 +1525,7 @@
    ],
    "date": "2027-01-11",
    "note": "Chấm thi 05/01/2027 – 11/01/2027",
-   "id": "r050",
+   "id": "094ff44c85",
    "from": "2027-01-05"
   },
   {
@@ -1536,7 +1536,7 @@
    ],
    "date": "2026-12-08",
    "note": "Hạn nộp đề",
-   "id": "r051"
+   "id": "1c8dcb209a"
   },
   {
    "type": "phuckhao",
@@ -1547,7 +1547,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r052"
+   "id": "7ebd9d6010"
   },
   {
    "type": "cham",
@@ -1558,7 +1558,7 @@
    ],
    "date": "2026-12-25",
    "note": "Chấm thi 18/12/2026 – 25/12/2026",
-   "id": "r053",
+   "id": "eb0e1b7595",
    "from": "2026-12-18"
   },
   {
@@ -1569,7 +1569,7 @@
    ],
    "date": "2026-12-15",
    "note": "Hạn nộp đề",
-   "id": "r054"
+   "id": "392dfdd217"
   },
   {
    "type": "phuckhao",
@@ -1580,7 +1580,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r055"
+   "id": "08e03162cd"
   },
   {
    "type": "cham",
@@ -1591,7 +1591,7 @@
    ],
    "date": "2027-01-04",
    "note": "Chấm thi 25/12/2026 – 04/01/2027",
-   "id": "r056",
+   "id": "882d13a67b",
    "from": "2026-12-25"
   },
   {
@@ -1602,7 +1602,7 @@
    ],
    "date": "2026-12-18",
    "note": "Hạn nộp đề",
-   "id": "r057"
+   "id": "a5d64db0a3"
   },
   {
    "type": "phuckhao",
@@ -1613,7 +1613,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r058"
+   "id": "ec4e81c765"
   },
   {
    "type": "cham",
@@ -1624,7 +1624,7 @@
    ],
    "date": "2027-01-07",
    "note": "Chấm thi 30/12/2026 – 07/01/2027",
-   "id": "r059",
+   "id": "df0fd46d02",
    "from": "2026-12-30"
   },
   {
@@ -1635,7 +1635,7 @@
    ],
    "date": "2026-12-21",
    "note": "Hạn nộp đề",
-   "id": "r060"
+   "id": "d90f0b2e61"
   },
   {
    "type": "phuckhao",
@@ -1646,7 +1646,7 @@
    ],
    "date": null,
    "note": "Chấm phúc khảo (nếu có)",
-   "id": "r061"
+   "id": "e9c73b234d"
   },
   {
    "type": "cham",
@@ -1657,7 +1657,7 @@
    ],
    "date": "2027-01-07",
    "note": "Chấm thi 31/12/2026 – 07/01/2027",
-   "id": "r062",
+   "id": "b8146c4731",
    "from": "2026-12-31"
   },
   {
@@ -1677,7 +1677,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r063"
+   "id": "7e30cd3047"
   },
   {
    "type": "coithi",
@@ -1696,7 +1696,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r064"
+   "id": "08f2ee92e5"
   },
   {
    "type": "coithi",
@@ -1715,7 +1715,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r065"
+   "id": "9d0edf8b9e"
   },
   {
    "type": "coithi",
@@ -1732,7 +1732,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r066"
+   "id": "5c049c9efd"
   },
   {
    "type": "coithi",
@@ -1751,7 +1751,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r067"
+   "id": "976dd41bdd"
   },
   {
    "type": "coithi",
@@ -1768,7 +1768,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r068"
+   "id": "1ba78d9eb0"
   },
   {
    "type": "coithi",
@@ -1785,7 +1785,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r069"
+   "id": "8ab6509bc9"
   },
   {
    "type": "coithi",
@@ -1802,7 +1802,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r070"
+   "id": "afabde1935"
   },
   {
    "type": "coithi",
@@ -1821,7 +1821,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r071"
+   "id": "c9f371ab98"
   },
   {
    "type": "coithi",
@@ -1838,7 +1838,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r072"
+   "id": "306411e5a1"
   },
   {
    "type": "coithi",
@@ -1855,7 +1855,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r073"
+   "id": "6d39685d11"
   },
   {
    "type": "coithi",
@@ -1874,7 +1874,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r074"
+   "id": "786a5f689d"
   },
   {
    "type": "coithi",
@@ -1893,7 +1893,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r075"
+   "id": "acf64db39f"
   },
   {
    "type": "coithi",
@@ -1912,7 +1912,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r076"
+   "id": "b13fe6b96e"
   },
   {
    "type": "coithi",
@@ -1931,7 +1931,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r077"
+   "id": "c85f8d3083"
   },
   {
    "type": "coithi",
@@ -1948,7 +1948,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r078"
+   "id": "8130526918"
   },
   {
    "type": "coithi",
@@ -1965,7 +1965,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r079"
+   "id": "4c809c4588"
   },
   {
    "type": "coithi",
@@ -1984,7 +1984,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r080"
+   "id": "65bdd91a2e"
   },
   {
    "type": "coithi",
@@ -2003,7 +2003,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r081"
+   "id": "3a0ec44639"
   },
   {
    "type": "coithi",
@@ -2020,7 +2020,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r082"
+   "id": "73288332d9"
   },
   {
    "type": "coithi",
@@ -2037,7 +2037,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r083"
+   "id": "2b5a04c7b3"
   },
   {
    "type": "coithi",
@@ -2054,7 +2054,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r084"
+   "id": "62514935b1"
   },
   {
    "type": "coithi",
@@ -2073,7 +2073,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r085"
+   "id": "394b6b1868"
   },
   {
    "type": "coithi",
@@ -2092,7 +2092,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r086"
+   "id": "397b6c9142"
   },
   {
    "type": "coithi",
@@ -2111,7 +2111,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r087"
+   "id": "c91bac0616"
   },
   {
    "type": "coithi",
@@ -2130,7 +2130,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r088"
+   "id": "858db6b725"
   },
   {
    "type": "coithi",
@@ -2149,7 +2149,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r089"
+   "id": "e446344d80"
   },
   {
    "type": "coithi",
@@ -2168,7 +2168,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r090"
+   "id": "6fee312919"
   },
   {
    "type": "coithi",
@@ -2187,7 +2187,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r091"
+   "id": "3436152d5e"
   },
   {
    "type": "coithi",
@@ -2204,7 +2204,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r092"
+   "id": "cac49c0fc0"
   },
   {
    "type": "coithi",
@@ -2221,7 +2221,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r093"
+   "id": "1ccc388e00"
   },
   {
    "type": "coithi",
@@ -2238,7 +2238,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r094"
+   "id": "7162b3bd7f"
   },
   {
    "type": "coithi",
@@ -2255,7 +2255,7 @@
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
    "src": "s2",
-   "id": "r095"
+   "id": "77dc25f0b7"
   },
   {
    "type": "rade",
@@ -2265,7 +2265,7 @@
    ],
    "date": "2026-12-07",
    "note": "Hạn nộp đề",
-   "id": "r096"
+   "id": "323057a9a7"
   },
   {
    "type": "cham",
@@ -2276,7 +2276,7 @@
    ],
    "date": null,
    "note": "Chấm thi từ ngày 15/12/2026",
-   "id": "r097",
+   "id": "f54db5f3ef",
    "from": "2026-12-15"
   },
   {
@@ -2287,7 +2287,7 @@
    ],
    "date": "2026-12-04",
    "note": "Hạn nộp đề",
-   "id": "r098"
+   "id": "31745ee9e0"
   },
   {
    "type": "cham",
@@ -2298,7 +2298,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r099",
+   "id": "519852f707",
    "from": null
   },
   {
@@ -2309,7 +2309,7 @@
    ],
    "date": "2026-12-09",
    "note": "Hạn nộp đề",
-   "id": "r100"
+   "id": "9b65cf6ad3"
   },
   {
    "type": "cham",
@@ -2320,7 +2320,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r101",
+   "id": "d6f5531912",
    "from": null
   },
   {
@@ -2331,7 +2331,7 @@
    ],
    "date": "2026-12-02",
    "note": "Hạn nộp đề — Phân hiệu thông báo",
-   "id": "r102"
+   "id": "ed45df4e13"
   },
   {
    "type": "cham",
@@ -2342,7 +2342,7 @@
    ],
    "date": null,
    "note": "Chấm thi từ ngày 10/12/2026",
-   "id": "r103",
+   "id": "cb1548d459",
    "from": "2026-12-10"
   },
   {
@@ -2353,7 +2353,7 @@
    ],
    "date": "2026-12-04",
    "note": "Hạn nộp đề",
-   "id": "r104"
+   "id": "ec0d7d4336"
   },
   {
    "type": "cham",
@@ -2364,7 +2364,7 @@
    ],
    "date": null,
    "note": "Chấm thi từ ngày 14/12/2026",
-   "id": "r105",
+   "id": "a5971cd054",
    "from": "2026-12-14"
   },
   {
@@ -2375,7 +2375,7 @@
    ],
    "date": "2026-12-09",
    "note": "Hạn nộp đề",
-   "id": "r106"
+   "id": "50106431c6"
   },
   {
    "type": "cham",
@@ -2386,7 +2386,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r107",
+   "id": "f5f57cb9ee",
    "from": null
   },
   {
@@ -2397,7 +2397,7 @@
    ],
    "date": "2026-12-14",
    "note": "Hạn nộp đề — Phân hiệu thông báo",
-   "id": "r108"
+   "id": "cd569982a4"
   },
   {
    "type": "cham",
@@ -2408,7 +2408,7 @@
    ],
    "date": null,
    "note": "Chấm thi từ ngày 22/12/2026",
-   "id": "r109",
+   "id": "b75587113f",
    "from": "2026-12-22"
   },
   {
@@ -2419,7 +2419,7 @@
    ],
    "date": "2026-12-16",
    "note": "Hạn nộp đề — Phân hiệu thông báo",
-   "id": "r110"
+   "id": "3fd708703f"
   },
   {
    "type": "cham",
@@ -2430,7 +2430,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r111",
+   "id": "ceebe47fb3",
    "from": null
   },
   {
@@ -2441,7 +2441,7 @@
    ],
    "date": "2026-12-08",
    "note": "Hạn nộp đề",
-   "id": "r112"
+   "id": "c2aa8d5a5a"
   },
   {
    "type": "cham",
@@ -2452,7 +2452,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r113",
+   "id": "8da3180a2f",
    "from": null
   },
   {
@@ -2463,7 +2463,7 @@
    ],
    "date": "2026-12-16",
    "note": "Hạn nộp đề",
-   "id": "r114"
+   "id": "b4c58edbcf"
   },
   {
    "type": "hoithi",
@@ -2476,7 +2476,7 @@
    "time": "",
    "lop": "2505LHOH",
    "note": "Hỏi thi vấn đáp tại Phân hiệu",
-   "id": "r115"
+   "id": "4fc694f740"
   },
   {
    "type": "hoithi",
@@ -2489,7 +2489,7 @@
    "time": "",
    "lop": "2505TTRD",
    "note": "Hỏi thi vấn đáp tại Phân hiệu",
-   "id": "r116"
+   "id": "155443bf2f"
   },
   {
    "type": "hoithi",
@@ -2502,7 +2502,7 @@
    "time": "",
    "lop": "2505TTRE",
    "note": "Hỏi thi vấn đáp tại Phân hiệu",
-   "id": "r117"
+   "id": "d617e0be0f"
   },
   {
    "type": "rade",
@@ -2512,7 +2512,7 @@
    ],
    "date": "2026-12-21",
    "note": "Hạn nộp đề — Phân hiệu thông báo",
-   "id": "r118"
+   "id": "dd406e0d93"
   },
   {
    "type": "cham",
@@ -2523,7 +2523,7 @@
    ],
    "date": null,
    "note": "Chấm thi từ ngày 29/12/2026",
-   "id": "r119",
+   "id": "07ef142187",
    "from": "2026-12-29"
   },
   {
@@ -2534,7 +2534,7 @@
    ],
    "date": "2026-12-15",
    "note": "Hạn nộp đề",
-   "id": "r120"
+   "id": "eb6e0a35d4"
   },
   {
    "type": "cham",
@@ -2545,7 +2545,7 @@
    ],
    "date": null,
    "note": "Chấm thi (theo lịch Phân hiệu)",
-   "id": "r121",
+   "id": "0084fb6afb",
    "from": null
   },
   {
@@ -2556,7 +2556,7 @@
    ],
    "date": "2026-11-14",
    "note": "Hạn nộp đề",
-   "id": "r122"
+   "id": "6acd663f0b"
   },
   {
    "type": "rade",
@@ -2566,7 +2566,7 @@
    ],
    "date": "2026-11-14",
    "note": "Hạn nộp đề",
-   "id": "r123"
+   "id": "dc0cc533e9"
   },
   {
    "type": "rade",
@@ -2576,7 +2576,7 @@
    ],
    "date": "2026-11-30",
    "note": "Hạn nộp đề (đề tay)",
-   "id": "r124"
+   "id": "6426e9c3a9"
   },
   {
    "type": "rade",
@@ -2586,7 +2586,7 @@
    ],
    "date": "2026-12-02",
    "note": "Hạn nộp đề (đề tay)",
-   "id": "r125"
+   "id": "3648e15a7c"
   },
   {
    "type": "rade",
@@ -2596,7 +2596,7 @@
    ],
    "date": "2026-12-08",
    "note": "Hạn nộp đề (đề tay)",
-   "id": "r126"
+   "id": "a4fb8e156a"
   },
   {
    "type": "rade",
@@ -2606,7 +2606,7 @@
    ],
    "date": "2026-12-09",
    "note": "Hạn nộp đề (đề tay)",
-   "id": "r127"
+   "id": "696dbf0c04"
   },
   {
    "type": "rade",
@@ -2616,7 +2616,7 @@
    ],
    "date": "2026-12-11",
    "note": "Hạn nộp đề (đề tay)",
-   "id": "r128"
+   "id": "3768588679"
   },
   {
    "type": "rade",
@@ -2626,7 +2626,7 @@
    ],
    "date": "2026-12-11",
    "note": "Hạn nộp đề (đề tay) — tên ghi tắt “Cô Lan”, cần xác nhận",
-   "id": "r129"
+   "id": "215a3e5307"
   }
  ]
 }
