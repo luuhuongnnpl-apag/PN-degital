@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân công thi · Tổ Lý luận NN&amp;PL – Kỹ năng</title>
+<meta name="description" content="Lịch ra đề, coi thi, hỏi thi, chấm thi của Tổ Lý luận Nhà nước và pháp luật – Kỹ năng, Khoa Luật.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="./app.css?v=20261202a">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img src="../assets/logo.png" alt="" class="logo">
+    <div>
+      <div class="brand-sub">PHÚC NGUYÊN · KHOA LUẬT</div>
+      <h1>PHÂN CÔNG THI</h1>
+      <p class="org">Tổ Lý luận Nhà nước và pháp luật – Kỹ năng · ra đề, coi thi, hỏi thi, chấm thi</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Phân hệ">
+  <button type="button" data-tab="lich" class="on">LỊCH TỔNG</button>
+  <button type="button" data-tab="toi">CỦA TÔI</button>
+  <button type="button" data-tab="hp">THEO HỌC PHẦN</button>
+  <button type="button" data-tab="cb">THEO CÁN BỘ</button>
+  <button type="button" data-tab="cb-warn">CẢNH BÁO TRÙNG <span class="badge" id="warnCount"></span></button>
+  <button type="button" data-tab="nguon">NGUỒN DỮ LIỆU</button>
+</nav>
+
+<main class="wrap">
+  <section id="p-lich" class="panel">
+    <div class="filters">
+      <label>Kỳ thi<select id="fKy"></select></label>
+      <label>Cơ sở<select id="fCoso"></select></label>
+      <label>Cán bộ<select id="fWho"></select></label>
+      <label class="chk"><input type="checkbox" id="fPast"> Hiện cả việc đã qua</label>
+    </div>
+    <div class="types" id="fTypes" role="group" aria-label="Loại việc"></div>
+    <div class="table-wrap"><table class="day-table">
+      <thead><tr><th class="dt-day">THỨ, NGÀY</th><th>SÁNG<small>trước 12h00</small></th><th>CHIỀU<small>12h00 – 18h00</small></th><th>KHÁC<small>hạn nộp, việc không ghi giờ, buổi tối</small></th></tr></thead>
+      <tbody id="lichBody"></tbody>
+    </table></div>
+    <p class="legend">Chỉ hiện ngày có việc. Thẻ viền đỏ ⚠ là việc bị trùng lịch — xem tab CẢNH BÁO TRÙNG.</p>
+  </section>
+
+  <section id="p-toi" class="panel" hidden>
+    <div class="filters">
+      <label>Tôi là<select id="meSel"></select></label>
+      <button type="button" class="btn primary" id="icsBtn">⬇ Tải lịch về điện thoại / Google Calendar (.ics)</button>
+    </div>
+    <div id="meBody"></div>
+  </section>
+
+  <section id="p-hp" class="panel" hidden>
+    <div class="filters"><label>Kỳ thi<select id="hpKy"></select></label><label>Tìm<input id="hpQ" type="search" placeholder="Tên học phần, tên giảng viên…"></label></div>
+    <div id="hpBody"></div>
+  </section>
+
+  <section id="p-cb" class="panel" hidden>
+    <p class="muted">Số việc của từng người trong toàn bộ dữ liệu. Bấm tên để xem chi tiết.</p>
+    <div class="table-wrap"><table class="grid" id="cbTable"></table></div>
+  </section>
+
+  <section id="p-cb-warn" class="panel" hidden><div id="warnBody"></div></section>
+
+  <section id="p-nguon" class="panel" hidden><div id="srcBody"></div></section>
+</main>
+<footer class="foot">Phúc Nguyên · Phân công thi — công khai để mọi thành viên cùng theo dõi. Dữ liệu cập nhật: <span id="updated"></span></footer>
+<div class="toast" id="toast" hidden></div>
+<script src="./app.js?v=20261202a"></script>
+</body>
+</html>

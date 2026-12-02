@@ -1,0 +1,2632 @@
+{
+ "updated": "2026-12-02T20:11",
+ "rules": {
+  "hanDe": 7,
+  "nhapDiem": 10
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "file": "2026.11.30_Phan_cong_ra_de_coi_thi_K25_HK_III_tai_Ha_Noi_v7.xlsx",
+   "ngay": "2026-11-30",
+   "ky": "K25 · HK III · Hà Nội",
+   "note": "Bản dùng (thay bản v4 ngày 29/11)"
+  },
+  {
+   "id": "s0",
+   "file": "2026.11.29_K25_HK_III_tai_Ha_Noi_v4.xlsx",
+   "ngay": "2026-11-29",
+   "ky": "K25 · HK III · Hà Nội",
+   "note": "Đã thay bằng v7 — không dùng",
+   "old": true
+  },
+  {
+   "id": "s2",
+   "file": "2026.11.18_Phan_cong_coi_thi_ngay_18.11_dieu_chinh_v2.xlsx",
+   "ngay": "2026-11-18",
+   "ky": "K24 · HK V · Hà Nội",
+   "note": "Theo Công văn 418-CV/KTĐBCL ngày 16/11/2026"
+  },
+  {
+   "id": "s3",
+   "file": "Copy of Lich thi HK1 2026-2027 to nen To Ly luan.xlsx",
+   "ngay": "",
+   "ky": "PH Đà Nẵng · HK I 2026–2027",
+   "note": "Chỉ lấy các dòng tô nền (việc của Tổ)"
+  },
+  {
+   "id": "s4",
+   "file": "3. Phân công ra đề tay TP HCM.xlsx",
+   "ngay": "",
+   "ky": "PH TP.HCM · ra đề",
+   "note": ""
+  },
+  {
+   "id": "s5",
+   "file": "XIN ĐỀ TAY - PHHCM kỳ 1 khóa 2024 FINAL.doc",
+   "ngay": "",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "note": "Chỉ lấy học phần có ghi tên GV ra đề; tên viết tắt (Cô Lan…) cần xác nhận"
+  }
+ ],
+ "members": [
+  {
+   "name": "Nguyễn Thu An",
+   "title": "TS.",
+   "inTo": true
+  },
+  {
+   "name": "Triệu Phương Anh",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Trần Thị Lan Anh",
+   "title": "TS.",
+   "inTo": true
+  },
+  {
+   "name": "Lê Thị Hoa",
+   "title": "",
+   "inTo": true
+  },
+  {
+   "name": "Nguyễn Hùng",
+   "title": "TS.",
+   "inTo": false
+  },
+  {
+   "name": "Lê Ngọc Hưng",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Lưu Thị Thu Hương",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Vũ Thị Thu Hằng",
+   "title": "TS.",
+   "inTo": true
+  },
+  {
+   "name": "Nhâm Thuý Lan",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Hoàng Diệu Linh",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Ngô Văn Linh",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Nguyễn Thị Hồng Luyến",
+   "title": "ThS.",
+   "inTo": false
+  },
+  {
+   "name": "Phạm Phương Mai",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Nguyễn Đức Thiện",
+   "title": "ThS.",
+   "inTo": true
+  },
+  {
+   "name": "Vũ Văn Tính",
+   "title": "TS.",
+   "inTo": true
+  },
+  {
+   "name": "Đoàn Thị Vượng",
+   "title": "ThS.",
+   "inTo": true
+  }
+ ],
+ "exams": [
+  {
+   "id": "x01",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF25-2006",
+   "hp": "Luật Dân sự",
+   "tc": "4",
+   "hinhThuc": "Vấn đáp",
+   "ngay": "2026-12-07",
+   "ngayText": "8h00 ngày 07/12/2026 (lớp 2505LHOA)",
+   "lop": "",
+   "src": "s1",
+   "hanDe": "2026-11-30",
+   "phucKhao": [
+    "Vũ Văn Tính",
+    "Nguyễn Thu An"
+   ],
+   "raDe": [
+    "Lưu Thị Thu Hương"
+   ]
+  },
+  {
+   "id": "x02",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF25-2002",
+   "hp": "Phân tích chính sách trong xây dựng pháp luật",
+   "tc": "3",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-07",
+   "ngayText": "07/12/2026 – 09/12/2026",
+   "lop": "",
+   "src": "s1",
+   "hanDe": "2026-11-27",
+   "phucKhao": [
+    "Trần Thị Lan Anh",
+    "Nguyễn Thu An"
+   ],
+   "raDe": [
+    "Lê Ngọc Hưng"
+   ],
+   "nhanDe": [
+    "2026-12-07",
+    "2026-12-09"
+   ]
+  },
+  {
+   "id": "x03",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF25-2004",
+   "hp": "Luật Hình sự",
+   "tc": "3",
+   "hinhThuc": "Trắc nghiệm trên máy",
+   "ngay": "2026-12-28",
+   "ngayText": "9h00 và 10h30 ngày 28/12/2026",
+   "lop": "",
+   "src": "s1",
+   "hanDe": "2026-12-21",
+   "phucKhao": [],
+   "raDe": [
+    "Nguyễn Đức Thiện"
+   ]
+  },
+  {
+   "id": "x04",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1031",
+   "hp": "Luật Thương mại",
+   "tc": "3",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-08",
+   "ngayText": "08/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-01",
+   "phucKhao": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "raDe": [
+    "Ngô Văn Linh"
+   ]
+  },
+  {
+   "id": "x05",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1013",
+   "hp": "Luật Tố tụng dân sự",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-08",
+   "ngayText": "08/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-01",
+   "phucKhao": [
+    "Vũ Văn Tính",
+    "Lưu Thị Thu Hương"
+   ],
+   "raDe": [
+    "Nguyễn Đức Thiện"
+   ]
+  },
+  {
+   "id": "x06",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1011",
+   "hp": "Luật Đất đai",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-10",
+   "ngayText": "10/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-03",
+   "phucKhao": [
+    "Vũ Văn Tính",
+    "Nguyễn Thu An"
+   ],
+   "raDe": [
+    "Lưu Thị Thu Hương"
+   ]
+  },
+  {
+   "id": "x07",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF2054",
+   "hp": "Kỹ năng tư vấn pháp luật",
+   "tc": "2",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-10",
+   "ngayText": "10/12/2026 – 12/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-03",
+   "phucKhao": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "raDe": [
+    "Vũ Văn Tính"
+   ],
+   "nhanDe": [
+    "2026-12-10",
+    "2026-12-12"
+   ]
+  },
+  {
+   "id": "x08",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1026",
+   "hp": "Pháp luật về sở hữu trí tuệ",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-15",
+   "ngayText": "15/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-08",
+   "phucKhao": [
+    "Vũ Văn Tính",
+    "Trần Thị Lan Anh"
+   ],
+   "raDe": [
+    "Hoàng Diệu Linh"
+   ]
+  },
+  {
+   "id": "x09",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1015",
+   "hp": "Luật Tài chính",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-22",
+   "ngayText": "22/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-15",
+   "phucKhao": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "raDe": [
+    "Ngô Văn Linh"
+   ]
+  },
+  {
+   "id": "x10",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1010",
+   "hp": "Luật Lao động",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-25",
+   "ngayText": "25/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-18",
+   "phucKhao": [
+    "Nguyễn Đức Thiện",
+    "Vũ Văn Tính"
+   ],
+   "raDe": [
+    "Đoàn Thị Vượng"
+   ]
+  },
+  {
+   "id": "x11",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "ma": "SLF1012",
+   "hp": "Luật Tố tụng hình sự",
+   "tc": "2",
+   "hinhThuc": "Viết",
+   "ngay": "2026-12-28",
+   "ngayText": "28/12/2026",
+   "lop": "",
+   "src": "s2",
+   "hanDe": "2026-12-21",
+   "phucKhao": [
+    "Vũ Văn Tính",
+    "Trần Thị Lan Anh"
+   ],
+   "raDe": [
+    "Nguyễn Đức Thiện"
+   ]
+  },
+  {
+   "id": "x12",
+   "ky": "PH Đà Nẵng · Khóa 2023 · HK VII",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Bảo hiểm xã hội",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-14",
+   "ngayText": "8h00 thứ 2 ngày 14/12/2026",
+   "lop": "2305LHOD 2305QTNH",
+   "phong": "H1.202 H1.204",
+   "src": "s3",
+   "hanDe": "2026-12-07",
+   "raDe": [
+    "Đoàn Thị Vượng"
+   ],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x13",
+   "ky": "PH Đà Nẵng · Khóa 2023 · HK VII",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Kỹ năng đàm phán, soạn thảo và thực hiện hợp đồng",
+   "tc": "2",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-18",
+   "ngayText": "8h00 thứ 6 ngày 18/12/2026",
+   "lop": "2305LHOD",
+   "phong": "Nộp bài trên hệ thống",
+   "src": "s3",
+   "hanDe": "2026-12-04",
+   "raDe": [
+    "Vũ Văn Tính"
+   ],
+   "raDeNote": "",
+   "phucKhao": [],
+   "nhanDe": [
+    "2026-12-11"
+   ]
+  },
+  {
+   "id": "x14",
+   "ky": "PH Đà Nẵng · Khóa 2023 · HK VII",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Kỹ năng tư vấn pháp luật trong lĩnh vực lao động",
+   "tc": "2",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-23",
+   "ngayText": "8h00 thứ 4 ngày 23/12/2026",
+   "lop": "2305LHOD",
+   "phong": "Nộp bài trên hệ thống",
+   "src": "s3",
+   "hanDe": "2026-12-09",
+   "raDe": [
+    "Đoàn Thị Vượng"
+   ],
+   "raDeNote": "",
+   "phucKhao": [],
+   "nhanDe": [
+    "2026-12-16"
+   ]
+  },
+  {
+   "id": "x15",
+   "ky": "PH Đà Nẵng · Khóa 2024 · HK V",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Công chứng, chứng thực",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-09",
+   "ngayText": "14h00 thứ 4 ngày 09/12/2026",
+   "lop": "2405TTRD 2405TTRE",
+   "phong": "H1.103 H1.104 H1.205",
+   "src": "s3",
+   "hanDe": "2026-12-02",
+   "raDe": [
+    "Nguyễn Thị Hồng Luyến"
+   ],
+   "raDeNote": "Phân hiệu thông báo",
+   "phucKhao": []
+  },
+  {
+   "id": "x16",
+   "ky": "PH Đà Nẵng · Khóa 2024 · HK V",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật tài chính",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-11",
+   "ngayText": "14h00 thứ 6 ngày 11/12/2026",
+   "lop": "2405LHOG 2405TTRD 2405TTRE",
+   "phong": "H1.102 H1.103 H1.104 H1.205",
+   "src": "s3",
+   "hanDe": "2026-12-04",
+   "raDe": [
+    "Ngô Văn Linh"
+   ],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x17",
+   "ky": "PH Đà Nẵng · Khóa 2024 · HK V",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật đất đai",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-16",
+   "ngayText": "14h00 Thứ 4 ngày 16/12/2026",
+   "lop": "2405LHOG 2405TTRD 2405TTRE",
+   "phong": "H1.102 H1.103 H1.104 H1.205",
+   "src": "s3",
+   "hanDe": "2026-12-09",
+   "raDe": [
+    "Lưu Thị Thu Hương"
+   ],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x18",
+   "ky": "PH Đà Nẵng · Khóa 2024 · HK V",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Quản lý hộ tịch",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-21",
+   "ngayText": "14h00 thứ 2 ngày 21/12/2026",
+   "lop": "2405TTRD 2405TTRE",
+   "phong": "H1.103 H1.104 H1.205",
+   "src": "s3",
+   "hanDe": "2026-12-14",
+   "raDe": [
+    "Nguyễn Thị Hồng Luyến"
+   ],
+   "raDeNote": "Phân hiệu thông báo",
+   "phucKhao": []
+  },
+  {
+   "id": "x19",
+   "ky": "PH Đà Nẵng · Khóa 2024 · HK V",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật tố tụng hình sự",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-23",
+   "ngayText": "14h00 thứ 4 ngày 23/12/2026",
+   "lop": "2405LHOG 2405TTRD 2405TTRE",
+   "phong": "H1.102 H1.103 H1.104 H1.205",
+   "src": "s3",
+   "hanDe": "2026-12-16",
+   "raDe": [
+    "Nguyễn Hùng"
+   ],
+   "raDeNote": "Phân hiệu thông báo",
+   "phucKhao": []
+  },
+  {
+   "id": "x20",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Phân tích chính sách trong xây dựng pháp luật",
+   "tc": "3",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-22",
+   "ngayText": "8h00 thứ 3 ngày 22/12/2026",
+   "lop": "2505LHOH 2505TTRD 2505TTRE",
+   "phong": "Nộp bài trên hệ thống",
+   "src": "s3",
+   "hanDe": "2026-12-08",
+   "raDe": [
+    "Vũ Văn Tính"
+   ],
+   "raDeNote": "",
+   "phucKhao": [],
+   "nhanDe": [
+    "2026-12-15"
+   ]
+  },
+  {
+   "id": "x21",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật dân sự",
+   "tc": "4",
+   "hinhThuc": "Vấn đáp",
+   "ngay": "2026-12-23",
+   "ngayText": "Thứ 4 ngày 23/12/2026",
+   "lop": "2505LHOH",
+   "phong": "H2.101 H2.102 H2.103",
+   "src": "s3",
+   "hanDe": "2026-12-16",
+   "raDe": [
+    "Lưu Thị Thu Hương"
+   ],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x22",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật dân sự",
+   "tc": "4",
+   "hinhThuc": "Vấn đáp",
+   "ngay": "2026-12-24",
+   "ngayText": "Thứ 5 ngày 24/12/2026",
+   "lop": "2505TTRD",
+   "phong": "H2.101 H2.102 H2.103",
+   "src": "s3",
+   "hanDe": "2026-12-17",
+   "raDe": [],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x23",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật dân sự",
+   "tc": "4",
+   "hinhThuc": "Vấn đáp",
+   "ngay": "2026-12-25",
+   "ngayText": "Thứ 6 ngày 25/12/2026",
+   "lop": "2505TTRE",
+   "phong": "H2.101 H2.102 H2.103",
+   "src": "s3",
+   "hanDe": "2026-12-18",
+   "raDe": [],
+   "raDeNote": "",
+   "phucKhao": []
+  },
+  {
+   "id": "x24",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Luật hình sự",
+   "tc": "3",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-28",
+   "ngayText": "8h00 thứ 2 ngày 28/12/2026",
+   "lop": "2505LHOH 2505TTRD 2505TTRE",
+   "phong": "H1.103 H1.104 H1.205 H1.303",
+   "src": "s3",
+   "hanDe": "2026-12-21",
+   "raDe": [
+    "Nguyễn Hùng"
+   ],
+   "raDeNote": "Phân hiệu thông báo",
+   "phucKhao": []
+  },
+  {
+   "id": "x25",
+   "ky": "PH Đà Nẵng · Khóa 2025 · HK III",
+   "coso": "PH Đà Nẵng",
+   "ma": "",
+   "hp": "Xây dựng lập luận pháp lý và viết trong nghề luật",
+   "tc": "3",
+   "hinhThuc": "Bài tập lớn",
+   "ngay": "2026-12-29",
+   "ngayText": "Thứ 3 ngày 29/12/2026",
+   "lop": "2505LHOH 2505TTRD 2505TTRE",
+   "phong": "Nộp bài trên hệ thống",
+   "src": "s3",
+   "hanDe": "2026-12-15",
+   "raDe": [
+    "Vũ Thị Thu Hằng"
+   ],
+   "raDeNote": "",
+   "phucKhao": [],
+   "nhanDe": [
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "x26",
+   "ky": "PH TP.HCM · ra đề",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Pháp luật về an sinh xã hội",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-11-18",
+   "ngayText": "18/11/2026",
+   "lop": "",
+   "src": "s4",
+   "hanDe": "2026-11-14",
+   "raDe": [
+    "Vũ Thị Thu Hằng",
+    "Đoàn Thị Vượng"
+   ],
+   "phucKhao": []
+  },
+  {
+   "id": "x27",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Luật lao động",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-07",
+   "ngayText": "07/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-11-30",
+   "raDe": [
+    "Đoàn Thị Vượng"
+   ],
+   "raDeNote": "Ghi trong file: Cô Vượng",
+   "phucKhao": []
+  },
+  {
+   "id": "x28",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Công chứng, chứng thực",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-09",
+   "ngayText": "09/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-12-02",
+   "raDe": [
+    "Lưu Thị Thu Hương"
+   ],
+   "raDeNote": "Ghi trong file: Cô Hương",
+   "phucKhao": []
+  },
+  {
+   "id": "x29",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Luật đất đai",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-15",
+   "ngayText": "15/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-12-08",
+   "raDe": [
+    "Lê Ngọc Hưng"
+   ],
+   "raDeNote": "Ghi trong file: Thầy Hưng",
+   "phucKhao": []
+  },
+  {
+   "id": "x30",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Luật tố tụng hình sự",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-16",
+   "ngayText": "16/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-12-09",
+   "raDe": [
+    "Nguyễn Đức Thiện"
+   ],
+   "raDeNote": "Ghi trong file: Thầy Thiện",
+   "phucKhao": []
+  },
+  {
+   "id": "x31",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Luật Tài chính",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-18",
+   "ngayText": "18/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-12-11",
+   "raDe": [
+    "Ngô Văn Linh"
+   ],
+   "raDeNote": "Ghi trong file: Thầy Linh",
+   "phucKhao": []
+  },
+  {
+   "id": "x32",
+   "ky": "PH TP.HCM · Khóa 2024 · HK I",
+   "coso": "PH TP.HCM",
+   "ma": "",
+   "hp": "Luật Tố tụng dân sự",
+   "tc": "2",
+   "hinhThuc": "Tự luận",
+   "ngay": "2026-12-18",
+   "ngayText": "18/12/2026",
+   "lop": "",
+   "src": "s5",
+   "hanDe": "2026-12-11",
+   "raDe": [
+    "Nhâm Thuý Lan"
+   ],
+   "raDeNote": "Ghi trong file: Cô Lan — cần xác nhận",
+   "phucKhao": []
+  }
+ ],
+ "records": [
+  {
+   "type": "rade",
+   "exam": "x01",
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-11-30",
+   "note": "Hạn nộp đề",
+   "id": "r001"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x01",
+   "who": [
+    "Vũ Văn Tính",
+    "Nguyễn Thu An"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r002"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x01",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-07",
+   "time": "08:00",
+   "lop": "2505LHOA",
+   "note": "Hỏi thi và chấm vấn đáp",
+   "id": "r003"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x01",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-09",
+   "time": "08:00",
+   "lop": "2505LHOB",
+   "note": "Hỏi thi và chấm vấn đáp",
+   "id": "r004"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x01",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-11",
+   "time": "08:00",
+   "lop": "2505LHOC",
+   "note": "Hỏi thi và chấm vấn đáp",
+   "id": "r005"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x01",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-21",
+   "time": "08:00",
+   "lop": "2505LHOD",
+   "note": "Hỏi thi và chấm vấn đáp",
+   "id": "r006"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x01",
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-25",
+   "time": "08:00",
+   "lop": "2505TTRA",
+   "note": "Hỏi thi và chấm vấn đáp",
+   "id": "r007"
+  },
+  {
+   "type": "rade",
+   "exam": "x02",
+   "who": [
+    "Lê Ngọc Hưng"
+   ],
+   "date": "2026-11-27",
+   "note": "Hạn nộp đề",
+   "id": "r008"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x02",
+   "who": [
+    "Trần Thị Lan Anh",
+    "Nguyễn Thu An"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r009"
+  },
+  {
+   "type": "cham",
+   "exam": "x02",
+   "who": [
+    "Lê Ngọc Hưng",
+    "Vũ Văn Tính",
+    "Lê Thị Hoa"
+   ],
+   "date": "2027-01-07",
+   "note": "Chấm thi 01/01/2027 – 07/01/2027",
+   "id": "r010",
+   "from": "2027-01-01"
+  },
+  {
+   "type": "rade",
+   "exam": "x03",
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-21",
+   "note": "Hạn nộp đề",
+   "id": "r011"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-07",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "An ninh chính trị trong môi trường số; Bảo vệ nền tảng tư tưởng của Đảng; Lịch sử sách và xuất bản điện tử; Tâm lý học quản lý; Văn phòng hiện đại (Viết)",
+   "phong": "24 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r012"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-07",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Quản lý dự án; Tiếng Trung 1; Các nguồn lực phát triển văn hóa; Cấu trúc dữ liệu và giải thuật; Nhập môn du lịch (Viết)",
+   "phong": "23 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r013"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-08",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Lịch sử Đảng Cộng sản Việt Nam",
+   "phong": "31 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r014"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-09",
+   "time": "08:00",
+   "timeText": "08h00 (vấn đáp)",
+   "hp": "Các loại hình nghệ thuật; Kỹ năng giao tiếp; Luật Dân sự; Tổ chức quản lý văn bản, con dấu và thiết bị lưu khóa bí mật; Quản trị văn phòng đại cương; Quản trị nhân lực đại cương (Vấn đáp)",
+   "phong": "6 phòng vấn đáp",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r015"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-09",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Đảng lãnh đạo hệ thống chính trị trong kỷ nguyên mới; Dư luận xã hội (Viết)",
+   "phong": "20 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r016"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-09",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Nhập môn văn thư, lưu trữ; Hình thái học tiếng Anh (English Morphology); Chính phủ số (Viết)",
+   "phong": "21 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r017"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh"
+   ],
+   "date": "2026-12-11",
+   "time": "08:00",
+   "timeText": "08h00 (thực hành)",
+   "hp": "Lập trình hướng đối tượng (Thực hành - vấn đáp)",
+   "phong": "2 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r018"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-11",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Các ngành công nghiệp văn hóa; Kỹ năng phân công và phối hợp trong tổ chức (Viết)",
+   "phong": "18 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r019"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-14",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Chủ nghĩa xã hội khoa học",
+   "phong": "24 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r020"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-14",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Chủ nghĩa xã hội khoa học",
+   "phong": "20 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r021"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-16",
+   "time": "09:00",
+   "timeText": "09h00 và 10h30",
+   "hp": "Tư tưởng Hồ Chí Minh",
+   "phong": "7 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r022"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-16",
+   "time": "13:00",
+   "timeText": "13h00, 14h30 và 16h00",
+   "hp": "Tư tưởng Hồ Chí Minh",
+   "phong": "7 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r023"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-18",
+   "time": "07:30",
+   "timeText": "07h30 – 10h00",
+   "hp": "Tiếng Anh giao tiếp và hội nhập",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r024"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-18",
+   "time": "14:00",
+   "timeText": "14h00",
+   "hp": "Tiếng Anh giao tiếp và hội nhập",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r025"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-19",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Giáo dục thể chất (tự luận)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r026"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-21",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Thương mại điện tử; Lịch sử hành chính nhà nước Việt Nam (Viết)",
+   "phong": "24 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r027"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-21",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Kỹ năng soạn thảo văn bản;Xã hội và đồng thuận xã hội; Phát triển hệ giá trị văn hóa Việt Nam; Nghe - Nói 2 Listening - Speaking 2 (Viết)",
+   "phong": "21 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r028"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": "2026-12-22",
+   "time": "07:30",
+   "timeText": "07h30 và 10h00",
+   "hp": "Tiếng Anh giao tiếp và hội nhập",
+   "phong": "7 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r029"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": "2026-12-22",
+   "time": "14:00",
+   "timeText": "14h00",
+   "hp": "Tiếng Anh giao tiếp và hội nhập",
+   "phong": "7 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r030"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-25",
+   "time": "08:00",
+   "timeText": "08h00 (vấn đáp)",
+   "hp": "Nghiệp vụ văn thư;Quản trị văn phòng đại cương; Các loại hình nghệ thuật; Kỹ năng giao dịch và đàm phán kinh doanh; Luật Dân sự; Quản trị nhân lực đại cương;Xây dựng Đảng về tổ chức, cán bộ; Xây dựng và phát triển tài nguyên thông tin; Marketing văn hoá ( Vấn đáp)",
+   "phong": "9 phòng vấn đáp",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r031"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Triệu Phương Anh",
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-25",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Tổ chức học; Đọc - Viết 2 Reading - Writing 2 (Viết)",
+   "phong": "18 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r032"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Triệu Phương Anh"
+   ],
+   "date": "2026-12-25",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Lãnh đạo và quản trị trong kỷ nguyên mới; Văn hoá chính trị; Quản trị rủi ro trong du lịch; Trách nhiệm trong khu vực công (Viết)",
+   "phong": "20 phòng",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r033"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-28",
+   "time": "09:00",
+   "timeText": "09h00 và 10h30",
+   "hp": "Luật Hình sự",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r034"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-28",
+   "time": "13:00",
+   "timeText": "13h00, 14h30 và 16h00",
+   "hp": "Quản lý học",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r035"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-30",
+   "time": "08:00",
+   "timeText": "08h00 (vấn đáp)",
+   "hp": "Quản trị nhân lực đại cương; Kỹ năng làm việc nhóm; Quản trị văn phòng đại cương; Quan hệ công chúng; Quản lý nhà nước về văn hóa ( Vấn đáp)",
+   "phong": "5 phòng vấn đáp",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r036"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh"
+   ],
+   "date": "2026-12-30",
+   "time": "13:00",
+   "timeText": "13h00 và 14h30",
+   "hp": "Kinh tế học",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r037"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2027-01-04",
+   "time": "08:00",
+   "timeText": "08h00",
+   "hp": "Thủ tục hành chính; Quản trị rủi ro và an ninh kinh tế số",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K25 · HK III · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s1",
+   "id": "r038"
+  },
+  {
+   "type": "rade",
+   "exam": "x04",
+   "who": [
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-01",
+   "note": "Hạn nộp đề",
+   "id": "r039"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x04",
+   "who": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r040"
+  },
+  {
+   "type": "cham",
+   "exam": "x04",
+   "who": [
+    "Ngô Văn Linh",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-18",
+   "note": "Chấm thi 11/12/2026 – 18/12/2026",
+   "id": "r041",
+   "from": "2026-12-11"
+  },
+  {
+   "type": "rade",
+   "exam": "x05",
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-01",
+   "note": "Hạn nộp đề",
+   "id": "r042"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x05",
+   "who": [
+    "Vũ Văn Tính",
+    "Lưu Thị Thu Hương"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r043"
+  },
+  {
+   "type": "cham",
+   "exam": "x05",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Nhâm Thuý Lan"
+   ],
+   "date": "2026-12-18",
+   "note": "Chấm thi 11/12/2026 – 18/12/2026",
+   "id": "r044",
+   "from": "2026-12-11"
+  },
+  {
+   "type": "rade",
+   "exam": "x06",
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-03",
+   "note": "Hạn nộp đề",
+   "id": "r045"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x06",
+   "who": [
+    "Vũ Văn Tính",
+    "Nguyễn Thu An"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r046"
+  },
+  {
+   "type": "cham",
+   "exam": "x06",
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Lê Ngọc Hưng"
+   ],
+   "date": "2026-12-22",
+   "note": "Chấm thi 15/12/2026 – 22/12/2026",
+   "id": "r047",
+   "from": "2026-12-15"
+  },
+  {
+   "type": "rade",
+   "exam": "x07",
+   "who": [
+    "Vũ Văn Tính"
+   ],
+   "date": "2026-12-03",
+   "note": "Hạn nộp đề",
+   "id": "r048"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x07",
+   "who": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r049"
+  },
+  {
+   "type": "cham",
+   "exam": "x07",
+   "who": [
+    "Vũ Văn Tính",
+    "Ngô Văn Linh"
+   ],
+   "date": "2027-01-11",
+   "note": "Chấm thi 05/01/2027 – 11/01/2027",
+   "id": "r050",
+   "from": "2027-01-05"
+  },
+  {
+   "type": "rade",
+   "exam": "x08",
+   "who": [
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-08",
+   "note": "Hạn nộp đề",
+   "id": "r051"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x08",
+   "who": [
+    "Vũ Văn Tính",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r052"
+  },
+  {
+   "type": "cham",
+   "exam": "x08",
+   "who": [
+    "Hoàng Diệu Linh",
+    "Nguyễn Thu An"
+   ],
+   "date": "2026-12-25",
+   "note": "Chấm thi 18/12/2026 – 25/12/2026",
+   "id": "r053",
+   "from": "2026-12-18"
+  },
+  {
+   "type": "rade",
+   "exam": "x09",
+   "who": [
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-15",
+   "note": "Hạn nộp đề",
+   "id": "r054"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x09",
+   "who": [
+    "Nguyễn Thu An",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r055"
+  },
+  {
+   "type": "cham",
+   "exam": "x09",
+   "who": [
+    "Ngô Văn Linh",
+    "Vũ Văn Tính"
+   ],
+   "date": "2027-01-04",
+   "note": "Chấm thi 25/12/2026 – 04/01/2027",
+   "id": "r056",
+   "from": "2026-12-25"
+  },
+  {
+   "type": "rade",
+   "exam": "x10",
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-18",
+   "note": "Hạn nộp đề",
+   "id": "r057"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x10",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Vũ Văn Tính"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r058"
+  },
+  {
+   "type": "cham",
+   "exam": "x10",
+   "who": [
+    "Đoàn Thị Vượng",
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": "2027-01-07",
+   "note": "Chấm thi 30/12/2026 – 07/01/2027",
+   "id": "r059",
+   "from": "2026-12-30"
+  },
+  {
+   "type": "rade",
+   "exam": "x11",
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-21",
+   "note": "Hạn nộp đề",
+   "id": "r060"
+  },
+  {
+   "type": "phuckhao",
+   "exam": "x11",
+   "who": [
+    "Vũ Văn Tính",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm phúc khảo (nếu có)",
+   "id": "r061"
+  },
+  {
+   "type": "cham",
+   "exam": "x11",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Lê Ngọc Hưng"
+   ],
+   "date": "2027-01-07",
+   "note": "Chấm thi 31/12/2026 – 07/01/2027",
+   "id": "r062",
+   "from": "2026-12-31"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Triệu Phương Anh",
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-08",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Dư luận xã hội; Chủ nghĩa xã hội khoa học; Lịch sử văn minh thế giới; Lịch sử văn minh thế giới; Nhập môn văn hóa du lịch; Chính sách văn hóa",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r063"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Triệu Phương Anh",
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-08",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Truyền thông trong lãnh đạo, quản lý; Văn hóa gia đình; Luật Thương mại; Văn bản quản lý nhà nước và kỹ thuật soạn thảo văn bản; Luật Tố tụng dân sự",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r064"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Vũ Thị Thu Hằng",
+    "Đoàn Thị Vượng",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-10",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Tiếng Anh 2; Công tác lưu trữ; Đọc-Viết nâng cao Advanced Reading-Writing",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r065"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-10",
+   "time": "13:30",
+   "timeText": "13h30",
+   "hp": "Định chủ đề, định từ khóa tài liệu (vấn đáp)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r066"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Vũ Thị Thu Hằng",
+    "Đoàn Thị Vượng",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-10",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Chính sách kinh tế; Luật Đất đai; Lý thuyết dịch Translation Theory",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r067"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-11",
+   "time": "13:30",
+   "timeText": "13h30",
+   "hp": "Luật Hành chính Việt Nam 1 (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r068"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-11",
+   "time": "15:00",
+   "timeText": "15h00",
+   "hp": "Luật Hành chính Việt Nam 1 (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r069"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-15",
+   "time": "08:00",
+   "timeText": "08h00",
+   "hp": "Phân tích công việc (vấn đáp)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r070"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Đoàn Thị Vượng",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-15",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Kỹ năng lập kế hoạch và ra quyết định quản lý; Cấu trúc dữ liệu và giải thuật; Pháp luật về sở hữu trí tuệ; Kỹ năng làm việc trong môi trường số",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r071"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-15",
+   "time": "13:30",
+   "timeText": "13h30",
+   "hp": "Pháp luật về thanh tra, khiếu nại, tố cáo (trắc nghiệm trên máy vi tính)",
+   "phong": "5 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r072"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-15",
+   "time": "15:00",
+   "timeText": "15h00",
+   "hp": "Pháp luật về thanh tra, khiếu nại, tố cáo (trắc nghiệm trên máy vi tính)",
+   "phong": "5 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r073"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Đoàn Thị Vượng",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-15",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Văn hóa chính trị; Hệ thống bầu cử; Chính phủ số; Tiếng Anh 3",
+   "phong": "25 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r074"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Nguyễn Đức Thiện",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-17",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Lịch sử hành chính nhà nước Việt Nam",
+   "phong": "22 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r075"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Nguyễn Đức Thiện",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-17",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Văn bản của Đảng và các tổ chức chính trị - xã hội; Kinh tế công cộng",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r076"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng",
+    "Nguyễn Đức Thiện",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-17",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Quản trị chiến lược; Công vụ, công chức; Hình thái học tiếng Anh English Morphology",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r077"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-18",
+   "time": "08:00",
+   "timeText": "08h00",
+   "hp": "Tổ chức khoa học tài liệu lưu trữ (vấn đáp)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r078"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lê Ngọc Hưng"
+   ],
+   "date": "2026-12-22",
+   "time": "08:00",
+   "timeText": "08h00",
+   "hp": "Phân tích công việc (vấn đáp)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r079"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Lê Ngọc Hưng",
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-22",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Kinh tế chính trị quốc tế; Kinh tế lượng; Luật Tài chính",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r080"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Lê Ngọc Hưng",
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-22",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Tổ chức bộ máy hành chính nhà nước; Tiếng Pháp 1 French 1",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r081"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-23",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Luật Tố tụng hành chính (trắc nghiệm trên máy vi tính)",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r082"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-23",
+   "time": "10:30",
+   "timeText": "10h30",
+   "hp": "Luật Tố tụng hành chính (trắc nghiệm trên máy vi tính)",
+   "phong": "6 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r083"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-24",
+   "time": "08:00",
+   "timeText": "08h00",
+   "hp": "Phương pháp phiên dịch Interpretation Methods (vấn đáp)",
+   "phong": "1 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r084"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Phạm Phương Mai",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-24",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Quản lý nhân sự hành chính nhà nước; Xây dựng Đảng về chính trị",
+   "phong": "27 phòng",
+   "note": "Công văn ghi Khoa Luật 6 người, chỉ nêu Nhóm HC (1); tạm bố trí 3 người cho Tổ, cần xác nhận.",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r085"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Phạm Phương Mai",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-24",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Lý luận về nghiệp vụ công tác tổ chức; Lãnh đạo và quản lý cấp cơ sở; Quản lý nhân sự hành chính nhà nước; Luật Quốc tế; Quản lý nhà nước về du lịch",
+   "phong": "27 phòng",
+   "note": "Công văn ghi Khoa Luật 6 người, chỉ nêu Nhóm HC (1); tạm bố trí 3 người cho Tổ, cần xác nhận.",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r086"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Phạm Phương Mai",
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-25",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Quản trị kinh doanh; Luật Lao động; Nghe- Nói nâng cao Advanced Listening-Speaking",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r087"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Nhâm Thuý Lan",
+    "Lê Ngọc Hưng",
+    "Phạm Phương Mai"
+   ],
+   "date": "2026-12-28",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Luật Tố tụng hình sự; Xây dựng Đảng về tổ chức; Địa chính trị; Ngữ dụng học Tiếng Anh  English Pragmatics; Những vấn đề cơ bản về chính sách công",
+   "phong": "27 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r088"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Phạm Phương Mai",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-29",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Lịch sử Đảng Cộng sản Việt Nam",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r089"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Phạm Phương Mai",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-29",
+   "time": "13:00",
+   "timeText": "13h00",
+   "hp": "Lịch sử Đảng Cộng sản Việt Nam",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r090"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Triệu Phương Anh",
+    "Phạm Phương Mai",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-29",
+   "time": "15:30",
+   "timeText": "15h30",
+   "hp": "Lịch sử Đảng Cộng sản Việt Nam",
+   "phong": "26 phòng",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r091"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-30",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r092"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-30",
+   "time": "10:30",
+   "timeText": "10h30",
+   "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r093"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-31",
+   "time": "09:00",
+   "timeText": "09h00",
+   "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r094"
+  },
+  {
+   "type": "coithi",
+   "exam": null,
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-31",
+   "time": "10:30",
+   "timeText": "10h30",
+   "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+   "phong": "8 phòng máy",
+   "note": "",
+   "ky": "K24 · HK V · Hà Nội",
+   "coso": "Hà Nội",
+   "src": "s2",
+   "id": "r095"
+  },
+  {
+   "type": "rade",
+   "exam": "x12",
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-07",
+   "note": "Hạn nộp đề",
+   "id": "r096"
+  },
+  {
+   "type": "cham",
+   "exam": "x12",
+   "who": [
+    "Đoàn Thị Vượng",
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": null,
+   "note": "Chấm thi từ ngày 15/12/2026",
+   "id": "r097",
+   "from": "2026-12-15"
+  },
+  {
+   "type": "rade",
+   "exam": "x13",
+   "who": [
+    "Vũ Văn Tính"
+   ],
+   "date": "2026-12-04",
+   "note": "Hạn nộp đề",
+   "id": "r098"
+  },
+  {
+   "type": "cham",
+   "exam": "x13",
+   "who": [
+    "Vũ Văn Tính",
+    "Lưu Thị Thu Hương"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r099",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x14",
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-12-09",
+   "note": "Hạn nộp đề",
+   "id": "r100"
+  },
+  {
+   "type": "cham",
+   "exam": "x14",
+   "who": [
+    "Đoàn Thị Vượng",
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r101",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x15",
+   "who": [
+    "Nguyễn Thị Hồng Luyến"
+   ],
+   "date": "2026-12-02",
+   "note": "Hạn nộp đề — Phân hiệu thông báo",
+   "id": "r102"
+  },
+  {
+   "type": "cham",
+   "exam": "x15",
+   "who": [
+    "Nguyễn Thị Hồng Luyến",
+    "Lưu Thị Thu Hương"
+   ],
+   "date": null,
+   "note": "Chấm thi từ ngày 10/12/2026",
+   "id": "r103",
+   "from": "2026-12-10"
+  },
+  {
+   "type": "rade",
+   "exam": "x16",
+   "who": [
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-04",
+   "note": "Hạn nộp đề",
+   "id": "r104"
+  },
+  {
+   "type": "cham",
+   "exam": "x16",
+   "who": [
+    "Ngô Văn Linh",
+    "Nguyễn Thu An"
+   ],
+   "date": null,
+   "note": "Chấm thi từ ngày 14/12/2026",
+   "id": "r105",
+   "from": "2026-12-14"
+  },
+  {
+   "type": "rade",
+   "exam": "x17",
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-09",
+   "note": "Hạn nộp đề",
+   "id": "r106"
+  },
+  {
+   "type": "cham",
+   "exam": "x17",
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Lê Ngọc Hưng"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r107",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x18",
+   "who": [
+    "Nguyễn Thị Hồng Luyến"
+   ],
+   "date": "2026-12-14",
+   "note": "Hạn nộp đề — Phân hiệu thông báo",
+   "id": "r108"
+  },
+  {
+   "type": "cham",
+   "exam": "x18",
+   "who": [
+    "Nguyễn Thị Hồng Luyến",
+    "Hoàng Diệu Linh"
+   ],
+   "date": null,
+   "note": "Chấm thi từ ngày 22/12/2026",
+   "id": "r109",
+   "from": "2026-12-22"
+  },
+  {
+   "type": "rade",
+   "exam": "x19",
+   "who": [
+    "Nguyễn Hùng"
+   ],
+   "date": "2026-12-16",
+   "note": "Hạn nộp đề — Phân hiệu thông báo",
+   "id": "r110"
+  },
+  {
+   "type": "cham",
+   "exam": "x19",
+   "who": [
+    "Nguyễn Hùng",
+    "Nguyễn Đức Thiện"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r111",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x20",
+   "who": [
+    "Vũ Văn Tính"
+   ],
+   "date": "2026-12-08",
+   "note": "Hạn nộp đề",
+   "id": "r112"
+  },
+  {
+   "type": "cham",
+   "exam": "x20",
+   "who": [
+    "Vũ Văn Tính",
+    "Trần Thị Lan Anh"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r113",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x21",
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-16",
+   "note": "Hạn nộp đề",
+   "id": "r114"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x21",
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-23",
+   "time": "",
+   "lop": "2505LHOH",
+   "note": "Hỏi thi vấn đáp tại Phân hiệu",
+   "id": "r115"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x22",
+   "who": [
+    "Lưu Thị Thu Hương",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-24",
+   "time": "",
+   "lop": "2505TTRD",
+   "note": "Hỏi thi vấn đáp tại Phân hiệu",
+   "id": "r116"
+  },
+  {
+   "type": "hoithi",
+   "exam": "x23",
+   "who": [
+    "Nguyễn Đức Thiện",
+    "Hoàng Diệu Linh"
+   ],
+   "date": "2026-12-25",
+   "time": "",
+   "lop": "2505TTRE",
+   "note": "Hỏi thi vấn đáp tại Phân hiệu",
+   "id": "r117"
+  },
+  {
+   "type": "rade",
+   "exam": "x24",
+   "who": [
+    "Nguyễn Hùng"
+   ],
+   "date": "2026-12-21",
+   "note": "Hạn nộp đề — Phân hiệu thông báo",
+   "id": "r118"
+  },
+  {
+   "type": "cham",
+   "exam": "x24",
+   "who": [
+    "Nguyễn Hùng",
+    "Nguyễn Đức Thiện"
+   ],
+   "date": null,
+   "note": "Chấm thi từ ngày 29/12/2026",
+   "id": "r119",
+   "from": "2026-12-29"
+  },
+  {
+   "type": "rade",
+   "exam": "x25",
+   "who": [
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": "2026-12-15",
+   "note": "Hạn nộp đề",
+   "id": "r120"
+  },
+  {
+   "type": "cham",
+   "exam": "x25",
+   "who": [
+    "Vũ Thị Thu Hằng",
+    "Nguyễn Thu An"
+   ],
+   "date": null,
+   "note": "Chấm thi (theo lịch Phân hiệu)",
+   "id": "r121",
+   "from": null
+  },
+  {
+   "type": "rade",
+   "exam": "x26",
+   "who": [
+    "Vũ Thị Thu Hằng"
+   ],
+   "date": "2026-11-14",
+   "note": "Hạn nộp đề",
+   "id": "r122"
+  },
+  {
+   "type": "rade",
+   "exam": "x26",
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-11-14",
+   "note": "Hạn nộp đề",
+   "id": "r123"
+  },
+  {
+   "type": "rade",
+   "exam": "x27",
+   "who": [
+    "Đoàn Thị Vượng"
+   ],
+   "date": "2026-11-30",
+   "note": "Hạn nộp đề (đề tay)",
+   "id": "r124"
+  },
+  {
+   "type": "rade",
+   "exam": "x28",
+   "who": [
+    "Lưu Thị Thu Hương"
+   ],
+   "date": "2026-12-02",
+   "note": "Hạn nộp đề (đề tay)",
+   "id": "r125"
+  },
+  {
+   "type": "rade",
+   "exam": "x29",
+   "who": [
+    "Lê Ngọc Hưng"
+   ],
+   "date": "2026-12-08",
+   "note": "Hạn nộp đề (đề tay)",
+   "id": "r126"
+  },
+  {
+   "type": "rade",
+   "exam": "x30",
+   "who": [
+    "Nguyễn Đức Thiện"
+   ],
+   "date": "2026-12-09",
+   "note": "Hạn nộp đề (đề tay)",
+   "id": "r127"
+  },
+  {
+   "type": "rade",
+   "exam": "x31",
+   "who": [
+    "Ngô Văn Linh"
+   ],
+   "date": "2026-12-11",
+   "note": "Hạn nộp đề (đề tay)",
+   "id": "r128"
+  },
+  {
+   "type": "rade",
+   "exam": "x32",
+   "who": [
+    "Nhâm Thuý Lan"
+   ],
+   "date": "2026-12-11",
+   "note": "Hạn nộp đề (đề tay) — tên ghi tắt “Cô Lan”, cần xác nhận",
+   "id": "r129"
+  }
+ ]
+}
