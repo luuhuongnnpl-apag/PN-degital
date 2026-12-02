@@ -6,7 +6,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var D = null, EX = {}, ITEMS = [], CONF = [], CONF_BY = {}, NOTES = {}, FB = null, CUR = "lich";
   // Đánh dấu của từng người (Firestore pct_note/{mãViệc__tên}): done, thay (người coi hộ), note
-  var DONE_LABEL = { rade: "Đã nộp đề", coithi: "Đã coi xong", hoithi: "Đã hỏi thi xong", cham: "Đã chấm xong, nộp điểm" };
+  var DONE_LABEL = { rade: "Đã nộp đề", coithi: "Đã coi xong", hoithi: "Đã hỏi thi xong", cham: "Đã chấm xong, nộp điểm", phuckhao: "Đã chấm phúc khảo" };
   var TYPES = {
     coithi: { name: "Coi thi", cls: "t-coi" },
     hoithi: { name: "Hỏi thi vấn đáp", cls: "t-hoi" },
@@ -105,11 +105,11 @@
     if (e && (it.type === "rade" || it.type === "cham")) meta.push("Thi " + fmt(e.ngay) + (e.nhanDe ? " (nhận đề)" : ""));
     if (meta.length) h += '<div class="c-meta">' + esc(meta.join(" · ")) + "</div>";
     var notes = [];
-    if (it.who.length) h += '<div class="c-who">' + it.who.map(function (w) {
+    if (it.who.length) h += '<div class="c-who" title="Bấm vào tên để đánh dấu, nhờ coi hộ, ghi chú">' + it.who.map(function (w) {
       var n = noteOf(it, w), real = n && n.thay ? n.thay : w;
       if (n && n.note) notes.push(w.split(" ").pop() + ": " + n.note);
       var lab = n && n.thay ? "<s>" + esc(w) + "</s> → " + esc(n.thay) + " <i>coi hộ</i>" : esc(w);
-      return '<span class="' + (c && c[real] ? "w-bad" : "") + (opts.me === w || opts.me === real ? " w-me" : "") + (n && n.done ? " w-done" : "") + '" title="' + (n && n.done ? esc(DONE_LABEL[it.type] || "Đã xong") : "") + '">' + (n && n.done ? "✓ " : "") + lab + "</span>";
+      return '<button type="button" data-id="' + esc(it.id) + '" data-w="' + esc(w) + '" class="chip' + (c && c[real] ? " w-bad" : "") + (opts.me === w || opts.me === real ? " w-me" : "") + (n && n.done ? " w-done" : "") + '" title="' + (n && n.done ? esc(DONE_LABEL[it.type] || "Đã xong") : "") + '">' + (n && n.done ? "✓ " : "") + lab + "</button>";
     }).join("") + "</div>";
     if (notes.length) h += '<div class="c-memo">✎ ' + esc(notes.join(" · ")) + "</div>";
     if (it.note && it.type !== "rade" && it.type !== "phuckhao") h += '<div class="c-note">' + esc(it.note) + "</div>";
@@ -170,11 +170,15 @@
   }
   var pastOpen = false;
   // Ô đánh dấu + coi hộ + ghi chú — chỉ người được phân công sửa phần của mình
-  function editor(it, me) {
+  function editor(it, me, w) {
+    if (w) return edBox(it, w);
     if (it.who.indexOf(me) < 0) {
       var by = it.who.filter(function (w) { var n = noteOf(it, w); return n && n.thay === me; });
       return by.length ? '<div class="ed ed-sub">Coi hộ cho: <b>' + esc(by.join(", ")) + "</b></div>" : "";
     }
+    return edBox(it, me);
+  }
+  function edBox(it, me) {
     if (!DONE_LABEL[it.type]) return "";
     var n = noteOf(it, me) || {}, k = esc(nkey(it, me)), dis = FB ? "" : " disabled";
     var h = '<div class="ed" data-k="' + k + '" data-id="' + esc(it.id) + '">';
@@ -313,9 +317,10 @@
     try {
       var app = firebase.initializeApp({ apiKey: "AIzaSyCIYY-dzhJ4rUYsXvBQivIxcziUC3hR1-U", authDomain: "phuc-nguyen-library.firebaseapp.com", projectId: "phuc-nguyen-library", storageBucket: "phuc-nguyen-library.firebasestorage.app", messagingSenderId: "842652271567", appId: "1:842652271567:web:e1e23a9d3a0f21d07988ba" }, "pct");
       var db = app.firestore(), auth = app.auth();
+      FB = { db: db, auth: auth };
       db.collection("pct_note").onSnapshot(function (q) {
         NOTES = {}; q.forEach(function (d) { NOTES[d.id] = d.data(); });
-        FB = { db: db, auth: auth }; findConflicts(); refresh();
+        findConflicts(); refresh(); dlgSync();
       }, function (e) { console.warn(e); toast("Chưa bật được chức năng đánh dấu (cần cập nhật quy tắc Firestore)."); });
     } catch (e) { console.warn(e); }
   }
@@ -326,7 +331,7 @@
     if (CUR !== "nguon") RENDER[CUR]();
   }
   function save(ed) {
-    var me = $("#meSel").value, k = ed.dataset.k, st = ed.querySelector(".ed-st");
+    var me = $("#meSel").value || "Khách", k = ed.dataset.k, st = ed.querySelector(".ed-st");
     var data = { done: ed.querySelector('[data-f="done"]').checked, thay: (ed.querySelector('[data-f="thay"]') || {}).value || "", note: ed.querySelector('[data-f="note"]').value.trim().slice(0, 300), by: me };
     var old = NOTES[k] || {};
     if (old.done === data.done && (old.thay || "") === data.thay && (old.note || "") === data.note) return;
@@ -341,6 +346,23 @@
       .catch(function (e) { st.textContent = "Chưa lưu được: " + e.message; st.className = "ed-st bad"; });
   }
   $("#meBody").addEventListener("change", function (e) { var ed = e.target.closest(".ed[data-k]"); if (ed && FB) save(ed); });
+  // Hộp đánh dấu cho bất kỳ ai: bấm vào tên trên thẻ việc
+  var DLG = null;
+  function openDlg(id, w) {
+    var it = ITEMS.find(function (x) { return x.id === id; }); if (!it) return;
+    DLG = { it: it, w: w };
+    $("#dlgBody").innerHTML = '<div class="dlg-h">' + esc(TYPES[it.type].name) + (it.date ? " · " + fmt(it.date) : "") + '</div><div class="dlg-hp">' + esc(it.hpName) + '</div><div class="dlg-w">Người được phân công: <b>' + esc(titled(w)) + "</b></div>" +
+      (DONE_LABEL[it.type] ? edBox(it, w) : '<p class="muted">Việc này không cần đánh dấu.</p>') +
+      '<p class="muted dlg-by">Ghi nhận bởi: <b>' + esc($("#meSel").value || "Khách") + "</b>" + ($("#meSel").value ? "" : " — chọn tên ở tab CỦA TÔI để ghi đúng người ghi") + "</p>";
+    $("#dlg").showModal();
+  }
+  function dlgSync() { /* giữ nguyên ô đang mở; trạng thái lưu hiện tại chỗ */ }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip[data-id]"); if (b && !b.closest("#dlg")) { e.preventDefault(); openDlg(b.dataset.id, b.dataset.w); }
+  });
+  $("#dlg").addEventListener("change", function (e) { var ed = e.target.closest(".ed[data-k]"); if (ed && FB) save(ed); });
+  $("#dlg").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f === "note") { e.preventDefault(); e.target.blur(); } });
+  $("#dlgClose").addEventListener("click", function () { var a = document.activeElement; if (a && a.blur) a.blur(); setTimeout(function () { $("#dlg").close(); }, 50); });
   $("#meBody").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset.f === "note") e.target.blur(); });
 
   /* ---------- Điều hướng ---------- */
