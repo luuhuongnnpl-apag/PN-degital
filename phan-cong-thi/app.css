@@ -122,3 +122,5 @@ details.past{margin-top:16px}details.past summary{cursor:pointer;font-weight:700
 .dlg-hp{font-weight:700;color:var(--navy);font-size:15px;margin:2px 0 6px}
 .dlg-w{margin-bottom:6px}.dlg .ed{padding:10px}.dlg-by{margin:8px 0 0}
 .dlg-f{display:flex;justify-content:flex-end;margin-top:10px}
+
+.card.is-done{opacity:.55}.card.is-done .c-hp{text-decoration:line-through}

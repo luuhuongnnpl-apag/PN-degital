@@ -6,7 +6,7 @@
 <title>Phân công thi · Tổ Lý luận NN&amp;PL – Kỹ năng</title>
 <meta name="description" content="Lịch ra đề, coi thi, hỏi thi, chấm thi của Tổ Lý luận Nhà nước và pháp luật – Kỹ năng, Khoa Luật.">
 <link rel="icon" href="../assets/logo.png">
-<link rel="stylesheet" href="./app.css?v=20261202d">
+<link rel="stylesheet" href="./app.css?v=20261202e">
 </head>
 <body>
 <header class="top">
@@ -36,13 +36,14 @@
       <label>Cơ sở<select id="fCoso"></select></label>
       <label>Cán bộ<select id="fWho"></select></label>
       <label class="chk"><input type="checkbox" id="fPast"> Hiện cả việc đã qua</label>
+      <label class="chk"><input type="checkbox" id="fDone"> Hiện cả việc đã xong ✓</label>
     </div>
     <div class="types" id="fTypes" role="group" aria-label="Loại việc"></div>
     <div class="table-wrap"><table class="day-table">
       <thead><tr><th class="dt-day">THỨ, NGÀY</th><th>SÁNG<small>trước 12h00</small></th><th>CHIỀU<small>12h00 – 18h00</small></th><th>KHÁC<small>hạn nộp, việc không ghi giờ, buổi tối</small></th></tr></thead>
       <tbody id="lichBody"></tbody>
     </table></div>
-    <p class="legend">Chỉ hiện ngày có việc. Thẻ viền đỏ ⚠ là việc bị trùng lịch — xem tab CẢNH BÁO TRÙNG.</p>
+    <p class="legend">Chỉ hiện ngày có việc. Thẻ viền đỏ ⚠ là việc bị trùng lịch — xem tab CẢNH BÁO TRÙNG. Việc mọi người đã tick xong được ẩn; tick “Hiện cả việc đã xong” để xem lại (hiện mờ, gạch ngang).</p>
   </section>
 
   <section id="p-toi" class="panel" hidden>
@@ -74,6 +75,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="./app.js?v=20261202d"></script>
+<script src="./app.js?v=20261202e"></script>
 </body>
 </html>
