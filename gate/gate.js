@@ -44,6 +44,9 @@
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   function abOf(l) { return (l.ab || String(l.name || "?").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 3)).toUpperCase(); }
   function colorOf(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return PALETTE[h % PALETTE.length]; }
+  // Trạng thái đồng bộ với máy chủ — để biết link mới đã lên chung hay mới chỉ nằm trong máy này
+  function sync(kind, msg) { var e = $("#sync"); e.className = "sync " + kind; e.textContent = msg; }
+  function hm(d) { return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + " " + ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2); }
   function toast(m) { var t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3500); }
   function isPN(u) { return /luuhuongnnpl-apag\.github\.io/.test(u); }
 
@@ -90,7 +93,7 @@
     if (!FB || !ADMIN) return;
     FB.db.doc("png/config").set({ groups: CFG.groups, by: USER.email, t: firebase.firestore.FieldValue.serverTimestamp() })
       .then(function () { toast(msg || "Đã lưu."); })
-      .catch(function (e) { toast("Chưa lưu được lên máy chủ: " + e.message); });
+      .catch(function (e) { toast("Chưa lưu được lên máy chủ: " + e.message); sync("bad", "⚠ Thay đổi mới chỉ lưu trong máy này, CHƯA lên máy chủ (" + e.message + ")."); });
   }
   var EDIT = null; // {gid, lid} hoặc {gid} khi thêm mới
   function openDlg(gid, lid) {
@@ -155,10 +158,13 @@
       var app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ apiKey: "AIzaSyCIYY-dzhJ4rUYsXvBQivIxcziUC3hR1-U", authDomain: "phuc-nguyen-library.firebaseapp.com", projectId: "phuc-nguyen-library", storageBucket: "phuc-nguyen-library.firebasestorage.app", messagingSenderId: "842652271567", appId: "1:842652271567:web:e1e23a9d3a0f21d07988ba" });
       FB = { db: app.firestore(), auth: app.auth() };
       FB.db.doc("png/config").onSnapshot(function (d) {
-        if (d.exists && d.data().groups) { CFG = { groups: d.data().groups }; LS.set("png-cfg", CFG); }
-        else if (!LS.get("png-cfg")) CFG = JSON.parse(JSON.stringify(DEF));
+        if (d.exists && d.data().groups) {
+          CFG = { groups: d.data().groups }; LS.set("png-cfg", CFG);
+          var t = d.data().t && d.data().t.toDate ? d.data().t.toDate() : null;
+          sync("ok", "☁ Đã đồng bộ máy chủ" + (t ? " · cập nhật lần cuối " + hm(t) : ""));
+        } else { if (!LS.get("png-cfg")) CFG = JSON.parse(JSON.stringify(DEF)); sync("warn", "Máy chủ chưa có danh sách — đang dùng bộ mặc định. Quản trị thêm một link là danh sách lên máy chủ."); }
         if (!$("#dlg").open) render();
-      }, function () { /* chưa có quyền đọc công khai: dùng bản trong máy / mặc định */ });
+      }, function (e) { sync("bad", "⚠ Không đọc được danh sách trên máy chủ (" + e.code + ") — đang hiện bản lưu trong máy / mặc định. Cần quy tắc Firestore cho png."); });
       FB.auth.onAuthStateChanged(function (u) {
         USER = u && !u.isAnonymous ? u : null;
         ADMIN = !!(USER && ADMINS.indexOf((USER.email || "").toLowerCase()) >= 0);

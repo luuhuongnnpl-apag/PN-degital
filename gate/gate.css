@@ -61,3 +61,4 @@ a.lnk:hover{box-shadow:var(--shh);transform:translateY(-1px)}
   .wrap{padding:0 10px}.grp{padding:12px}.links{grid-template-columns:1fr 1fr;gap:8px}
   .lnk{padding:8px;gap:8px}.ic{width:36px;height:36px}.row{flex-direction:column;gap:0}.fld.sm{flex:1}
 }
+.sync{font-size:12px;margin:-8px 0 14px;color:var(--muted)}.sync.ok{color:#2e7d4f}.sync.warn{color:#b45309}.sync.bad{color:#b3261e;font-weight:700}
