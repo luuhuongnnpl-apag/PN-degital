@@ -122,5 +122,9 @@ service cloud.firestore {
         && request.resource.data.t == request.time;
       allow update, delete: if isAdmin();
     }
+      // ===== PNG - Phúc Nguyên Gate (03/12/2026): ai cũng xem; sửa do quản trị (khối mặc định của tệp chung) =====
+    match /png/{id} {
+      allow read: if true;
+    }
   }
 }
