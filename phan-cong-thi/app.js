@@ -1,6 +1,7 @@
 /* PHÚC NGUYÊN · PHÂN CÔNG THI (bản thử 02/12/2026)
    Dữ liệu: data.json (dựng từ các file phân công của Tổ). Công khai, chỉ đọc.
-   Loại việc: rade (hạn nộp đề) · coithi · hoithi (hỏi thi vấn đáp) · cham (chấm thi) · phuckhao · nhapdiem (sinh tự động: ngày thi − rules.nhapDiem). */
+   Loại việc: rade (hạn nộp đề) · coithi · hoithi (hỏi thi vấn đáp) · cham (chấm thi) · phuckhao.
+   03/12/2026: bỏ hạn nhập điểm (nhiều lớp trong kế hoạch thi không phải lớp người trong Tổ dạy; GV dạy lớp tự theo dõi). */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
@@ -12,7 +13,6 @@
     hoithi: { name: "Hỏi thi vấn đáp", cls: "t-hoi" },
     rade: { name: "Hạn nộp đề", cls: "t-de" },
     cham: { name: "Chấm thi", cls: "t-cham" },
-    nhapdiem: { name: "Hạn nhập điểm QT", cls: "t-diem" },
     phuckhao: { name: "Chấm phúc khảo", cls: "t-pk" }
   };
   var DOW = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
@@ -50,11 +50,6 @@
       if (r.type === "cham") { it.date = r.date || r.from || null; it.until = r.date || null; }
       it.span = spanOf(it);
       return it;
-    });
-    // Hạn nhập điểm quá trình: ngày thi − rules.nhapDiem (không gắn người — GV dạy lớp tự theo dõi)
-    D.exams.forEach(function (e) {
-      if (!e.ngay) return;
-      ITEMS.push({ id: "nd-" + e.id, type: "nhapdiem", exam: e.id, who: [], date: addDays(e.ngay, -D.rules.nhapDiem), ky: e.ky, coso: e.coso, src: e.src, hpName: e.hp, note: "Trước ngày thi " + D.rules.nhapDiem + " ngày (" + fmt(e.ngay) + ")" });
     });
     findConflicts();
   }
@@ -132,7 +127,7 @@
   }
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
   function people(inToOnly) { return D.members.filter(function (m) { return !inToOnly || m.inTo; }).map(function (m) { return [m.name, (m.title ? m.title + " " : "") + m.name + (m.inTo ? "" : " (ngoài Tổ)")]; }); }
-  var typeOn = { coithi: 1, hoithi: 1, rade: 1, cham: 1, nhapdiem: 1, phuckhao: 0 };
+  var typeOn = { coithi: 1, hoithi: 1, rade: 1, cham: 1, phuckhao: 0 };
   function initFilters() {
     var kys = uniq(ITEMS.map(function (i) { return i.ky; }));
     fill($("#fKy"), kys.map(function (k) { return [k, k]; }), "Tất cả kỳ thi");
@@ -254,17 +249,16 @@
     });
     var t0 = today(), h = "";
     Object.keys(groups).forEach(function (k) {
-      h += '<h3 class="sec">' + esc(k) + "</h3>" + '<div class="table-wrap"><table class="grid hp"><thead><tr><th>Học phần</th><th>Hình thức</th><th>Ngày thi</th><th>Ra đề · hạn nộp</th><th>Hỏi thi / chấm thi</th><th>Phúc khảo</th><th>Hạn nhập điểm QT</th></tr></thead><tbody>';
+      h += '<h3 class="sec">' + esc(k) + "</h3>" + '<div class="table-wrap"><table class="grid hp"><thead><tr><th>Học phần</th><th>Hình thức</th><th>Ngày thi</th><th>Ra đề · hạn nộp</th><th>Hỏi thi / chấm thi</th><th>Phúc khảo</th></tr></thead><tbody>';
       groups[k].sort(function (a, b) { return a.e.ngay < b.e.ngay ? -1 : 1; }).forEach(function (g) {
-        var e = g.e, nd = addDays(e.ngay, -D.rules.nhapDiem);
+        var e = g.e;
         var cham = g.recs.filter(function (r) { return r.type === "cham" || r.type === "hoithi"; }).map(function (r) {
           return '<div class="' + (CONF_BY[r.id] ? "bad" : "") + '">' + (CONF_BY[r.id] ? "⚠ " : "") + (r.type === "hoithi" ? fmtShort(r.date) + (r.lop ? " · " + esc(r.lop) : "") + ": " : r.until ? "Hạn " + fmtShort(r.until) + ": " : r.from ? "Từ " + fmtShort(r.from) + ": " : "") + esc(r.who.join(", ")) + "</div>";
         }).join("");
         h += "<tr><td><b>" + esc(e.hp) + "</b>" + (e.ma ? '<div class="muted">' + esc(e.ma) + (e.tc ? " · " + esc(e.tc) + " TC" : "") + "</div>" : e.tc ? '<div class="muted">' + esc(e.tc) + " TC</div>" : "") + (e.lop ? '<div class="muted">' + esc(e.lop) + "</div>" : "") + "</td>" +
           "<td>" + esc(e.hinhThuc) + "</td><td>" + (e.nhanDe ? "Nhận đề " + esc(e.ngayText.replace(/^.*?(\d)/, "$1")) : fmt(e.ngay)) + "</td>" +
           "<td>" + e.raDe.map(function (w) { var r = g.recs.find(function (x) { return x.type === "rade" && x.who[0] === w; }), n = r && noteOf(r, w); return esc(w) + (n && n.done ? ' <span class="okb">✓ đã nộp</span>' : ""); }).join(", ") + '<div class="' + (e.hanDe < t0 ? "muted" : dayDiff(e.hanDe) <= 7 ? "hot" : "") + '">Hạn ' + fmt(e.hanDe) + "</div>" + (e.raDeNote ? '<div class="muted">' + esc(e.raDeNote) + "</div>" : "") + "</td>" +
-          "<td>" + (cham || '<span class="muted">—</span>') + "</td><td>" + (e.phucKhao.length ? esc(e.phucKhao.join(", ")) : '<span class="muted">—</span>') + "</td>" +
-          '<td class="' + (nd < t0 ? "muted" : dayDiff(nd) <= 7 ? "hot" : "") + '">' + fmt(nd) + "</td></tr>";
+          "<td>" + (cham || '<span class="muted">—</span>') + "</td><td>" + (e.phucKhao.length ? esc(e.phucKhao.join(", ")) : '<span class="muted">—</span>') + "</td></tr>";
       });
       h += "</tbody></table></div>";
     });
@@ -299,11 +293,11 @@
 
   /* ---------- NGUỒN ---------- */
   function renderSrc() {
-    var cnt = {}; ITEMS.forEach(function (i) { if (i.type !== "nhapdiem") cnt[i.src] = (cnt[i.src] || 0) + 1; });
+    var cnt = {}; ITEMS.forEach(function (i) { cnt[i.src] = (cnt[i.src] || 0) + 1; });
     $("#srcBody").innerHTML = '<h3 class="sec">CÁC FILE ĐÃ ĐƯA VÀO</h3><div class="table-wrap"><table class="grid"><thead><tr><th>File</th><th>Ngày bản</th><th>Kỳ thi</th><th>Số việc</th><th>Ghi chú</th></tr></thead><tbody>' +
       D.sources.map(function (s) { return '<tr class="' + (s.old ? "old" : "") + '"><td>' + esc(s.file) + "</td><td>" + fmt(s.ngay) + "</td><td>" + esc(s.ky) + '</td><td class="num">' + (cnt[s.id] || (s.old ? "—" : 0)) + "</td><td>" + esc(s.note) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       '<h3 class="sec">ĐÁNH DẤU, GHI CHÚ GẦN ĐÂY</h3><div id="logBody" class="muted">Đang tải…</div>' +
-      '<h3 class="sec">QUY ƯỚC</h3><ul class="rules"><li>Cùng một kỳ thi có nhiều bản: lấy bản có ngày sau cùng.</li><li>Hạn nộp đề: theo file; file không ghi thì tính trước ngày thi ' + D.rules.hanDe + " ngày (bài tập lớn: trước ngày nhận đề).</li><li>Hạn nhập điểm quá trình: trước ngày thi " + D.rules.nhapDiem + " ngày — giảng viên dạy lớp tự theo dõi.</li><li>Thời gian chấm: theo phân công trong file.</li><li>PH Đà Nẵng: chỉ lấy các dòng tô nền (việc của Tổ). Người chỉ có tên ở file Phân hiệu ghi là “ngoài Tổ”.</li></ul>";
+      '<h3 class="sec">QUY ƯỚC</h3><ul class="rules"><li>Cùng một kỳ thi có nhiều bản: lấy bản có ngày sau cùng.</li><li>Hạn nộp đề: theo file; file không ghi thì tính trước ngày thi ' + D.rules.hanDe + " ngày (bài tập lớn: trước ngày nhận đề).</li><li>Không theo dõi hạn nhập điểm quá trình ở đây (giảng viên dạy lớp tự theo dõi).</li><li>Thời gian chấm: theo phân công trong file.</li><li>PH Đà Nẵng: chỉ lấy các dòng tô nền (việc của Tổ). Người chỉ có tên ở file Phân hiệu ghi là “ngoài Tổ”.</li></ul>";
   }
 
   function loadLog() {
