@@ -137,3 +137,11 @@ button.sum-i:disabled{opacity:.45;cursor:default}
 .me-table .ed{gap:6px 10px}.me-table .ed input[type=text]{flex-basis:100%;min-width:0}
 .c-hpd summary{cursor:pointer;font-size:11.5px;color:var(--muted);list-style:revert}
 .c-hpd .c-hp{font-weight:600;font-size:12px;margin-top:2px}
+
+/* 04/12/2026 — ghi chú gọn thay cho tick đã xong */
+.ed.ed-n{display:block;background:none;border:0;padding:0;margin-top:3px}
+.ed-n summary{cursor:pointer;font-size:11.5px;color:var(--muted);list-style:none;display:inline-block}
+.ed-n summary::-webkit-details-marker{display:none}
+.ed-n summary:hover{color:var(--navy)}
+.ed-n[open] summary{margin-bottom:4px}
+.ed-n input[type=text]{width:100%;padding:4px 7px;border:1px solid #cbd5e1;border-radius:5px;font-size:12.5px}

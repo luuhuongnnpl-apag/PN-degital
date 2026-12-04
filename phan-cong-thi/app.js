@@ -34,7 +34,8 @@
   function nkey(it, w) { return it.id + "__" + slug(w); }
   function noteOf(it, w) { return NOTES[nkey(it, w)] || null; }
   // Việc đã xong: mọi người được phân công đều đã tick
-  function isDone(it) { return !!DONE_LABEL[it.type] && it.who.length > 0 && it.who.every(function (w) { var n = noteOf(it, w); return n && n.done; }); }
+  // 04/12: bỏ tick "đã xong" — việc tự coi là xong khi đã qua ngày (chấm thi: qua hạn chấm)
+  function isDone(it) { var end = it.type === "cham" ? it.until : it.date; return !!end && end < today(); }
   function titled(n) { var m = D.members.find(function (x) { return x.name === n; }); return (m && m.title ? m.title + " " : "") + n; }
 
   /* ---------- Dựng danh sách việc ---------- */
@@ -109,7 +110,7 @@
       var n = noteOf(it, w), real = w;
       if (n && n.note) notes.push(w.split(" ").pop() + ": " + n.note);
       var lab = esc(w);
-      return '<button type="button" data-id="' + esc(it.id) + '" data-w="' + esc(w) + '" class="chip' + (c && c[real] ? " w-bad" : "") + (opts.me === w || opts.me === real ? " w-me" : "") + (n && n.done ? " w-done" : "") + '" title="' + (n && n.done ? esc(DONE_LABEL[it.type] || "Đã xong") : "") + '">' + (n && n.done ? "✓ " : "") + lab + "</button>";
+      return '<button type="button" data-id="' + esc(it.id) + '" data-w="' + esc(w) + '" class="chip' + (c && c[real] ? " w-bad" : "") + (opts.me === w || opts.me === real ? " w-me" : "") + '" title="Bấm để ghi chú">' + lab + "</button>";
     }).join("") + "</div>";
     if (notes.length) h += '<div class="c-memo">✎ ' + esc(notes.join(" · ")) + "</div>";
     if (it.note && it.type !== "rade" && it.type !== "phuckhao") h += '<div class="c-note">' + esc(it.note) + "</div>";
@@ -140,13 +141,13 @@
     $("#fTypes").innerHTML = Object.keys(TYPES).filter(function (k) { return k !== "phuckhao"; }).map(function (k) {
       return '<label class="tchip ' + TYPES[k].cls + '"><input type="checkbox" data-type="' + k + '"' + (typeOn[k] ? " checked" : "") + "> " + TYPES[k].name + "</label>";
     }).join("");
-    ["#fKy", "#fCoso", "#fWho", "#fPast", "#fDone"].forEach(function (s) { $(s).addEventListener("change", renderLich); });
+    ["#fKy", "#fCoso", "#fWho", "#fPast"].forEach(function (s) { $(s).addEventListener("change", renderLich); });
     $("#fTypes").addEventListener("change", function (e) { var k = e.target.dataset.type; if (k) { typeOn[k] = e.target.checked ? 1 : 0; renderLich(); } });
   }
   function renderLich() {
-    var ky = $("#fKy").value, cs = $("#fCoso").value, w = $("#fWho").value, past = $("#fPast").checked, showDone = $("#fDone").checked, t0 = today();
+    var ky = $("#fKy").value, cs = $("#fCoso").value, w = $("#fWho").value, past = $("#fPast").checked, t0 = today();
     var list = ITEMS.filter(function (it) {
-      return it.date && typeOn[it.type] && (!ky || it.ky === ky) && (!cs || it.coso === cs) && (!w || it.who.indexOf(w) >= 0) && (past || it.date >= t0) && (showDone || !isDone(it));
+      return it.date && typeOn[it.type] && (!ky || it.ky === ky) && (!cs || it.coso === cs) && (!w || it.who.indexOf(w) >= 0) && (past || it.date >= t0);
     });
     var days = {};
     list.forEach(function (it) { (days[it.date] = days[it.date] || []).push(it); });
@@ -168,21 +169,17 @@
     var n = dayDiff(d);
     return n < 0 ? '<span class="cd past">' + -n + " ngày trước</span>" : n === 0 ? '<span class="cd now">Hôm nay</span>' : n === 1 ? '<span class="cd now">Ngày mai</span>' : '<span class="cd' + (n <= 7 ? " soon" : "") + '">còn ' + n + " ngày</span>";
   }
-  var pastOpen = false, doneOpen = false, meType = "";
-  // Ô đánh dấu xong + ghi chú (công khai)
+  var pastOpen = false, meType = "";
+  // Chỉ còn ô ghi chú gọn (công khai): bấm ✎ để mở
   function editor(it, me, w) {
     if (w) return edBox(it, w);
     if (it.who.indexOf(me) < 0) return "";
     return edBox(it, me);
   }
   function edBox(it, me) {
-    if (!DONE_LABEL[it.type]) return "";
     var n = noteOf(it, me) || {}, k = esc(nkey(it, me)), dis = FB ? "" : " disabled";
-    var h = '<div class="ed" data-k="' + k + '" data-id="' + esc(it.id) + '">';
-    h += '<label class="ed-chk"><input type="checkbox" data-f="done"' + (n.done ? " checked" : "") + dis + "> " + DONE_LABEL[it.type] + "</label>";
-    h += '<input type="text" data-f="note" maxlength="300" placeholder="Ghi chú…" value="' + esc(n.note || "") + '"' + dis + ">";
-    h += '<span class="ed-st"></span></div>';
-    return h;
+    return '<details class="ed ed-n" data-k="' + k + '" data-id="' + esc(it.id) + '"><summary>✎ ' + (n.note ? "Sửa ghi chú" : "Ghi chú") + "</summary>" +
+      '<input type="text" data-f="note" maxlength="300" placeholder="VD: nhờ cô A coi hộ…" value="' + esc(n.note || "") + '"' + dis + '><span class="ed-st"></span></details>';
   }
   function renderMe() {
     var me = $("#meSel").value, body = $("#meBody");
@@ -190,19 +187,17 @@
     if (!me) { body.innerHTML = '<p class="muted">Chọn tên giảng viên để xem lịch của người đó — máy sẽ nhớ lần chọn gần nhất.</p>'; return; }
     LS.set("pnt-me", me);
     var pd = document.querySelector("#meBody details.past"); pastOpen = !!(pd && pd.open);
-    var dd = document.querySelector("#meBody details.done"); doneOpen = !!(dd && dd.open);
     var all = myItems(me), t0 = today(), ft = function (i) { return !meType || i.type === meType; };
-    var mineDone = function (i) { var n = noteOf(i, me); return !!(n && n.done); };
-    var done = all.filter(mineDone), act = all.filter(function (i) { return !mineDone(i); });
+    var done = all.filter(isDone), act = all.filter(function (i) { return !isDone(i); });
     var cnt = {}; all.forEach(function (i) { cnt[i.type] = (cnt[i.type] || 0) + 1; });
     if (meType && !cnt[meType]) meType = "";
     done = done.filter(ft); act = act.filter(ft);
-    var next = act.filter(function (i) { return i.date && i.date >= t0; }), past = act.filter(function (i) { return i.date && i.date < t0; }), nod = act.filter(function (i) { return !i.date; });
+    var next = act.filter(function (i) { return i.date && i.date >= t0; }).concat(act.filter(function (i) { return i.date && i.date < t0; })).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }), nod = act.filter(function (i) { return !i.date; });
     var mc = CONF.filter(function (c) { return c.who === me; });
     var h = '<div class="sum">' + ["coithi", "hoithi", "rade", "cham", "phuckhao"].map(function (k) { return '<button type="button" data-mt="' + k + '" class="sum-i ' + TYPES[k].cls + (meType === k ? " on" : "") + '"' + (cnt[k] ? "" : " disabled") + ' title="Bấm để chỉ xem ' + TYPES[k].name.toLowerCase() + '"><b>' + (cnt[k] || 0) + "</b><span>" + TYPES[k].name + "</span></button>"; }).join("") + "</div>";
     if (meType) h += '<p class="mt-on">Đang chỉ xem: <b>' + TYPES[meType].name + '</b> <button type="button" class="linkish" data-mt="">× Xem tất cả</button></p>';
     if (mc.length) h += '<div class="warn-box"><b>⚠ ' + mc.length + " chỗ trùng lịch cần xem lại</b>" + mc.map(function (c) { return "<div>" + fmt(c.date) + ": " + esc(TYPES[c.a.type].name + " " + c.a.hpName.slice(0, 40)) + " ↔ " + esc(TYPES[c.b.type].name + " " + c.b.hpName.slice(0, 40)) + " — " + esc(c.why) + "</div>"; }).join("") + "</div>";
-    var open = !FB ? '<p class="muted">Đang kết nối để đánh dấu, ghi chú…</p>' : "";
+    var open = !FB ? '<p class="muted">Đang kết nối để ghi chú…</p>' : "";
     var cm = function (i, d) { return '<div class="me-it">' + card(i, { me: me, compact: true, date: d }) + editor(i, me) + "</div>"; };
     h += open + '<h3 class="sec">SẮP TỚI · ' + next.length + " việc</h3>";
     if (next.length) {
@@ -212,15 +207,14 @@
       Object.keys(days).sort().forEach(function (d) {
         var cols = [[], [], []], dd = parse(d);
         days[d].forEach(function (it) { cols[colOf(it)[0]].push(it); });
-        h += '<tr class="' + (d === t0 ? "today-row" : "") + '"><th class="dt-day" scope="row"><div class="dname">' + DOW[dd.getDay()].toUpperCase() + '</div><div class="ddate">' + fmt(d) + "</div>" + countdown(d) + "</th>";
+        h += '<tr class="' + (d === t0 ? "today-row" : "") + '"><th class="dt-day" scope="row"><div class="dname">' + DOW[dd.getDay()].toUpperCase() + '</div><div class="ddate">' + fmt(d) + "</div>" + (d >= t0 ? countdown(d) : '<span class="cd soon">đang chấm</span>') + "</th>";
         cols.forEach(function (c, i) { h += '<td data-label="' + ["Sáng", "Chiều", "Khác"][i] + '"' + (c.length ? ' class="filled"' : "") + ">" + c.map(function (it) { return cm(it); }).join("") + "</td>"; });
         h += "</tr>";
       });
       h += "</tbody></table></div>";
     } else h += '<p class="muted">Không còn việc sắp tới' + (meType ? " thuộc loại này" : "") + ".</p>";
     if (nod.length) h += '<h3 class="sec">KHÔNG CÓ NGÀY CỐ ĐỊNH</h3><div class="cards">' + nod.map(function (i) { return cm(i); }).join("") + "</div>";
-    if (past.length) h += '<details class="past"' + (pastOpen ? " open" : "") + '><summary>Việc đã qua (' + past.length + ")</summary><div class=\"cards\">" + past.map(function (i) { return cm(i, true); }).join("") + "</div></details>";
-    if (done.length) h += '<details class="past done"' + (doneOpen ? " open" : "") + '><summary>✓ Đã xong (' + done.length + ")</summary><div class=\"cards\">" + done.map(function (i) { return cm(i, !!i.date); }).join("") + "</div></details>";
+    if (done.length) h += '<details class="past"' + (pastOpen ? " open" : "") + '><summary>✓ Đã xong — tự chuyển khi qua ngày (' + done.length + ")</summary><div class=\"cards\">" + done.map(function (i) { return cm(i, true); }).join("") + "</div></details>";
     body.innerHTML = h;
   }
   function ics() {
@@ -271,7 +265,7 @@
         }).join("");
         h += "<tr><td><b>" + esc(e.hp) + "</b>" + (e.ma ? '<div class="muted">' + esc(e.ma) + (e.tc ? " · " + esc(e.tc) + " TC" : "") + "</div>" : e.tc ? '<div class="muted">' + esc(e.tc) + " TC</div>" : "") + (e.lop ? '<div class="muted">' + esc(e.lop) + "</div>" : "") + "</td>" +
           "<td>" + esc(e.hinhThuc) + "</td><td>" + (e.nhanDe ? "Nhận đề " + esc(e.ngayText.replace(/^.*?(\d)/, "$1")) : fmt(e.ngay)) + "</td>" +
-          "<td>" + e.raDe.map(function (w) { var r = g.recs.find(function (x) { return x.type === "rade" && x.who[0] === w; }), n = r && noteOf(r, w); return esc(w) + (n && n.done ? ' <span class="okb">✓ đã nộp</span>' : ""); }).join(", ") + '<div class="' + (e.hanDe < t0 ? "muted" : dayDiff(e.hanDe) <= 7 ? "hot" : "") + '">Hạn ' + fmt(e.hanDe) + "</div>" + (e.raDeNote ? '<div class="muted">' + esc(e.raDeNote) + "</div>" : "") + "</td>" +
+          "<td>" + e.raDe.map(function (w) { var r = g.recs.find(function (x) { return x.type === "rade" && x.who[0] === w; }), n = r && noteOf(r, w); return esc(w) + ""; }).join(", ") + '<div class="' + (e.hanDe < t0 ? "muted" : dayDiff(e.hanDe) <= 7 ? "hot" : "") + '">Hạn ' + fmt(e.hanDe) + "</div>" + (e.raDeNote ? '<div class="muted">' + esc(e.raDeNote) + "</div>" : "") + "</td>" +
           "<td>" + (cham || '<span class="muted">—</span>') + "</td><td>" + (e.phucKhao.length ? esc(e.phucKhao.join(", ")) : '<span class="muted">—</span>') + "</td></tr>";
       });
       h += "</tbody></table></div>";
@@ -321,7 +315,7 @@
       $("#logBody").innerHTML = q.empty ? "Chưa có." : '<div class="table-wrap"><table class="grid"><thead><tr><th>Lúc</th><th>Người ghi</th><th>Việc</th><th>Nội dung</th></tr></thead><tbody>' + q.docs.map(function (d) {
         var x = d.data(), it = byId[String(x.k).split("__")[0]], t = x.t && x.t.toDate ? x.t.toDate() : null;
         return "<tr><td>" + (t ? pad(t.getHours()) + ":" + pad(t.getMinutes()) + " " + pad(t.getDate()) + "/" + pad(t.getMonth() + 1) : "") + "</td><td>" + esc(x.by) + "</td><td>" + (it ? esc(TYPES[it.type].name + " · " + it.hpName.slice(0, 50) + (it.date ? " · " + fmt(it.date) : "")) : "—") + "</td><td>" +
-          [x.done ? "✓ " + (it ? DONE_LABEL[it.type] || "Đã xong" : "Đã xong") : "", x.note ? "“" + esc(x.note) + "”" : ""].filter(Boolean).join(" · ") + (!x.done && !x.note ? "Bỏ đánh dấu" : "") + "</td></tr>";
+          (x.note ? "“" + esc(x.note) + "”" : "Xoá ghi chú") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
     }).catch(function (e) { $("#logBody").textContent = "Chưa đọc được: " + e.message; });
   }
@@ -348,8 +342,8 @@
   function save(ed) {
     var me = $("#meSel").value || "Khách", k = ed.dataset.k, st = ed.querySelector(".ed-st");
     var old = NOTES[k] || {};
-    var data = { done: ed.querySelector('[data-f="done"]').checked, thay: "", note: ed.querySelector('[data-f="note"]').value.trim().slice(0, 300), by: me };
-    if (old.done === data.done && (old.note || "") === data.note && !old.thay) return;
+    var data = { done: !!old.done, thay: "", note: ed.querySelector('[data-f="note"]').value.trim().slice(0, 300), by: me };
+    if ((old.note || "") === data.note && !old.thay) return;
     st.textContent = "Đang lưu…"; st.className = "ed-st";
     var u = FB.auth.currentUser ? Promise.resolve() : FB.auth.signInAnonymously();
     u.then(function () {
@@ -368,7 +362,7 @@
     var it = ITEMS.find(function (x) { return x.id === id; }); if (!it) return;
     DLG = { it: it, w: w };
     $("#dlgBody").innerHTML = '<div class="dlg-h">' + esc(TYPES[it.type].name) + (it.date ? " · " + fmt(it.date) : "") + '</div><div class="dlg-hp">' + esc(it.hpName) + '</div><div class="dlg-w">Người được phân công: <b>' + esc(titled(w)) + "</b></div>" +
-      (DONE_LABEL[it.type] ? edBox(it, w) : '<p class="muted">Việc này không cần đánh dấu.</p>') +
+      edBox(it, w).replace("<details ", "<details open ") +
       '<p class="muted dlg-by">Ghi nhận bởi: <b>' + esc($("#meSel").value || "Khách") + "</b>" + ($("#meSel").value ? "" : " — chọn tên ở tab THEO NGƯỜI để ghi đúng người ghi") + "</p>";
     $("#dlg").showModal();
   }
