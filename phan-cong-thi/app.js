@@ -135,7 +135,7 @@
     fill($("#fKy"), kys.map(function (k) { return [k, k]; }), "Tất cả kỳ thi");
     fill($("#hpKy"), kys.map(function (k) { return [k, k]; }), "Tất cả kỳ thi");
     fill($("#fCoso"), uniq(ITEMS.map(function (i) { return i.coso; })).map(function (k) { return [k, k]; }), "Tất cả cơ sở");
-    fill($("#fWho"), people(false), "Tất cả cán bộ");
+    fill($("#fWho"), people(false), "Tất cả giảng viên");
     fill($("#meSel"), people(false), "— Chọn tên —");
     $("#fTypes").innerHTML = Object.keys(TYPES).filter(function (k) { return k !== "phuckhao"; }).map(function (k) {
       return '<label class="tchip ' + TYPES[k].cls + '"><input type="checkbox" data-type="' + k + '"' + (typeOn[k] ? " checked" : "") + "> " + TYPES[k].name + "</label>";
@@ -187,7 +187,7 @@
   function renderMe() {
     var me = $("#meSel").value, body = $("#meBody");
     $("#icsBtn").hidden = !me;
-    if (!me) { body.innerHTML = '<p class="muted">Chọn tên cán bộ để xem lịch của người đó — máy sẽ nhớ lần chọn gần nhất.</p>'; return; }
+    if (!me) { body.innerHTML = '<p class="muted">Chọn tên giảng viên để xem lịch của người đó — máy sẽ nhớ lần chọn gần nhất.</p>'; return; }
     LS.set("pnt-me", me);
     var pd = document.querySelector("#meBody details.past"); pastOpen = !!(pd && pd.open);
     var dd = document.querySelector("#meBody details.done"); doneOpen = !!(dd && dd.open);
@@ -282,7 +282,7 @@
   /* ---------- TỔNG HỢP SỐ LIỆU ---------- */
   function renderCb() {
     var ks = ["coithi", "hoithi", "rade", "cham", "phuckhao"], t0 = today();
-    var h = "<thead><tr><th>Cán bộ</th>" + ks.map(function (k) { return "<th>" + TYPES[k].name + "</th>"; }).join("") + "<th>Tổng</th><th>Việc sắp tới gần nhất</th><th>Trùng</th></tr></thead><tbody>";
+    var h = "<thead><tr><th>Giảng viên</th>" + ks.map(function (k) { return "<th>" + TYPES[k].name + "</th>"; }).join("") + "<th>Tổng</th><th>Việc sắp tới gần nhất</th><th>Trùng</th></tr></thead><tbody>";
     D.members.slice().sort(function (a, b) { return (b.inTo - a.inTo) || a.name.split(" ").pop().localeCompare(b.name.split(" ").pop(), "vi"); }).forEach(function (m) {
       var mine = ITEMS.filter(function (i) { return i.who.indexOf(m.name) >= 0; }), c = {};
       mine.forEach(function (i) { c[i.type] = (c[i.type] || 0) + 1; });
