@@ -124,3 +124,16 @@ details.past{margin-top:16px}details.past summary{cursor:pointer;font-weight:700
 .dlg-f{display:flex;justify-content:flex-end;margin-top:10px}
 
 .card.is-done{opacity:.55}.card.is-done .c-hp{text-decoration:line-through}
+
+/* 04/12/2026 — CỦA TÔI: ô đếm bấm được, bảng theo ngày, tóm tắt coi thi */
+button.sum-i{background:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+button.sum-i:hover:not(:disabled),button.sum-i.on{background:color-mix(in srgb,var(--c) 12%,#fff)}
+button.sum-i.on{box-shadow:inset 0 0 0 2px var(--c)}
+button.sum-i:disabled{opacity:.45;cursor:default}
+.mt-on{margin:-4px 0 10px;font-size:13px}
+.me-table .cd{font-size:11.5px;margin-top:3px}
+.me-table .today-row .cd{color:#fff}
+.me-it+.me-it{margin-top:10px}
+.me-table .ed{gap:6px 10px}.me-table .ed input[type=text]{flex-basis:100%;min-width:0}
+.c-hpd summary{cursor:pointer;font-size:11.5px;color:var(--muted);list-style:revert}
+.c-hpd .c-hp{font-weight:600;font-size:12px;margin-top:2px}
