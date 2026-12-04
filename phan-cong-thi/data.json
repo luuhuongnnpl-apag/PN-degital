@@ -1,16 +1,30 @@
 {
- "updated": "2026-12-02T21:24",
+ "updated": "2026-12-04T15:20",
  "rules": {
   "hanDe": 7,
   "nhapDiem": 10
  },
  "sources": [
   {
+   "id": "s7",
+   "file": "Danh_sách_coi_thi_và_chấm_thi_kỳ_III_ĐH_2025-2029.xlsx",
+   "ngay": "2026-12-04",
+   "ky": "K25 · HK III · Hà Nội",
+   "note": "QĐ 5292-QĐ/HVHC&QTC ngày 04/12/2026 — coi thi, chấm thi, hỏi thi (bản chính thức)"
+  },
+  {
+   "id": "s8",
+   "file": "DS_coi_thi._chấm_thi_kỳ_V_ĐH_2024-2028.xlsx",
+   "ngay": "2026-12-04",
+   "ky": "K24 · HK V · Hà Nội",
+   "note": "QĐ 5293-QĐ/HVHCQTC ngày 04/12/2026 — coi thi, chấm thi (bản chính thức)"
+  },
+  {
    "id": "s1",
    "file": "2026.11.30_Phan_cong_ra_de_coi_thi_K25_HK_III_tai_Ha_Noi_v7.xlsx",
    "ngay": "2026-11-30",
    "ky": "K25 · HK III · Hà Nội",
-   "note": "Bản dùng (thay bản v4 ngày 29/11)"
+   "note": "Bản dùng cho ra đề (coi thi, chấm thi đã thay bằng QĐ 5292)"
   },
   {
    "id": "s0",
@@ -25,7 +39,8 @@
    "file": "2026.11.18_Phan_cong_coi_thi_ngay_18.11_dieu_chinh_v2.xlsx",
    "ngay": "2026-11-18",
    "ky": "K24 · HK V · Hà Nội",
-   "note": "Theo Công văn 418-CV/KTĐBCL ngày 16/11/2026"
+   "note": "Đã thay bằng QĐ 5293 ngày 04/12/2026 — không dùng",
+   "old": true
   },
   {
    "id": "s3",
@@ -861,7 +876,7 @@
    "date": "2026-12-21",
    "time": "08:00",
    "lop": "2505LHOD",
-   "note": "Hỏi thi và chấm vấn đáp",
+   "note": "Hỏi thi và chấm vấn đáp — cần xác nhận: buổi này chưa có trong danh sách hỏi thi QĐ 5292",
    "id": "f0a27b6644"
   },
   {
@@ -903,8 +918,7 @@
    "exam": "x02",
    "who": [
     "Lê Ngọc Hưng",
-    "Vũ Văn Tính",
-    "Lê Thị Hoa"
+    "Vũ Văn Tính"
    ],
    "date": "2027-01-07",
    "note": "Chấm thi 01/01/2027 – 07/01/2027",
@@ -936,7 +950,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "da872c462d"
   },
   {
@@ -954,7 +968,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "6e646359da"
   },
   {
@@ -972,7 +986,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "8f52035988"
   },
   {
@@ -990,7 +1004,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "215cbf1e9f"
   },
   {
@@ -1008,7 +1022,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "fdda6ad682"
   },
   {
@@ -1026,7 +1040,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "37e008b563"
   },
   {
@@ -1043,7 +1057,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "b89f21f910"
   },
   {
@@ -1060,7 +1074,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "91b5162533"
   },
   {
@@ -1078,7 +1092,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "fa9581e33e"
   },
   {
@@ -1096,7 +1110,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "e485c09e5f"
   },
   {
@@ -1113,7 +1127,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "f0f1c64799"
   },
   {
@@ -1130,7 +1144,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "df63d37451"
   },
   {
@@ -1148,7 +1162,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "872dd36174"
   },
   {
@@ -1166,7 +1180,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "cdb7c38844"
   },
   {
@@ -1183,7 +1197,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "c78b734e64"
   },
   {
@@ -1201,7 +1215,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "7c3d7c1517"
   },
   {
@@ -1219,7 +1233,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "e0ba2ab26b"
   },
   {
@@ -1236,7 +1250,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "590da99cc4"
   },
   {
@@ -1253,7 +1267,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "e62ccbeb64"
   },
   {
@@ -1271,7 +1285,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "3d18d82284"
   },
   {
@@ -1290,7 +1304,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "4ed1237192"
   },
   {
@@ -1303,12 +1317,12 @@
    "date": "2026-12-25",
    "time": "15:30",
    "timeText": "15h30",
-   "hp": "Lãnh đạo và quản trị trong kỷ nguyên mới; Văn hoá chính trị; Quản trị rủi ro trong du lịch; Trách nhiệm trong khu vực công (Viết)",
-   "phong": "20 phòng",
+   "hp": "Lãnh đạo và quản trị trong kỷ nguyên mới; Văn hoá chính trị; Quản trị rủi ro trong du lịch (Viết)",
+   "phong": "13 phòng",
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "c5257f66db"
   },
   {
@@ -1325,7 +1339,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "cdc37b950d"
   },
   {
@@ -1342,7 +1356,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "f9ad083c33"
   },
   {
@@ -1359,7 +1373,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "f0c1c7f5b8"
   },
   {
@@ -1376,7 +1390,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "8eaa2fa0e9"
   },
   {
@@ -1393,7 +1407,7 @@
    "note": "",
    "ky": "K25 · HK III · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s1",
+   "src": "s7",
    "id": "4d9c47c9d2"
   },
   {
@@ -1676,7 +1690,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "7e30cd3047"
   },
   {
@@ -1695,7 +1709,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "08f2ee92e5"
   },
   {
@@ -1714,7 +1728,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "9d0edf8b9e"
   },
   {
@@ -1731,7 +1745,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "5c049c9efd"
   },
   {
@@ -1750,7 +1764,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "976dd41bdd"
   },
   {
@@ -1767,7 +1781,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "1ba78d9eb0"
   },
   {
@@ -1784,7 +1798,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "8ab6509bc9"
   },
   {
@@ -1801,7 +1815,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "afabde1935"
   },
   {
@@ -1820,7 +1834,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "c9f371ab98"
   },
   {
@@ -1837,7 +1851,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "306411e5a1"
   },
   {
@@ -1854,7 +1868,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "6d39685d11"
   },
   {
@@ -1869,11 +1883,11 @@
    "time": "15:30",
    "timeText": "15h30",
    "hp": "Văn hóa chính trị; Hệ thống bầu cử; Chính phủ số; Tiếng Anh 3",
-   "phong": "25 phòng",
+   "phong": "26 phòng",
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "786a5f689d"
   },
   {
@@ -1892,7 +1906,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "acf64db39f"
   },
   {
@@ -1911,7 +1925,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "b13fe6b96e"
   },
   {
@@ -1930,14 +1944,14 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "c85f8d3083"
   },
   {
    "type": "coithi",
    "exam": null,
    "who": [
-    "Hoàng Diệu Linh"
+    "Phạm Phương Mai"
    ],
    "date": "2026-12-18",
    "time": "08:00",
@@ -1947,7 +1961,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "8130526918"
   },
   {
@@ -1964,7 +1978,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "4c809c4588"
   },
   {
@@ -1983,7 +1997,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "65bdd91a2e"
   },
   {
@@ -2002,7 +2016,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "3a0ec44639"
   },
   {
@@ -2019,7 +2033,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "73288332d9"
   },
   {
@@ -2036,7 +2050,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "2b5a04c7b3"
   },
   {
@@ -2053,7 +2067,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "62514935b1"
   },
   {
@@ -2069,10 +2083,9 @@
    "timeText": "13h00",
    "hp": "Quản lý nhân sự hành chính nhà nước; Xây dựng Đảng về chính trị",
    "phong": "27 phòng",
-   "note": "Công văn ghi Khoa Luật 6 người, chỉ nêu Nhóm HC (1); tạm bố trí 3 người cho Tổ, cần xác nhận.",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "394b6b1868"
   },
   {
@@ -2088,10 +2101,9 @@
    "timeText": "15h30",
    "hp": "Lý luận về nghiệp vụ công tác tổ chức; Lãnh đạo và quản lý cấp cơ sở; Quản lý nhân sự hành chính nhà nước; Luật Quốc tế; Quản lý nhà nước về du lịch",
    "phong": "27 phòng",
-   "note": "Công văn ghi Khoa Luật 6 người, chỉ nêu Nhóm HC (1); tạm bố trí 3 người cho Tổ, cần xác nhận.",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "397b6c9142"
   },
   {
@@ -2110,7 +2122,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "c91bac0616"
   },
   {
@@ -2129,7 +2141,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "858db6b725"
   },
   {
@@ -2148,7 +2160,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "e446344d80"
   },
   {
@@ -2167,7 +2179,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "6fee312919"
   },
   {
@@ -2186,7 +2198,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "3436152d5e"
   },
   {
@@ -2203,7 +2215,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "cac49c0fc0"
   },
   {
@@ -2220,7 +2232,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "1ccc388e00"
   },
   {
@@ -2237,7 +2249,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "7162b3bd7f"
   },
   {
@@ -2254,7 +2266,7 @@
    "note": "",
    "ky": "K24 · HK V · Hà Nội",
    "coso": "Hà Nội",
-   "src": "s2",
+   "src": "s8",
    "id": "77dc25f0b7"
   },
   {
