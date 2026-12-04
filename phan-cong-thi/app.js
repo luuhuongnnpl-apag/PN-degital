@@ -1,4 +1,4 @@
-/* PHÚC NGUYÊN · PHÂN CÔNG THI (bản thử 02/12/2026; 04/12: CỦA TÔI chia Sáng/Chiều/Khác, bấm ô đếm để lọc, tóm tắt buổi coi thi)
+/* PHÚC NGUYÊN · PHÂN CÔNG THI (bản thử 02/12/2026; 04/12: THEO NGƯỜI chia Sáng/Chiều/Khác, bấm ô đếm để lọc, tóm tắt buổi coi thi)
    Dữ liệu: data.json (dựng từ các file phân công của Tổ). Công khai, chỉ đọc.
    Loại việc: rade (hạn nộp đề) · coithi · hoithi (hỏi thi vấn đáp) · cham (chấm thi) · phuckhao.
    03/12/2026: bỏ hạn nhập điểm (nhiều lớp trong kế hoạch thi không phải lớp người trong Tổ dạy; GV dạy lớp tự theo dõi). */
@@ -6,7 +6,7 @@
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var D = null, EX = {}, ITEMS = [], CONF = [], CONF_BY = {}, NOTES = {}, FB = null, CUR = "lich";
-  // Đánh dấu của từng người (Firestore pct_note/{mãViệc__tên}): done, thay (người coi hộ), note
+  // Đánh dấu của từng người (Firestore pct_note/{mãViệc__tên}): done, note (công khai). 04/12: bỏ "nhờ coi hộ"; trường thay cũ bỏ qua.
   var DONE_LABEL = { rade: "Đã nộp đề", coithi: "Đã coi xong", hoithi: "Đã hỏi thi xong", cham: "Đã chấm xong, nộp điểm", phuckhao: "Đã chấm phúc khảo" };
   var TYPES = {
     coithi: { name: "Coi thi", cls: "t-coi" },
@@ -33,12 +33,7 @@
   function slug(n) { return n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^A-Za-z0-9]+/g, "-"); }
   function nkey(it, w) { return it.id + "__" + slug(w); }
   function noteOf(it, w) { return NOTES[nkey(it, w)] || null; }
-  // Người thực tế làm việc (đã tính người coi hộ)
-  function eff(it) { return it.who.map(function (w) { var n = noteOf(it, w); return n && n.thay ? n.thay : w; }).filter(function (w, i, a) { return a.indexOf(w) === i; }); }
-  var OUT = "Người ngoài Tổ";
   // Việc đã xong: mọi người được phân công đều đã tick
-  // Nhờ coi hộ và ghi chú là riêng tư: chỉ chính người đó thấy ở tab CỦA TÔI
-  function mine(w) { return CUR === "toi" && $("#meSel").value === w; }
   function isDone(it) { return !!DONE_LABEL[it.type] && it.who.length > 0 && it.who.every(function (w) { var n = noteOf(it, w); return n && n.done; }); }
   function titled(n) { var m = D.members.find(function (x) { return x.name === n; }); return (m && m.title ? m.title + " " : "") + n; }
 
@@ -70,7 +65,7 @@
   function findConflicts() {
     CONF = []; CONF_BY = {};
     var by = {};
-    ITEMS.forEach(function (it) { if (it.span && it.date) it.who.forEach(function (w) { if (w === OUT) return; (by[w + "|" + it.date] = by[w + "|" + it.date] || []).push(it); }); });
+    ITEMS.forEach(function (it) { if (it.span && it.date) it.who.forEach(function (w) { (by[w + "|" + it.date] = by[w + "|" + it.date] || []).push(it); }); });
     Object.keys(by).forEach(function (k) {
       var l = by[k], w = k.split("|")[0];
       for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) {
@@ -92,7 +87,7 @@
     if (it.type === "cham") return it.until ? (it.from && it.from !== it.until ? fmtShort(it.from) + " → hạn " + fmtShort(it.until) : "Hạn chấm") : it.from ? "Bắt đầu chấm" : "";
     return "";
   }
-  // Tóm tắt buổi coi thi: viết / vấn đáp / phòng máy (dùng ở tab CỦA TÔI)
+  // Tóm tắt buổi coi thi: viết / vấn đáp / phòng máy (dùng ở tab THEO NGƯỜI)
   function coiKind(it) {
     var s = (it.hpName + " " + (it.phong || "") + " " + (it.timeText || "")).toLowerCase();
     return /máy/.test(s) ? "Coi thi phòng máy" : /vấn đáp|thực hành/.test(s) ? "Coi thi vấn đáp" : "Coi thi viết";
@@ -110,10 +105,10 @@
     if (e && (it.type === "rade" || it.type === "cham")) meta.push("Thi " + fmt(e.ngay) + (e.nhanDe ? " (nhận đề)" : ""));
     if (meta.length) h += '<div class="c-meta">' + esc(meta.join(" · ")) + "</div>";
     var notes = [];
-    if (it.who.length) h += '<div class="c-who" title="Bấm vào tên để đánh dấu, nhờ coi hộ, ghi chú">' + it.who.map(function (w) {
-      var n = noteOf(it, w), own = mine(w), real = own && n && n.thay ? n.thay : w;
-      if (own && n && n.note) notes.push(w.split(" ").pop() + ": " + n.note);
-      var lab = own && n && n.thay ? "<s>" + esc(w) + "</s> → " + (n.thay === OUT && n.note ? esc(n.note) : esc(n.thay)) + " <i>coi hộ</i>" : esc(w);
+    if (it.who.length) h += '<div class="c-who" title="Bấm vào tên để đánh dấu xong, ghi chú">' + it.who.map(function (w) {
+      var n = noteOf(it, w), real = w;
+      if (n && n.note) notes.push(w.split(" ").pop() + ": " + n.note);
+      var lab = esc(w);
       return '<button type="button" data-id="' + esc(it.id) + '" data-w="' + esc(w) + '" class="chip' + (c && c[real] ? " w-bad" : "") + (opts.me === w || opts.me === real ? " w-me" : "") + (n && n.done ? " w-done" : "") + '" title="' + (n && n.done ? esc(DONE_LABEL[it.type] || "Đã xong") : "") + '">' + (n && n.done ? "✓ " : "") + lab + "</button>";
     }).join("") + "</div>";
     if (notes.length) h += '<div class="c-memo">✎ ' + esc(notes.join(" · ")) + "</div>";
@@ -167,38 +162,32 @@
     $("#lichBody").innerHTML = h || '<tr class="notice"><td colspan="4">Không có việc nào theo bộ lọc này.</td></tr>';
   }
 
-  /* ---------- CỦA TÔI ---------- */
-  function myItems(me) { return ITEMS.filter(function (it) { return it.who.indexOf(me) >= 0 || eff(it).indexOf(me) >= 0; }).sort(function (a, b) { return (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : (a.span ? a.span.s : 0) - (b.span ? b.span.s : 0); }); }
+  /* ---------- THEO NGƯỜI ---------- */
+  function myItems(me) { return ITEMS.filter(function (it) { return it.who.indexOf(me) >= 0; }).sort(function (a, b) { return (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : (a.span ? a.span.s : 0) - (b.span ? b.span.s : 0); }); }
   function countdown(d) {
     var n = dayDiff(d);
     return n < 0 ? '<span class="cd past">' + -n + " ngày trước</span>" : n === 0 ? '<span class="cd now">Hôm nay</span>' : n === 1 ? '<span class="cd now">Ngày mai</span>' : '<span class="cd' + (n <= 7 ? " soon" : "") + '">còn ' + n + " ngày</span>";
   }
   var pastOpen = false, doneOpen = false, meType = "";
-  // Ô đánh dấu + coi hộ + ghi chú — chỉ người được phân công sửa phần của mình
+  // Ô đánh dấu xong + ghi chú (công khai)
   function editor(it, me, w) {
-    if (w) return edBox(it, w, mine(w));
-    if (it.who.indexOf(me) < 0) {
-      var by = it.who.filter(function (w) { var n = noteOf(it, w); return n && n.thay === me; });
-      return by.length ? '<div class="ed ed-sub">Coi hộ cho: <b>' + esc(by.join(", ")) + "</b></div>" : "";
-    }
-    return edBox(it, me, true);
+    if (w) return edBox(it, w);
+    if (it.who.indexOf(me) < 0) return "";
+    return edBox(it, me);
   }
-  function edBox(it, me, full) {
+  function edBox(it, me) {
     if (!DONE_LABEL[it.type]) return "";
     var n = noteOf(it, me) || {}, k = esc(nkey(it, me)), dis = FB ? "" : " disabled";
     var h = '<div class="ed" data-k="' + k + '" data-id="' + esc(it.id) + '">';
     h += '<label class="ed-chk"><input type="checkbox" data-f="done"' + (n.done ? " checked" : "") + dis + "> " + DONE_LABEL[it.type] + "</label>";
-    if (full && (it.type === "coithi" || it.type === "hoithi")) {
-      h += '<label class="ed-sel">Nhờ coi hộ <select data-f="thay"' + dis + '><option value="">— Không —</option><option' + (n.thay === OUT ? " selected" : "") + ' value="' + OUT + '">' + OUT + ' (ghi tên vào ghi chú)</option>' + D.members.filter(function (m) { return m.inTo && (it.who.indexOf(m.name) < 0 && eff(it).indexOf(m.name) < 0 || n.thay === m.name); }).map(function (m) { return '<option' + (n.thay === m.name ? " selected" : "") + ">" + esc(m.name) + "</option>"; }).join("") + "</select></label>";
-    }
-    if (full) h += '<input type="text" data-f="note" maxlength="300" placeholder="Ghi chú riêng (chỉ mình thấy)…" value="' + esc(n.note || "") + '"' + dis + ">";
+    h += '<input type="text" data-f="note" maxlength="300" placeholder="Ghi chú…" value="' + esc(n.note || "") + '"' + dis + ">";
     h += '<span class="ed-st"></span></div>';
     return h;
   }
   function renderMe() {
     var me = $("#meSel").value, body = $("#meBody");
     $("#icsBtn").hidden = !me;
-    if (!me) { body.innerHTML = '<p class="muted">Chọn tên của mình một lần — máy sẽ nhớ cho lần sau.</p>'; return; }
+    if (!me) { body.innerHTML = '<p class="muted">Chọn tên cán bộ để xem lịch của người đó — máy sẽ nhớ lần chọn gần nhất.</p>'; return; }
     LS.set("pnt-me", me);
     var pd = document.querySelector("#meBody details.past"); pastOpen = !!(pd && pd.open);
     var dd = document.querySelector("#meBody details.done"); doneOpen = !!(dd && dd.open);
@@ -290,7 +279,7 @@
     $("#hpBody").innerHTML = h || '<p class="muted">Không có học phần phù hợp.</p>';
   }
 
-  /* ---------- THEO CÁN BỘ ---------- */
+  /* ---------- TỔNG HỢP SỐ LIỆU ---------- */
   function renderCb() {
     var ks = ["coithi", "hoithi", "rade", "cham", "phuckhao"], t0 = today();
     var h = "<thead><tr><th>Cán bộ</th>" + ks.map(function (k) { return "<th>" + TYPES[k].name + "</th>"; }).join("") + "<th>Tổng</th><th>Việc sắp tới gần nhất</th><th>Trùng</th></tr></thead><tbody>";
@@ -332,7 +321,7 @@
       $("#logBody").innerHTML = q.empty ? "Chưa có." : '<div class="table-wrap"><table class="grid"><thead><tr><th>Lúc</th><th>Người ghi</th><th>Việc</th><th>Nội dung</th></tr></thead><tbody>' + q.docs.map(function (d) {
         var x = d.data(), it = byId[String(x.k).split("__")[0]], t = x.t && x.t.toDate ? x.t.toDate() : null;
         return "<tr><td>" + (t ? pad(t.getHours()) + ":" + pad(t.getMinutes()) + " " + pad(t.getDate()) + "/" + pad(t.getMonth() + 1) : "") + "</td><td>" + esc(x.by) + "</td><td>" + (it ? esc(TYPES[it.type].name + " · " + it.hpName.slice(0, 50) + (it.date ? " · " + fmt(it.date) : "")) : "—") + "</td><td>" +
-          (x.done ? "✓ " + (it ? DONE_LABEL[it.type] || "Đã xong" : "Đã xong") : "Chưa xong") + "</td></tr>";
+          [x.done ? "✓ " + (it ? DONE_LABEL[it.type] || "Đã xong" : "Đã xong") : "", x.note ? "“" + esc(x.note) + "”" : ""].filter(Boolean).join(" · ") + (!x.done && !x.note ? "Bỏ đánh dấu" : "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
     }).catch(function (e) { $("#logBody").textContent = "Chưa đọc được: " + e.message; });
   }
@@ -358,9 +347,9 @@
   }
   function save(ed) {
     var me = $("#meSel").value || "Khách", k = ed.dataset.k, st = ed.querySelector(".ed-st");
-    var old = NOTES[k] || {}, fT = ed.querySelector('[data-f="thay"]'), fN = ed.querySelector('[data-f="note"]');
-    var data = { done: ed.querySelector('[data-f="done"]').checked, thay: fT ? fT.value : old.thay || "", note: fN ? fN.value.trim().slice(0, 300) : old.note || "", by: me };
-    if (old.done === data.done && (old.thay || "") === data.thay && (old.note || "") === data.note) return;
+    var old = NOTES[k] || {};
+    var data = { done: ed.querySelector('[data-f="done"]').checked, thay: "", note: ed.querySelector('[data-f="note"]').value.trim().slice(0, 300), by: me };
+    if (old.done === data.done && (old.note || "") === data.note && !old.thay) return;
     st.textContent = "Đang lưu…"; st.className = "ed-st";
     var u = FB.auth.currentUser ? Promise.resolve() : FB.auth.signInAnonymously();
     u.then(function () {
@@ -379,8 +368,8 @@
     var it = ITEMS.find(function (x) { return x.id === id; }); if (!it) return;
     DLG = { it: it, w: w };
     $("#dlgBody").innerHTML = '<div class="dlg-h">' + esc(TYPES[it.type].name) + (it.date ? " · " + fmt(it.date) : "") + '</div><div class="dlg-hp">' + esc(it.hpName) + '</div><div class="dlg-w">Người được phân công: <b>' + esc(titled(w)) + "</b></div>" +
-      (DONE_LABEL[it.type] ? edBox(it, w, w === $("#meSel").value) : '<p class="muted">Việc này không cần đánh dấu.</p>') +
-      '<p class="muted dlg-by">Ghi nhận bởi: <b>' + esc($("#meSel").value || "Khách") + "</b>" + ($("#meSel").value ? "" : " — chọn tên ở tab CỦA TÔI để ghi đúng người ghi") + "</p>";
+      (DONE_LABEL[it.type] ? edBox(it, w) : '<p class="muted">Việc này không cần đánh dấu.</p>') +
+      '<p class="muted dlg-by">Ghi nhận bởi: <b>' + esc($("#meSel").value || "Khách") + "</b>" + ($("#meSel").value ? "" : " — chọn tên ở tab THEO NGƯỜI để ghi đúng người ghi") + "</p>";
     $("#dlg").showModal();
   }
   function dlgSync() { /* giữ nguyên ô đang mở; trạng thái lưu hiện tại chỗ */ }

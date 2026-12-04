@@ -22,9 +22,9 @@
 
 <nav class="tabs" id="tabs" aria-label="Phân hệ">
   <button type="button" data-tab="lich" class="on">LỊCH TỔNG</button>
-  <button type="button" data-tab="toi">CỦA TÔI</button>
+  <button type="button" data-tab="toi">THEO NGƯỜI</button>
   <button type="button" data-tab="hp">THEO HỌC PHẦN</button>
-  <button type="button" data-tab="cb">THEO CÁN BỘ</button>
+  <button type="button" data-tab="cb">TỔNG HỢP SỐ LIỆU</button>
   <button type="button" data-tab="cb-warn">CẢNH BÁO TRÙNG <span class="badge" id="warnCount"></span></button>
   <button type="button" data-tab="nguon">NGUỒN DỮ LIỆU</button>
 </nav>
@@ -48,8 +48,8 @@
 
   <section id="p-toi" class="panel" hidden>
     <div class="filters">
-      <label>Tôi là<select id="meSel"></select></label>
-      <span class="muted hint">Đánh dấu ✓, nhờ coi hộ, ghi chú ngay dưới mỗi việc — hoặc bấm vào tên bất kỳ ai trên thẻ việc ở mọi tab. Tự lưu, mọi người cùng thấy.</span>
+      <label>Cán bộ<select id="meSel"></select></label>
+      <span class="muted hint">Đánh dấu ✓ đã xong và ghi chú ngay dưới mỗi việc — hoặc bấm vào tên bất kỳ ai trên thẻ việc ở mọi tab. Tự lưu, mọi người cùng thấy.</span>
       <button type="button" class="btn primary" id="icsBtn">⬇ Tải lịch về điện thoại / Google Calendar (.ics)</button>
     </div>
     <div id="meBody"></div>
@@ -61,7 +61,7 @@
   </section>
 
   <section id="p-cb" class="panel" hidden>
-    <p class="muted">Số việc của từng người trong toàn bộ dữ liệu. Bấm tên để xem chi tiết.</p>
+    <p class="muted">Tổng hợp số việc của từng cán bộ trong toàn bộ dữ liệu. Bấm tên để xem lịch của người đó.</p>
     <div class="table-wrap"><table class="grid" id="cbTable"></table></div>
   </section>
 
@@ -75,6 +75,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="./app.js?v=20261204b"></script>
+<script src="./app.js?v=20261204c"></script>
 </body>
 </html>
