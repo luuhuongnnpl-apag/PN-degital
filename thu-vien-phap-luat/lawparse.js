@@ -161,7 +161,7 @@
     if (m[5]) dieu = dieu.concat(listNums(m[5], new RegExp(NUM, "gu")));
     const ids = [];
     if (khoan.length) {
-      if (diem.length) diem.forEach(p => ids.push("d" + dieu[0] + ".k" + khoan[0] + "." + p));
+      if (diem.length) { diem.forEach(p => ids.push("d" + dieu[0] + ".k" + khoan[0] + "." + p)); khoan.slice(1).forEach(k => ids.push("d" + dieu[0] + ".k" + k)); }
       else khoan.forEach(k => ids.push("d" + dieu[0] + ".k" + k));
       dieu.slice(1).forEach(d => ids.push("d" + d));
     } else if (diem.length) diem.forEach(p => ids.push("d" + dieu[0] + "." + p));
@@ -184,7 +184,7 @@
     const sh = rest.slice(0, 60).match(new RegExp("^\\s*(?:số\\s*:?\\s*)?(" + SOHIEU + ")", "u"));
     let name = "", soHieu = sh ? sh[1] : "";
     if (!sh) {
-      const cut = rest.search(STOP);
+      let cut = rest.search(STOP); const dg = rest.search(/\s\d/u); if (dg >= 0 && (cut < 0 || dg < cut)) cut = dg;
       name = squash(cut >= 0 ? rest.slice(0, cut) : rest.slice(0, 80));
       const after = rest.slice(cut >= 0 ? cut : 80);
       const sh2 = after.slice(0, 40).match(new RegExp("^\\s*(?:số\\s*:?\\s*)?(" + SOHIEU + ")", "u"));
@@ -204,6 +204,11 @@
     if (!men.name) return null;
     const k = nameKey(men.name);
     let c = lib.filter(x => nameKey((x.loai || "") + " " + (x.ten || "")) === k);
+    if (!c.length) { // "Luật Công chứng lập 01 bộ hồ sơ…" → tên dài nhất trong thư viện là tiền tố
+      const pre = lib.map(x => ({ x, n: nameKey((x.loai || "") + " " + (x.ten || "")) })).filter(o => o.n.length >= 6 && k.startsWith(o.n + " "));
+      const mx = Math.max(0, ...pre.map(o => o.n.length));
+      c = pre.filter(o => o.n.length === mx).map(o => o.x);
+    }
     if (!c.length) return null;
     if (srcDate) { const c2 = c.filter(x => !x.ngayBH || x.ngayBH <= srcDate); if (c2.length) c = c2; }
     c.sort((a, b) => (b.ngayBH || "").localeCompare(a.ngayBH || ""));
@@ -219,7 +224,7 @@
     { re: /^(?:\d+[a-zđ]?\.|[a-zđ]\))?\s*Bãi bỏ\s+(.+)$/u, type: "bai-bo" }
   ];
   const RE_PHRASE = /(?:([Tt]hay thế|[Tt]hay|[Ss]ửa đổi|[Bb]ỏ|[Bb]ãi bỏ)\s+)?(?:các\s+)?(?:cụm\s+)?từ\s+[“"]([^”"]+)[”"]\s*(?:(?:bằng|thành)\s+(?:cụm\s+)?từ\s+[“"]([^”"]+)[”"])?\s*(?:(?:tại|ở|trong)\s+([^;]*))?/gu;
-  const RE_DETAIL = /(?:quy định chi tiết|hướng dẫn thi hành|hướng dẫn chi tiết|hướng dẫn)(?![\p{L}\d])/u;
+  const RE_DETAIL = /(?:quy định chi tiết|hướng dẫn thi hành|hướng dẫn chi tiết|hướng dẫn)(?![\p{L}\d])/iu;
   const RE_END = /(hết hiệu lực|bị thay thế|thay thế|bãi bỏ)/u;
 
   function leadText(u) { // phần câu dẫn: bỏ nội dung trong ngoặc kép
@@ -382,8 +387,8 @@
         if (!men) return;
         g.refs.forEach(r => {
           if (used.has(r.text)) return;
-          const pre = lead.slice(Math.max(0, r.at - 60), r.at);
-          const t = /(quy định chi tiết|hướng dẫn)[^.;]*$/u.test(pre) ? "huong-dan" : "dan-chieu";
+          const pre = lead.slice(0, r.at).split(/[.;](?:\s|$)/u).pop();
+          const t = /(quy định chi tiết|hướng dẫn)/iu.test(pre) ? "huong-dan" : "dan-chieu";
           r.ids.forEach(id => push(u, t, men, id));
         });
       });
