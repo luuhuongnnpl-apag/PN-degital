@@ -136,7 +136,7 @@
     if (u.t === "phan") return "Phần " + u.n;
     const parts = String(u.id).replace(/_+/g, "").split(".");
     const d = parts[0].slice(1), out = [];
-    for (let i = parts.length - 1; i >= 1; i--) out.push(parts[i][0] === "k" ? "khoản " + parts[i].slice(1) : "điểm " + parts[i]);
+    for (let i = parts.length - 1; i >= 1; i--) out.push(i === 1 && /^k\d/u.test(parts[i]) ? "khoản " + parts[i].slice(1) : "điểm " + parts[i]);
     out.push("Điều " + d);
     const s = out.join(" ");
     return cap1(s);
