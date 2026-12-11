@@ -158,3 +158,28 @@ table.t th{background:var(--soft);color:var(--navy)}
   .panel{top:auto;height:70vh;border-left:0;border-top:1px solid var(--line);border-radius:12px 12px 0 0}
 }
 @media print{.top,.toc,.tabs,.legend,.panel,.foot,.out,.badge{display:none!important}.vb-grid{display:block}.text{border:0;padding:0}}
+
+/* Khung chi tiết song song (11/12/2026) */
+:root{--pw:46vw}
+.panel{width:var(--pw)}
+.panel-drag{position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:2}
+.panel-drag:hover{background:rgba(37,75,115,.18)}
+.panel .ptext{font:15px/1.55 var(--law);color:#111;white-space:normal}
+.panel .ptext p{margin:0 0 6px;text-align:justify}
+.panel .ev.ptext{max-height:420px}
+.panel .ev-h{font:600 12px var(--sans);color:#166534;margin-top:6px}
+.panel .pdh{font-weight:700;margin-top:10px}
+.panel .pch{text-align:center;font-weight:700;margin:14px 0 6px}
+.panel .pmd p{text-align:center}
+.panel .pu{border-radius:3px;scroll-margin-top:8px}
+.panel .pu.flash{animation:flash 1.6s ease}
+.pr-bar{position:sticky;top:-12px;background:#fff;padding:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:8px;z-index:1}
+.pr-bar select{max-width:240px}
+.ptext.full{padding:4px 2px}
+@media (min-width:901px){
+  body.split .wrap{max-width:none;margin-right:var(--pw);padding-right:16px}
+  body.split .vb-grid{grid-template-columns:1fr}
+  body.split .toc{display:none}
+  body.split .foot{margin-right:var(--pw)}
+}
+@media (max-width:900px){.panel{width:100vw}.panel-drag{display:none}}

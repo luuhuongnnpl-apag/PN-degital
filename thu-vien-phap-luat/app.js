@@ -412,39 +412,96 @@ function onTextClick(e) {
   const m = e.target.closest("mark.ph"); if (m) { openPanel(m.dataset.ph, m.dataset.text); return; }
   const u = e.target.closest(".u.hl"); if (u) openPanel(u.dataset.hl);
 }
-function closePanel() { $("#panel").hidden = true; }
+function closePanel() { $("#panel").hidden = true; document.body.classList.remove("split"); }
 $("#panelClose").onclick = closePanel;
+// Kéo mép trái khung chi tiết để đổi độ rộng hai bên
+(() => {
+  const h = document.createElement("div"); h.className = "panel-drag"; h.title = "Kéo để đổi độ rộng"; $("#panel").prepend(h);
+  h.onmousedown = e => {
+    e.preventDefault();
+    const mv = ev => { const w = Math.min(innerWidth - 360, Math.max(320, innerWidth - ev.clientX)); document.documentElement.style.setProperty("--pw", w + "px"); };
+    const up = () => { removeEventListener("mousemove", mv); removeEventListener("mouseup", up); try { localStorage.setItem("pnpl_pw", getComputedStyle(document.documentElement).getPropertyValue("--pw")); } catch (e) { } };
+    addEventListener("mousemove", mv); addEventListener("mouseup", up);
+  };
+  try { const w = localStorage.getItem("pnpl_pw"); if (w) document.documentElement.style.setProperty("--pw", w); } catch (e) { }
+})();
+function showPanel() { $("#panel").hidden = false; document.body.classList.add("split"); }
+// Toàn văn một đơn vị (cả khoản, điểm bên trong) để đọc ngay trong khung
+function plainHTML(units, rootId, idPrefix) {
+  const set = rootId ? units.filter(u => u.id === rootId || u.id.startsWith(rootId + ".")) : units;
+  return set.map(u => {
+    const id = idPrefix ? ` id="${idPrefix}${esc(u.id)}"` : "";
+    if (u.t === "md") return `<div${id} class="pmd">${u.x.slice(0, 12).map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+    if (["chuong", "muc", "phan"].includes(u.t)) return `<p${id} class="pch">${esc(LP.unitLabel(u))}${u.h ? "<br>" + esc(u.h) : ""}</p>`;
+    return `<div${id} class="pu">${u.t === "dieu" ? `<p class="pdh">Điều ${esc(u.n)}. ${esc(u.h)}</p>` : ""}${u.x.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+  }).join("");
+}
 function linkCard(l, dir) {
   const other = dir === "in" ? l.src : l.dst, od = byId[other.doc];
   const where = (other.unit ? LP.unitLabel({ id: other.unit, t: "x" }) + " · " : "") + (od ? short(od) : (other.mention ? (other.mention.name || other.mention.soHieu) + " — chưa có trong kho" : ""));
   const href = od ? `#/vb/${encodeURIComponent(od.id)}/${encodeURIComponent(other.unit || "")}` : "";
-  const body = l.phrase ? `Cụm từ “${l.phrase}”${l.newPhrase ? ` → “${l.newPhrase}”` : " bị bỏ"}` : (l.newText ? l.newText : l.evidence || "");
-  const st = { "de-xuat": "Máy đề xuất — chưa xác nhận", "xac-nhan": "Đã xác nhận", "bac-bo": "Đã bác bỏ" }[l.status] || "";
+  const st = { "de-xuat": "Máy đề xuất — chưa xác nhận", "xac-nhan": l.reviewedBy === "kiểm tra tự động" ? "Đã xác nhận (kiểm tra tự động)" : "Đã xác nhận", "bac-bo": "Đã bác bỏ" }[l.status] || "";
+  let body;
+  if (l.phrase) body = `<div class="ev">Cụm từ “${esc(l.phrase)}”${l.newPhrase ? ` được thay bằng “${esc(l.newPhrase)}”` : " bị bỏ"}</div>`;
+  else if (l.newText) body = `<div class="ev-h">Nội dung mới</div><div class="ev ptext">${l.newText.split("\n").map(x => `<p>${esc(x)}</p>`).join("")}</div>`;
+  else if (od && other.unit) body = `<div class="ev ptext" data-src="${esc(od.id)}" data-u="${esc(other.unit)}">Đang tải toàn văn ${esc(LP.unitLabel({ id: other.unit, t: "x" }))}…</div>`;
+  else body = l.evidence ? `<div class="ev">${esc(l.evidence)}</div>` : "";
+  const scope = l.type === "huong-dan" && od && /^d1(\.|$)/.test(other.unit || "") ? `<div class="muted">Đây là điều về phạm vi điều chỉnh của ${esc(short(od))}. Các điều cụ thể của văn bản này dẫn chiếu tới đơn vị đang xem (nếu có) nằm ở các thẻ “Được dẫn chiếu tại” bên dưới; bấm “Đọc song song” để đọc toàn văn.</div>` : "";
   return `<div class="lk ${l.status === "de-xuat" ? "prop" : l.status === "bac-bo" ? "rej" : ""}">
     <div class="ty">${esc(dir === "in" ? T[l.type].rev : T[l.type].name)}${l.note ? " · " + esc(l.note) : ""}</div>
-    <div class="src">${href ? `<a href="${href}" target="_blank" rel="noopener">${esc(where)} ↗</a>` : esc(where)}${l.srcHL && dir === "in" ? ` · <span class="muted">hiệu lực từ ${fmtD(l.srcHL)}</span>` : ""}</div>
-    ${body ? `<div class="ev">${esc(body.slice(0, 4000))}</div>` : ""}
+    <div class="src"><b>${esc(where)}</b>${l.srcHL && dir === "in" ? ` · <span class="muted">hiệu lực từ ${fmtD(l.srcHL)}</span>` : ""}</div>
+    ${scope}${body}
+    ${od ? `<div class="row"><button class="btn sm" data-read="${esc(od.id)}" data-ru="${esc(other.unit || "")}">📖 Đọc song song toàn văn</button><a class="btn sm ghost" href="${href}" target="_blank" rel="noopener">↗ Mở ở tab mới</a></div>` : ""}
     <div class="st">${st}${l._approx ? " · đích ghi “" + esc(LP.unitLabel({ id: l.dst.unit, t: "x" })) + "” chưa có trong toàn văn, gắn vào đơn vị gần nhất" : ""}${l.dst && l.dst.doc && l.dst.sure === false ? " · cần kiểm tra văn bản đích (đối chiếu theo tên, có nhiều phiên bản)" : ""}${dir === "in" && l.evidence && l.newText ? `<br>Câu dẫn: ${esc(l.evidence.slice(0, 200))}` : ""}</div>
     ${role.editor ? `<div class="row"><button class="btn sm ok" data-st="xac-nhan" data-l="${l.id}">✓ Xác nhận</button><button class="btn sm no" data-st="bac-bo" data-l="${l.id}">✕ Bác bỏ</button>${l.status !== "de-xuat" ? `<button class="btn sm ghost" data-st="de-xuat" data-l="${l.id}">Đưa về chờ</button>` : ""}</div>` : ""}
   </div>`;
 }
+async function fillSources() {
+  for (const el of [...$("#panelBody").querySelectorAll("[data-src]")]) {
+    try {
+      const units = await loadUnits(el.dataset.src);
+      const html = plainHTML(units, el.dataset.u);
+      el.innerHTML = html || `<span class="muted">Không thấy đơn vị này trong toàn văn.</span>`;
+    } catch (e) { el.textContent = "Không tải được toàn văn: " + e.message; }
+  }
+}
+let panelState = null;
 function openPanel(uid, phrase) {
   const u = cur.byU[uid]; if (!u) return;
+  panelState = { uid, phrase };
   let list = (cur.inc[uid] || []).filter(l => role.editor ? (view.showProp || l.status !== "de-xuat") : l.status === "xac-nhan");
   if (phrase) {
     list = []; let x = uid;
     while (x) { (cur.inc[x] || []).forEach(l => { if (l.phrase === phrase && (role.editor || l.status === "xac-nhan")) list.push(l); }); const i = x.lastIndexOf("."); x = i > 0 ? x.slice(0, i) : null; }
-  } else if (!view.showRef) list = list.filter(l => l.type !== "dan-chieu").concat(list.filter(l => l.type === "dan-chieu"));
+  }
   list.sort((a, b) => (RANK[b.type] || 0) - (RANK[a.type] || 0) || (b.srcHL || "").localeCompare(a.srcHL || ""));
-  $("#panelTitle").textContent = LP.unitLabel(u) + (phrase ? " · cụm từ" : "");
+  $("#panelTitle").textContent = LP.unitLabel(u) + (phrase ? " · cụm từ" : "") + " — " + list.length + " liên kết";
   $("#panelBody").innerHTML = (list.length ? list.map(l => linkCard(l, "in")).join("") : `<p class="muted">Không có liên kết.</p>`) +
     (role.editor ? manualForm(uid) : "");
-  $("#panel").hidden = false;
+  showPanel(); $("#panelBody").scrollTop = 0;
+  fillSources();
   $("#panelBody").onclick = async e => {
+    const r = e.target.closest("button[data-read]"); if (r) return readParallel(r.dataset.read, r.dataset.ru);
+    if (e.target.closest("#prBack")) return openPanel(panelState.uid, panelState.phrase);
     const b = e.target.closest("button[data-st]");
     if (b) { b.disabled = true; try { await setStatus(b.dataset.l, b.dataset.st); const l = cur.links.find(x => x.id === b.dataset.l); if (l) l.status = b.dataset.st; pendingCount(); const sy = scrollY; renderDoc(cur.d.id).then(() => { scrollTo(0, sy); openPanel(uid, phrase); }); } catch (err) { toast("Lỗi: " + err.message); b.disabled = false; } }
     if (e.target.id === "mkGo") addManual(uid);
   };
+}
+// Đọc toàn văn văn bản liên quan trong khung bên, song song với văn bản đang xem
+async function readParallel(docId, unit) {
+  const d = byId[docId]; if (!d) return;
+  $("#panelTitle").textContent = short(d);
+  $("#panelBody").innerHTML = `<p class="muted">Đang tải toàn văn…</p>`;
+  const units = await loadUnits(docId);
+  const dieus = units.filter(u => u.t === "dieu");
+  $("#panelBody").innerHTML = `<div class="pr-bar"><button class="btn sm" id="prBack">← Danh sách liên kết</button>
+    <select id="prJump"><option value="">Đến điều…</option>${dieus.map(u => `<option value="${esc(u.id)}">Điều ${esc(u.n)}. ${esc(u.h.slice(0, 50))}</option>`).join("")}</select>
+    <a class="btn sm ghost" href="#/vb/${encodeURIComponent(docId)}/${encodeURIComponent(unit || "")}" target="_blank" rel="noopener">↗ Tab mới</a></div>
+    <div class="ptext full">${plainHTML(units, null, "pr-")}</div>`;
+  const go = id => { const el = document.getElementById("pr-" + id) || (id.includes(".") ? document.getElementById("pr-" + id.split(".")[0]) : null); if (!el) return; el.scrollIntoView({ block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
+  $("#prJump").onchange = e => e.target.value && go(e.target.value);
+  if (unit) setTimeout(() => go(unit), 30);
 }
 function manualForm(uid) {
   return `<details class="lk"><summary><b>＋ Thêm liên kết thủ công tới đơn vị này</b></summary>
