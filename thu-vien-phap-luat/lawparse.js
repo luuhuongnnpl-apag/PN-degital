@@ -404,7 +404,8 @@
           amendList = false;
           if (/\(\s*sau đây gọi là\s*$/u.test(lead.slice(Math.max(0, m.index - 20), m.index))) continue;
           const men = readMention(m[0]);
-          if (!men || men.self) continue;
+          if (men && men.self) { re.lastIndex = m.index + men.len; lastEnd = re.lastIndex; continue; }
+          if (!men) continue;
           const after = lead.slice(m.index + m[0].length).split(/[;.](?:\s|$)/u)[0].slice(0, 400);
           const before = lead.slice(Math.max(0, m.index - 40), m.index);
           const aft = after.replace(/^\s*,?\s*đã được sửa đổi[^()]*?(?=\(|hết hiệu lực|bị thay thế)/u, "").replace(/^\s*\([^)]*\)/u, "");
