@@ -193,6 +193,7 @@ async function route() {
     await loadDocs();
     if (p0 === "vb" && p1) { if (prevDoc !== p1) view.tab = "tv"; return await renderDoc(p1, p2); }
     if (p0 === "them") return renderAdd(p1);
+    if (p0 === "them-lien-ket" && p1) return renderAdd(null, p1);
     if (p0 === "cho-duyet") return await renderReview();
     return renderHome();
   } catch (e) { console.error(e); main.innerHTML = `<div class="card"><p class="err">Lỗi: ${esc(e.message)}</p><p class="muted">Nếu báo thiếu quyền: quản trị viên cần dán quy tắc bảo mật của Thư viện pháp luật - PN vào Firebase (một lần).</p></div>`; }
@@ -533,7 +534,8 @@ function lineage(d) {
     }).join("") + "</ul>";
   };
   const inc = L.filter(l => l.dst && l.dst.doc === d.id && l.src.doc !== d.id), out = L.filter(l => l.src.doc === d.id);
-  const html = block("Văn bản tác động tới văn bản này", inc, "src") + block("Văn bản này tác động tới", out.filter(l => l.dst.doc), "dst") +
+  const add = role.editor ? `<div class="row" style="margin:0 0 14px"><a class="btn sm primary" href="#/them-lien-ket/${encodeURIComponent(d.id)}">＋ Nạp văn bản liên quan</a><span class="muted">Nạp văn bản hướng dẫn, sửa đổi hoặc văn bản khác; liên kết sẽ được dò từ nội dung.</span></div>` : "";
+  const html = add + block("Văn bản tác động tới văn bản này", inc, "src") + block("Văn bản này tác động tới", out.filter(l => l.dst.doc), "dst") +
     (role.editor ? block("Được nhắc tới nhưng chưa có trong kho (nên bổ sung)", out.filter(l => !l.dst.doc), "dst") : "");
   return html || `<p class="muted" style="font-family:var(--sans)">Chưa có liên kết nào.</p>`;
 }
@@ -576,10 +578,11 @@ async function deleteDoc(d) {
 
 // ───────── Thêm văn bản ─────────
 let draft = null;
-function renderAdd(reloadId) {
+function renderAdd(reloadId, relatedId) {
   if (!role.editor) { main.innerHTML = `<div class="card">Cần đăng nhập tài khoản quản trị hoặc biên mục. <button class="btn sm" onclick="document.getElementById('btnLogin').click()">Đăng nhập</button></div>`; return; }
   const rd = reloadId ? byId[reloadId] : null;
-  main.innerHTML = `<h2 class="sec-title">${rd ? "NẠP LẠI TOÀN VĂN: " + esc(short(rd)) : "THÊM VĂN BẢN VÀO THƯ VIỆN"}</h2>
+  main.innerHTML = `<h2 class="sec-title">${rd ? "NẠP LẠI TOÀN VĂN: " + esc(short(rd)) : relatedId ? "NẠP VĂN BẢN LIÊN QUAN" : "THÊM VĂN BẢN VÀO THƯ VIỆN"}</h2>
+  ${relatedId && byId[relatedId] ? `<div class="card" style="margin-bottom:12px"><b>Đang bổ sung liên kết cho: ${esc(full(byId[relatedId]))}</b><p class="muted" style="margin:6px 0 0">Nạp văn bản hướng dẫn, sửa đổi hoặc văn bản liên quan tại đây. Sau khi lưu, hệ thống sẽ tự dò liên kết theo nội dung và đưa liên kết máy đề xuất qua bước kiểm tra như hiện nay.</p><a class="btn sm" href="#/vb/${encodeURIComponent(relatedId)}">← Trở lại văn bản</a></div>` : ""}
   <ol class="steps"><li>Chọn tệp Word (.docx), PDF có lớp chữ, .txt — hoặc dán toàn văn (sao chép từ cổng văn bản).</li><li>Bấm <b>Phân tích</b>: web tự tách Chương/Điều/Khoản/Điểm, đọc số hiệu, ngày, và dò liên kết với các văn bản đã có.</li><li>Kiểm tra thông tin, bấm <b>Lưu vào thư viện</b>. Liên kết máy dò ở trạng thái <i>chờ xác nhận</i>.</li></ol>
   <div class="card">
     <div class="drop" id="drop"><input type="file" id="file" accept=".docx,.pdf,.txt,.md" multiple><p class="muted">Kéo thả tệp vào đây. Chọn nhiều tệp: web phân tích và lưu lần lượt (luật trước, văn bản hướng dẫn sau càng tốt).</p></div>
