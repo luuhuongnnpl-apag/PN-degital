@@ -400,7 +400,7 @@
           if (/\(\s*sau đây gọi là\s*$/u.test(lead.slice(Math.max(0, m.index - 20), m.index))) continue;
           const men = readMention(m[0]);
           if (!men || men.self) continue;
-          const after = lead.slice(m.index + m[0].length).split(/[;]/)[0].slice(0, 400);
+          const after = lead.slice(m.index + m[0].length).split(/[;.](?:\s|$)/u)[0].slice(0, 400);
           const before = lead.slice(Math.max(0, m.index - 40), m.index);
           if (/hết hiệu lực|bị thay thế/u.test(after) || /thay thế\s*$/u.test(before) || /(?:bãi bỏ|thay thế)\s+(?:toàn bộ\s+)?$/u.test(before))
             push(u, "het-hieu-luc", men, null);
