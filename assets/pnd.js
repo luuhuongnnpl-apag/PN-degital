@@ -491,7 +491,7 @@ function renderSide() {
     (!g ? `<dd class="muted" style="grid-column:1/-1;text-align:left;font-weight:400;margin-top:4px">Đang xem tài liệu Công khai. Đăng nhập để xem thêm tài liệu Nội bộ, Hạn chế. <button type="button" class="linkish" data-login>Đăng nhập</button></dd>` : "");
   const L = CFG.LINKS || {};
   const lk = (href, icon, colors, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener"><span class="ic">${cover(icon, colors)}</span>${esc(label)}</a>` : "";
-  $("#linkList").innerHTML = lk(L.pnl, "lib", ["#173f66", "#3c6ea3"], "PN Library") + lk(L.pnw, "cal", ["#1f527d", "#5c8fbf"], "PN Work") +
+  $("#linkList").innerHTML = `<a href="./thu-vien-phap-luat/"><span class="ic">${cover("lib", ["#214b2f", "#4d8a5f"])}</span>Thư viện pháp luật - PN</a>` + lk(L.pnl, "lib", ["#173f66", "#3c6ea3"], "PN Library") + lk(L.pnw, "cal", ["#1f527d", "#5c8fbf"], "PN Work") +
     lk(L.drive, "cloud", ["#2f6f4f", "#58a37a"], "Google Drive") + lk(L.gmail, "mail", ["#8e2c3f", "#c4566a"], "Gmail") +
     (isAdmin ? `<button type="button" data-go="tai-khoan"><span class="ic">${cover("key", ["#0f2945", "#2b5f8f"])}</span>Tài khoản & phân quyền</button>` : "");
 }

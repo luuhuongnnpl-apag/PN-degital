@@ -1,0 +1,31 @@
+    // ===== PNPL - Thư viện pháp luật - PN (11/12/2026) =====
+    // Dán khối này vào Firebase Console → Firestore → Rules, ngay trước hai dấu "}" cuối tệp; giữ nguyên các khối khác.
+    // Đọc: văn bản Công khai → mọi người; Nội bộ → tài khoản PND còn hạn hoặc người dùng mã PND. Ghi: quản trị, vai trò quan-tri/bien-muc.
+    function pnplEmail() { return request.auth.token.get('email', '').lower(); }
+    function pnplSuper() {
+      return request.auth != null && (request.auth.uid == 'smoIpuX7qseqTeu9nToc9RYigku1' ||
+        (pnplEmail() in ['luuhuong.dhnv@gmail.com', 'luuhuong.nnpl@gmail.com'] && request.auth.token.get('email_verified', false) == true));
+    }
+    function pnplAcctP() { return /databases/$(database)/documents/pnd_accounts/$(pnplEmail()); }
+    function pnplGrantOk(g) { return g.get('disabled', false) != true && (g.get('hanTs', null) == null || request.time < g.hanTs); }
+    function pnplAcctOk() { return request.auth != null && pnplEmail() != '' && exists(pnplAcctP()) && pnplGrantOk(get(pnplAcctP()).data); }
+    function pnplEditor() { return pnplSuper() || (pnplAcctOk() && get(pnplAcctP()).data.get('role', '') in ['quan-tri', 'bien-muc']); }
+    function pnplUserP() { return /databases/$(database)/documents/pnd_users/$(request.auth.uid); }
+    function pnplCodeOk() {
+      return request.auth != null && exists(pnplUserP())
+        && exists(/databases/$(database)/documents/pnd_ma/$(get(pnplUserP()).data.get('code', '_')))
+        && pnplGrantOk(get(/databases/$(database)/documents/pnd_ma/$(get(pnplUserP()).data.get('code', '_'))).data);
+    }
+    function pnplReader() { return pnplSuper() || pnplAcctOk() || pnplCodeOk(); }
+    match /pnpl_docs/{id} {
+      allow read: if resource.data.get('access', 'cong-khai') == 'cong-khai' || pnplReader();
+      allow write: if pnplEditor();
+      match /parts/{n} {
+        allow read: if get(/databases/$(database)/documents/pnpl_docs/$(id)).data.get('access', 'cong-khai') == 'cong-khai' || pnplReader();
+        allow write: if pnplEditor();
+      }
+    }
+    match /pnpl_links/{id} {
+      allow read: if true;
+      allow write: if pnplEditor();
+    }

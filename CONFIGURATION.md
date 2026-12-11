@@ -58,3 +58,10 @@ Công khai (`cong-khai`) · Nội bộ (`noi-bo`, mặc định) · Hạn chế 
 - Thủ thư muốn tải tệp lên cần tài khoản Google có quyền chỉnh sửa thư mục PND trên Drive (tick “Cấp quyền chỉnh sửa thư mục PND” khi cấp tài khoản).
 - Chặn tải về là chặn trên giao diện web (ẩn nút mở/tải, che nút mở rộng của khung xem trước); ai đã có đường link Drive vẫn mở được tệp.
 - Quy tắc bảo mật: `firestore.rules` — dán vào Firebase Console → Firestore → Rules, xuất bản cùng lúc với giao diện mới.
+
+## Thư viện pháp luật - PN (11/12/2026) — thư mục `thu-vien-phap-luat/`
+Lối vào: nút **⚖ THƯ VIỆN PHÁP LUẬT - PN** ở ô Công cụ và mục Liên kết của PND. Dùng chung đăng nhập PND (cùng dự án Firebase, cùng tên miền).
+- `lawparse.js` — tách Chương/Mục/Điều/Khoản/Điểm, đọc số hiệu, ngày ban hành, ngày hiệu lực; dò liên kết bằng quy tắc (không gọi AI): sửa đổi, bổ sung, bãi bỏ, thay/bỏ cụm từ, quy định chi tiết, dẫn chiếu, hết hiệu lực.
+- `app.js` — tra cứu (thông tin và toàn văn), xem toàn văn có bôi màu + khung chi tiết, **Bản cập nhật**, **Lược đồ liên kết**, thêm văn bản (.docx, PDF có lớp chữ, .txt, dán), duyệt liên kết.
+- Firestore: `pnpl_docs/{id}` (thông tin; id = số hiệu, "/" → "-") · `pnpl_docs/{id}/parts/{n}` (toàn văn đã tách) · `pnpl_links/{id}` (status: `de-xuat` máy đề xuất · `xac-nhan` · `bac-bo`). Liên kết tới văn bản chưa có trong kho giữ `dst.doc = null`, tự nối khi văn bản đó được thêm.
+- Quy tắc: khối `PNPL` trong `firestore.rules` (bản riêng: `thu-vien-phap-luat/firestore-pnpl.rules`). Trước khi dán, chỉ quản trị viên đọc/ghi được (theo khối mặc định của tệp chung).

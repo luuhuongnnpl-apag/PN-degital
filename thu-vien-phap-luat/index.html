@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thư viện pháp luật - PN · Phúc Nguyên Digital</title>
+<meta name="description" content="Tra cứu văn bản pháp luật, toàn văn, liên kết sửa đổi, bổ sung, hướng dẫn giữa các văn bản.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css?v=20261210a">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/">
+      <img src="../assets/logo.png" alt="Logo Phúc Nguyên">
+      <span class="brand-name">THƯ VIỆN PHÁP LUẬT - PN</span>
+    </a>
+    <nav class="top-act" aria-label="Thao tác">
+      <a class="tbtn ghost" href="../">← Phúc Nguyên Digital</a>
+      <a class="tbtn hl ed-only" href="#/them">＋ Thêm văn bản</a>
+      <a class="tbtn ed-only" href="#/cho-duyet">Liên kết chờ xác nhận <b id="pendN"></b></a>
+      <span id="whoami" class="whoami"></span>
+      <button type="button" id="btnLogin" class="tbtn">Đăng nhập</button>
+      <button type="button" id="btnLogout" class="tbtn ghost" hidden>Thoát</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap"><p class="muted pad">Đang tải…</p></main>
+
+<aside id="panel" class="panel" hidden aria-label="Chi tiết liên kết">
+  <div class="panel-h"><b id="panelTitle">Chi tiết</b><button type="button" class="x" id="panelClose" aria-label="Đóng">✕</button></div>
+  <div id="panelBody" class="panel-b"></div>
+</aside>
+
+<dialog id="dlgLogin" class="dlg">
+  <form method="dialog" class="dlg-in" id="loginForm">
+    <h3>ĐĂNG NHẬP</h3>
+    <p class="muted">Dùng chung tài khoản với Phúc Nguyên Digital. Đã đăng nhập ở PND trên trình duyệt này thì không cần đăng nhập lại.</p>
+    <label>Tên đăng nhập hoặc email<input id="lgUser" autocomplete="username"></label>
+    <label>Mật khẩu<input id="lgPw" type="password" autocomplete="current-password"></label>
+    <p class="err" id="lgErr"></p>
+    <div class="row">
+      <button type="button" class="btn primary" id="lgGo">Đăng nhập</button>
+      <button type="button" class="btn" id="lgGoogle">Đăng nhập bằng Google</button>
+      <button type="button" class="btn ghost" value="cancel" onclick="this.closest('dialog').close()">Hủy</button>
+    </div>
+    <p class="muted">Dùng mã truy cập: đăng nhập mã ở <a href="../">Phúc Nguyên Digital</a> rồi quay lại trang này.</p>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<footer class="foot"><b>THƯ VIỆN PHÁP LUẬT - PN</b> · Phân hệ của Phúc Nguyên Digital · Liên kết do máy đề xuất chỉ hiện chính thức sau khi quản trị viên xác nhận; đối chiếu văn bản gốc trước khi sử dụng.</footer>
+
+<script src="./lawparse.js?v=20261210a"></script>
+<script type="module" src="./app.js?v=20261210a"></script>
+</body>
+</html>
