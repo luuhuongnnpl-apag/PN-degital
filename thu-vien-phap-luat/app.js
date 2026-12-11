@@ -92,7 +92,10 @@ function short(d) {
 function full(d) { return d ? d.loai + " " + d.ten : ""; }
 async function pendingCount() {
   if (!role.editor) return;
-  try { const c = await getCountFromServer(query(collection(db, C_LINKS), where("status", "==", "de-xuat"))); $("#pendN").textContent = c.data().count || ""; } catch (e) { }
+  try {
+    const [a, b] = await Promise.all([getCountFromServer(query(collection(db, C_LINKS), where("status", "==", "de-xuat"))), getCountFromServer(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), where("dst.doc", "==", null)))]);
+    $("#pendN").textContent = (a.data().count - b.data().count) || "";
+  } catch (e) { }
 }
 
 // Lưu văn bản + dò liên kết + đối chiếu các liên kết đang chờ văn bản này
@@ -115,6 +118,7 @@ async function saveDoc(id, meta, units, extra) {
   await relink(id, meta, units);
   await resolvePending();
   await loadDocs(true);
+  await autoCheck(l => l.src.doc === id || l.dst.doc === id);
 }
 async function commit(ops) {
   for (let i = 0; i < ops.length; i += 400) { const b = writeBatch(db); ops.slice(i, i + 400).forEach(f => f(b)); await b.commit(); }
@@ -129,7 +133,7 @@ async function relink(id, meta, units) {
     const prev = ex[lid];
     ops.push(b => b.set(doc(db, C_LINKS, lid), clean(Object.assign({}, l, { srcDate: meta.ngayBH || "", srcHL: meta.hieuLucTu || "", auto: true, status: prev ? prev.status : "de-xuat", createdAt: prev && prev.createdAt || Date.now() }))));
   });
-  Object.entries(ex).forEach(([lid, l]) => { if (l.auto && !keep.has(lid) && l.status === "de-xuat") ops.push(b => b.delete(doc(db, C_LINKS, lid))); });
+  Object.entries(ex).forEach(([lid, l]) => { if (l.auto && !keep.has(lid)) ops.push(b => b.delete(doc(db, C_LINKS, lid))); });
   await commit(ops);
   return found.length;
 }
@@ -262,8 +266,8 @@ async function relinkAll() {
   if (!confirm("Dò lại liên kết cho toàn bộ văn bản? Liên kết đã xác nhận hoặc đã bác bỏ được giữ nguyên trạng thái.")) return;
   const m = $("#reMsg"); let n = 0;
   for (const d of docs) { m.textContent = `Đang dò ${++n}/${docs.length}: ${short(d)}`; const units = await loadUnits(d.id); await relink(d.id, d, units); }
-  const r = await resolvePending();
-  m.textContent = `Đã dò lại ${docs.length} văn bản; nối thêm ${r} liên kết chờ văn bản.`; pendingCount();
+  const r = await resolvePending(); const ck = await autoCheck();
+  m.textContent = `Đã dò lại ${docs.length} văn bản; nối thêm ${r} liên kết chờ văn bản; tự xác nhận ${ck.ok}, còn ${ck.bad} cần xem.`; pendingCount();
 }
 
 // ───────── Xem văn bản ─────────
@@ -314,7 +318,7 @@ async function renderDoc(id, unitTarget) {
   const tp = $("#tgProp"); if (tp) tp.onchange = e => { view.showProp = e.target.checked; renderDoc(id); };
   if (role.editor) {
     $("#edMeta").onclick = () => metaForm(d);
-    $("#reOne").onclick = async () => { const n = await relink(id, d, units); await resolvePending(); toast(`Đã dò lại: ${n} liên kết từ văn bản này.`); cur = null; pendingCount(); renderDoc(id); };
+    $("#reOne").onclick = async () => { const n = await relink(id, d, units); await resolvePending(); const ck = await autoCheck(l => l.src.doc === id || l.dst.doc === id); toast(`Đã dò lại: ${n} liên kết; tự xác nhận ${ck.ok}, còn ${ck.bad} cần xem.`); cur = null; pendingCount(); renderDoc(id); };
     $("#delDoc").onclick = () => deleteDoc(d);
   }
   // Mục lục
@@ -387,7 +391,7 @@ function unitHTML(u, cons, inhPh) {
     const by = l => `${esc(short(byId[l.src.doc]))}${l.srcHL ? ", hiệu lực từ " + fmtD(l.srcHL) : ""}`;
     let body;
     if (bb.length) { const l = latest(bb); body = `<div class="cons-note red">Đã bị bãi bỏ bởi ${by(l)}</div><div class="cons-old">${head}${lines(u.x)}${childHTML()}</div>`; }
-    else if (sd.length) { const l = latest(sd); body = `<div class="cons-new"><div class="cons-note">Nội dung đã được sửa đổi, bổ sung bởi ${by(l)} · <a href="#/vb/${encodeURIComponent(l.src.doc)}/${encodeURIComponent(l.src.unit)}">xem nguồn</a></div>${l.newText.split("\n").map(s => `<p>${esc(s)}</p>`).join("")}</div><details><summary class="muted">Nội dung trước khi sửa đổi</summary><div class="cons-old">${head}${lines(u.x)}${childHTML()}</div></details>`; }
+    else if (sd.length) { const l = latest(sd); body = `<div class="cons-new"><div class="cons-note">Nội dung đã được sửa đổi, bổ sung bởi ${by(l)} · <a href="#/vb/${encodeURIComponent(l.src.doc)}/${encodeURIComponent(l.src.unit)}" target="_blank" rel="noopener">xem nguồn ↗</a></div>${l.newText.split("\n").map(s => `<p>${esc(s)}</p>`).join("")}</div><details><summary class="muted">Nội dung trước khi sửa đổi</summary><div class="cons-old">${head}${lines(u.x)}${childHTML()}</div></details>`; }
     else body = head + lines(u.x) + childHTML();
     const adds = bs.map(l => `<div class="cons-new"><div class="cons-note">Bổ sung bởi ${by(l)}</div>${l.newText.split("\n").map(s => `<p>${esc(s)}</p>`).join("")}</div>`).join("");
     return `<div class="${cls}" id="u-${esc(u.id)}">${body}</div>${adds}`;
@@ -399,7 +403,7 @@ function groupOut(outs) {
     const dd = byId[l.dst.doc];
     const lab = (l.dst.unit ? LP.unitLabel({ id: l.dst.unit, t: "x" }) + " " : "") + (dd ? short(dd) : (l.dst.mention && (l.dst.mention.soHieu || l.dst.mention.name)) + " (chưa có trong kho)");
     const href = dd ? `#/vb/${encodeURIComponent(dd.id)}/${encodeURIComponent(l.dst.unit || "")}` : "#";
-    return `<a class="${l.status === "xac-nhan" ? "" : "prop"}" href="${href}" title="${esc(T[l.type].name)}${l.status === "de-xuat" ? " — máy đề xuất" : ""}">${esc(T[l.type].name)} → ${esc(lab)}</a>`;
+    return `<a class="${l.status === "xac-nhan" ? "" : "prop"}" href="${href}"${dd ? ' target="_blank" rel="noopener"' : ""} title="${esc(T[l.type].name)}${l.status === "de-xuat" ? " — máy đề xuất" : ""}">${esc(T[l.type].name)} → ${esc(lab)}</a>`;
   }).join("") + (outs.length > 12 ? `<span class="muted">+${outs.length - 12}</span>` : "");
 }
 function onTextClick(e) {
@@ -418,7 +422,7 @@ function linkCard(l, dir) {
   const st = { "de-xuat": "Máy đề xuất — chưa xác nhận", "xac-nhan": "Đã xác nhận", "bac-bo": "Đã bác bỏ" }[l.status] || "";
   return `<div class="lk ${l.status === "de-xuat" ? "prop" : l.status === "bac-bo" ? "rej" : ""}">
     <div class="ty">${esc(dir === "in" ? T[l.type].rev : T[l.type].name)}${l.note ? " · " + esc(l.note) : ""}</div>
-    <div class="src">${href ? `<a href="${href}">${esc(where)}</a>` : esc(where)}${l.srcHL && dir === "in" ? ` · <span class="muted">hiệu lực từ ${fmtD(l.srcHL)}</span>` : ""}</div>
+    <div class="src">${href ? `<a href="${href}" target="_blank" rel="noopener">${esc(where)} ↗</a>` : esc(where)}${l.srcHL && dir === "in" ? ` · <span class="muted">hiệu lực từ ${fmtD(l.srcHL)}</span>` : ""}</div>
     ${body ? `<div class="ev">${esc(body.slice(0, 4000))}</div>` : ""}
     <div class="st">${st}${l._approx ? " · đích ghi “" + esc(LP.unitLabel({ id: l.dst.unit, t: "x" })) + "” chưa có trong toàn văn, gắn vào đơn vị gần nhất" : ""}${l.dst && l.dst.doc && l.dst.sure === false ? " · cần kiểm tra văn bản đích (đối chiếu theo tên, có nhiều phiên bản)" : ""}${dir === "in" && l.evidence && l.newText ? `<br>Câu dẫn: ${esc(l.evidence.slice(0, 200))}` : ""}</div>
     ${role.editor ? `<div class="row"><button class="btn sm ok" data-st="xac-nhan" data-l="${l.id}">✓ Xác nhận</button><button class="btn sm no" data-st="bac-bo" data-l="${l.id}">✕ Bác bỏ</button>${l.status !== "de-xuat" ? `<button class="btn sm ghost" data-st="de-xuat" data-l="${l.id}">Đưa về chờ</button>` : ""}</div>` : ""}
@@ -467,7 +471,7 @@ function lineage(d) {
     if (!Object.keys(g).length) return "";
     return `<h3 style="font:700 15px var(--sans);color:var(--navy)">${title}</h3><ul>` + Object.values(g).map(ls => {
       const l = ls[0], od = byId[l[side].doc];
-      const name = od ? `<a href="#/vb/${encodeURIComponent(od.id)}">${esc(full(od))}${od.soHieu ? " (" + esc(od.soHieu) + ")" : ""}</a>` : esc((l[side].mention && (l[side].mention.name || l[side].mention.soHieu)) || "?") + " <span class='muted'>— chưa có trong kho</span>";
+      const name = od ? `<a href="#/vb/${encodeURIComponent(od.id)}" target="_blank" rel="noopener">${esc(full(od))}${od.soHieu ? " (" + esc(od.soHieu) + ")" : ""}</a>` : esc((l[side].mention && (l[side].mention.name || l[side].mention.soHieu)) || "?") + " <span class='muted'>— chưa có trong kho</span>";
       return `<li style="font-family:var(--sans);font-size:14px">${name} · ${esc(side === "src" ? T[l.type].rev.toLowerCase() : T[l.type].name.toLowerCase())}: ${ls.length} đơn vị${ls.some(x => x.status === "de-xuat") ? " <span class='muted'>(có liên kết chờ xác nhận)</span>" : ""}</li>`;
     }).join("") + "</ul>";
   };
@@ -586,29 +590,83 @@ function preview(text, reloadId, srcName) {
   };
 }
 
+// ───────── Tự kiểm tra liên kết ─────────
+// Đối chiếu máy với toàn văn văn bản đích; đạt thì xác nhận (ghi rõ "kiểm tra tự động"), không đạt thì giữ chờ kèm lý do.
+function labelOf(id) {
+  const seg = id.split(".").pop();
+  if (!id.includes(".")) return "Điều " + id.slice(1).replace(/_+$/, "") + ".";
+  if (/^k\d/.test(seg) && id.split(".").length === 2) return seg.slice(1) + ".";
+  return seg + ")";
+}
+function subtreeText(units, uid) { return units.filter(u => u.id === uid || u.id.startsWith(uid + ".")).map(u => (u.h || "") + " " + u.x.join(" ")).join(" "); }
+function checkLink(l, units) {
+  if (!l.dst.doc) return { ok: false, why: "Văn bản đích chưa có trong kho" };
+  if (l.dst.sure === false) return { ok: false, why: "Văn bản đích được đối chiếu theo tên, kho có nhiều phiên bản cùng tên" };
+  if (!l.dst.unit) return { ok: true, why: "Văn bản đích xác định theo số hiệu" };
+  const has = units.some(u => u.id === l.dst.unit);
+  if (!has) return { ok: false, why: "Không tìm thấy " + LP.unitLabel({ id: l.dst.unit, t: "x" }) + " trong toàn văn văn bản đích" };
+  if (l.type === "sua-doi") {
+    if (l.note) return { ok: true, why: "Sửa tên điều; đơn vị đích có trong toàn văn" };
+    if (!l.newText) return { ok: false, why: "Không thấy nội dung mới trong ngoặc kép" };
+    const lab = labelOf(l.dst.unit), lines = l.newText.split("\n").map(x => x.replace(/^[“"]/, "").trim());
+    if (!lines.some(x => x.startsWith(lab))) return { ok: false, why: `Nội dung mới không mở đầu bằng “${lab}” như đơn vị bị sửa` };
+    return { ok: true, why: "Đơn vị đích có trong toàn văn; nội dung mới đúng số hiệu đơn vị" };
+  }
+  if (l.type === "bo-sung") return l.newText ? { ok: true, why: "Vị trí bổ sung có trong toàn văn; có nội dung bổ sung" } : { ok: false, why: "Không thấy nội dung bổ sung" };
+  if (l.type === "thay-cum-tu" || l.type === "bo-cum-tu") {
+    const t = subtreeText(units, l.dst.unit);
+    return t.includes(l.phrase) ? { ok: true, why: "Cụm từ có trong đơn vị đích" } : { ok: false, why: "Không thấy cụm từ “" + l.phrase.slice(0, 60) + "” trong đơn vị đích (có thể đã được sửa bởi văn bản khác)" };
+  }
+  return { ok: true, why: "Đơn vị đích có trong toàn văn" };
+}
+async function autoCheck(filterFn) {
+  const s = await getDocs(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), limit(3000)));
+  const ls = s.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(l => !filterFn || filterFn(l));
+  const ops = []; let ok = 0, bad = 0;
+  for (const l of ls) {
+    let units = [];
+    if (l.dst.doc && byId[l.dst.doc]) { try { units = await loadUnits(l.dst.doc); } catch (e) { } }
+    const r = checkLink(l, units);
+    if (r.ok) { ok++; ops.push(b => b.update(doc(db, C_LINKS, l.id), { status: "xac-nhan", reviewedBy: "kiểm tra tự động", reviewedAt: Date.now(), check: { ok: true, why: r.why, at: Date.now() } })); }
+    else { bad++; ops.push(b => b.update(doc(db, C_LINKS, l.id), { check: { ok: false, why: r.why, at: Date.now() } })); }
+  }
+  await commit(ops);
+  return { ok, bad };
+}
+
 // ───────── Duyệt liên kết ─────────
 async function renderReview() {
   if (!role.editor) { main.innerHTML = `<div class="card">Cần tài khoản quản trị hoặc biên mục.</div>`; return; }
   main.innerHTML = `<p class="muted pad">Đang tải…</p>`;
-  const s = await getDocs(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), limit(1000)));
+  const s = await getDocs(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), limit(3000)));
   const ls = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
-  const g = {}; ls.forEach(l => { const k = l.src.doc + "→" + (l.dst.doc || "?"); (g[k] = g[k] || []).push(l); });
-  main.innerHTML = `<h2 class="sec-title">LIÊN KẾT CHỜ XÁC NHẬN (${ls.length}${ls.length >= 1000 ? "+" : ""})</h2>
-  <p class="muted">Máy dò theo câu chữ của văn bản. Mở từng văn bản để đối chiếu tại chỗ (phần viền cam), hoặc xác nhận nhanh theo nhóm khi đã kiểm tra. Liên kết tới văn bản chưa có trong kho được giữ chờ, tự nối khi văn bản đó được thêm.</p>
-  ${Object.entries(g).map(([k, arr]) => {
-    const sd = byId[arr[0].src.doc], dd = byId[arr[0].dst.doc];
-    return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>${esc(short(sd))} → ${dd ? esc(short(dd)) : `<span class="muted">${esc((arr[0].dst.mention && (arr[0].dst.mention.soHieu || arr[0].dst.mention.name)) || "?")} (chưa có trong kho)</span>`}</b>
-      <span class="row">${dd ? `<a class="btn sm" href="#/vb/${encodeURIComponent(dd.id)}">Đối chiếu tại văn bản đích</a><button class="btn sm ok" data-all="${esc(k)}">✓ Xác nhận cả nhóm (${arr.length})</button>` : ""}</span></div>
-      <table class="t" style="margin-top:6px"><tbody>${arr.slice(0, 200).map(l => `<tr><td>${esc(T[l.type].name)}</td><td><a href="#/vb/${encodeURIComponent(l.src.doc)}/${encodeURIComponent(l.src.unit)}">${esc(LP.unitLabel({ id: l.src.unit, t: "x" }))}</a></td><td>${dd && l.dst.unit ? `<a href="#/vb/${encodeURIComponent(dd.id)}/${encodeURIComponent(l.dst.unit)}">${esc(LP.unitLabel({ id: l.dst.unit, t: "x" }))}</a>` : esc(l.dst.unit ? LP.unitLabel({ id: l.dst.unit, t: "x" }) : "cả văn bản")}${l.phrase ? ` · “${esc(l.phrase.slice(0, 50))}”` : ""}</td><td class="muted">${esc((l.evidence || "").slice(0, 140))}</td><td style="white-space:nowrap">${dd ? `<button class="btn sm ok" data-st="xac-nhan" data-l="${l.id}">✓</button> ` : ""}<button class="btn sm no" data-st="bac-bo" data-l="${l.id}">✕</button></td></tr>`).join("")}</tbody></table></div>`;
-  }).join("") || `<div class="card muted">Không có liên kết nào chờ xác nhận.</div>`}`;
+  const need = ls.filter(l => l.dst.doc), wait = ls.filter(l => !l.dst.doc);
+  const gw = {}; wait.forEach(l => { const k = l.dst.mkey || "?"; (gw[k] = gw[k] || []).push(l); });
+  const lab = id => id ? LP.unitLabel({ id, t: "x" }) : "cả văn bản";
+  const open = (docId, u) => `href="#/vb/${encodeURIComponent(docId)}/${encodeURIComponent(u || "")}" target="_blank" rel="noopener"`;
+  main.innerHTML = `<h2 class="sec-title">LIÊN KẾT CHỜ XÁC NHẬN</h2>
+  <div class="card" style="margin-bottom:12px"><p style="margin:0 0 8px">Mỗi khi nạp văn bản, web tự dò liên kết rồi <b>tự kiểm tra</b> từng liên kết với toàn văn văn bản đích (đơn vị có tồn tại không, nội dung mới có đúng số khoản/điểm không, cụm từ bị thay có trong điều khoản không). Đạt thì tự xác nhận; không đạt thì nằm ở mục 1 kèm lý do. Mục 2 là liên kết tới văn bản chưa có trong kho: không cần làm gì, khi nạp văn bản đó web tự nối và tự kiểm tra.</p>
+  <div class="row"><button class="btn primary" id="runCheck">Chạy kiểm tra tự động lại</button><span class="muted" id="ckMsg"></span></div></div>
+  <h3 style="color:var(--navy)">1. Cần xem lại (${need.length})</h3>
+  ${need.length ? `<table class="t"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th>Lý do máy chưa xác nhận</th><th style="width:170px">Quyết định</th></tr></thead><tbody>${need.map(l => `<tr>
+    <td>${esc(T[l.type].name)}</td>
+    <td><a ${open(l.src.doc, l.src.unit)}>${esc(lab(l.src.unit))} · ${esc(short(byId[l.src.doc]))} ↗</a><div class="muted">${esc((l.evidence || "").slice(0, 160))}</div></td>
+    <td><a ${open(l.dst.doc, l.dst.unit)}>${esc(lab(l.dst.unit))} · ${esc(short(byId[l.dst.doc]))} ↗</a>${l.phrase ? `<div class="muted">“${esc(l.phrase.slice(0, 80))}”</div>` : ""}</td>
+    <td>${esc(l.check ? l.check.why : "Chưa chạy kiểm tra")}</td>
+    <td><button class="btn sm ok" data-st="xac-nhan" data-l="${l.id}">✓ Xác nhận</button> <button class="btn sm no" data-st="bac-bo" data-l="${l.id}">✕ Bác bỏ</button></td></tr>`).join("")}</tbody></table>` : `<p class="muted">Không có liên kết nào cần xem lại.</p>`}
+  <h3 style="color:var(--navy);margin-top:18px">2. Chờ văn bản đích chưa có trong kho (${wait.length})</h3>
+  ${Object.values(gw).map(arr => {
+    const m = arr[0].dst.mention || {}, nm = m.soHieu || m.name || "?";
+    return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${esc(nm)} — chưa có trong kho</b>
+      <a class="btn sm" href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(nm)}" target="_blank" rel="noopener">Tìm văn bản này ↗</a></div>
+      <table class="t" style="margin-top:6px"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th style="width:90px"></th></tr></thead><tbody>${arr.map(l => `<tr><td>${esc(T[l.type].name)}</td><td><a ${open(l.src.doc, l.src.unit)}>${esc(lab(l.src.unit))} · ${esc(short(byId[l.src.doc]))} ↗</a></td><td>${esc(lab(l.dst.unit))}</td><td><button class="btn sm no" data-st="bac-bo" data-l="${l.id}" title="Loại liên kết sai">✕ Bác bỏ</button></td></tr>`).join("")}</tbody></table></div>`;
+  }).join("") || `<p class="muted">Không có.</p>`}`;
+  $("#runCheck").onclick = async () => { $("#ckMsg").textContent = "Đang kiểm tra…"; const r = await autoCheck(); $("#ckMsg").textContent = `Đã tự xác nhận ${r.ok}; còn ${r.bad} cần xem.`; pendingCount(); setTimeout(renderReview, 1200); };
   main.onclick = async e => {
-    const b = e.target.closest("button[data-st],button[data-all]"); if (!b || !location.hash.startsWith("#/cho-duyet")) return;
+    const b = e.target.closest("button[data-st]"); if (!b || !location.hash.startsWith("#/cho-duyet")) return;
     b.disabled = true;
-    try {
-      if (b.dataset.all) { const arr = g[b.dataset.all]; const ops = arr.map(l => bb => bb.update(doc(db, C_LINKS, l.id), { status: "xac-nhan", reviewedBy: (user && user.email) || "", reviewedAt: Date.now() })); await commit(ops); toast(`Đã xác nhận ${arr.length} liên kết.`); renderReview(); }
-      else { await setStatus(b.dataset.l, b.dataset.st); b.closest("tr").remove(); }
-      pendingCount();
-    } catch (err) { toast("Lỗi: " + err.message); b.disabled = false; }
+    try { await setStatus(b.dataset.l, b.dataset.st); b.closest("tr").remove(); pendingCount(); }
+    catch (err) { toast("Lỗi: " + err.message); b.disabled = false; }
   };
 }
 

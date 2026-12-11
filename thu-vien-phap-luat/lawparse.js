@@ -342,7 +342,10 @@
           if (scope) scopeOf[u.id] = scope[1];
           else if (!new RegExp(LOAI_WORD, "u").test(span) || refTargets(span).length) {
             const bare = span.replace(new RegExp("\\s+(?:của|trong|tại)\\s+" + LOAI_WORD + "[^]*$", "u"), "");
-            if (refTargets(fill(bare, null)).length && ctx) linkSpan(u, type, span, ctx, null);
+            const hasKids = doc.units.some(x => x.p === u.id);
+            const dm = bare.match(new RegExp("Điều\\s+(" + NUM + ")(?![\\p{L}\\d])", "u"));
+            if (hasKids && !quoted(u) && dm) scopeOf[u.id] = "Điều " + dm[1]; // "Sửa đổi, bổ sung tên và khoản 2 của Điều 54" → các khoản con tự nêu
+            else if (refTargets(fill(bare, null)).length && ctx) linkSpan(u, type, span, ctx, null);
           }
         }
       }
