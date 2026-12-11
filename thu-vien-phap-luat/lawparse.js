@@ -390,11 +390,17 @@
 
       // 4) Hết hiệu lực / thay thế cả văn bản (điều khoản thi hành)
       if (RE_END.test(lead) && /hiệu lực|thay thế/u.test(lead)) {
-        const re = new RegExp(LOAI_WORD + "[^;.]{0,160}?" + SOHIEU, "gu"); let m;
+        const re = new RegExp(LOAI_WORD + "[^;.]{0,160}?" + SOHIEU, "gu"); let m, lastEnd = 0, amendList = false;
         while ((m = re.exec(lead))) {
+          // Bỏ các văn bản chỉ được nêu là văn bản sửa đổi ("đã được sửa đổi… theo Luật số A và Luật số B")
+          const gap = lead.slice(lastEnd, m.index); lastEnd = m.index + m[0].length;
+          if (/(?:theo|bởi)\s*$/u.test(gap)) { amendList = true; continue; }
+          if (amendList && /^[\s,]*(?:và\s*)?$/u.test(gap)) continue;
+          amendList = false;
+          if (/\(\s*sau đây gọi là\s*$/u.test(lead.slice(Math.max(0, m.index - 20), m.index))) continue;
           const men = readMention(m[0]);
           if (!men || men.self) continue;
-          const after = lead.slice(m.index + m[0].length, m.index + m[0].length + 80);
+          const after = lead.slice(m.index + m[0].length).split(/[;]/)[0].slice(0, 400);
           const before = lead.slice(Math.max(0, m.index - 40), m.index);
           if (/hết hiệu lực|bị thay thế/u.test(after) || /thay thế\s*$/u.test(before) || /(?:bãi bỏ|thay thế)\s+(?:toàn bộ\s+)?$/u.test(before))
             push(u, "het-hieu-luc", men, null);
