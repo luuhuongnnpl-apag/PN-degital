@@ -402,7 +402,8 @@
           if (!men || men.self) continue;
           const after = lead.slice(m.index + m[0].length).split(/[;.](?:\s|$)/u)[0].slice(0, 400);
           const before = lead.slice(Math.max(0, m.index - 40), m.index);
-          if (/hết hiệu lực|bị thay thế/u.test(after) || /thay thế\s*$/u.test(before) || /(?:bãi bỏ|thay thế)\s+(?:toàn bộ\s+)?$/u.test(before))
+          const aft = after.replace(/^\s*,?\s*đã được sửa đổi[^()]*?(?=\(|hết hiệu lực|bị thay thế)/u, "").replace(/^\s*\([^)]*\)/u, "");
+          if (/^\s*,?\s*(?:bị\s+)?(?:hết hiệu lực|thay thế)/u.test(aft) || /thay thế\s*$/u.test(before) || /(?:bãi bỏ|thay thế)\s+(?:toàn bộ\s+)?$/u.test(before))
             push(u, "het-hieu-luc", men, null);
         }
       }
