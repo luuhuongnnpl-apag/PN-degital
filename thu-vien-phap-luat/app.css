@@ -112,10 +112,10 @@ mark.ph.prop{outline:1px dashed #b45309}
 .out a.prop{border-style:dashed}
 .badge{font:600 11px/1.6 var(--sans);border-radius:8px;padding:0 6px;margin-left:6px;background:#fef3c7;color:#92400e;vertical-align:middle;cursor:pointer}
 .cons-new{border-left:4px solid #16a34a;background:#f0fdf4;padding:6px 10px;margin:4px 0 10px;border-radius:0 4px 4px 0}
-.cons-old{color:#64748b;text-decoration:line-through}
+.cons-old{color:#8a94a3}
 .cons-note{font:12px/1.4 var(--sans);color:#166534;margin-bottom:4px}
 .cons-note.red{color:#991b1b}
-del.ph{color:#991b1b}ins.ph{background:#dcfce7;text-decoration:none}
+del.ph{color:#8a94a3;text-decoration:none}ins.ph{background:#dcfce7;text-decoration:none}
 
 /* Khung chi tiết */
 .panel{position:fixed;right:0;top:56px;bottom:0;width:min(520px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,41,69,.15);z-index:40;display:flex;flex-direction:column}
