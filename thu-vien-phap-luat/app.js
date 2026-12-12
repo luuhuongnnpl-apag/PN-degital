@@ -735,7 +735,7 @@ async function renderReview(runAutomatic = true) {
       <a class="btn sm" href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(nm)}" target="_blank" rel="noopener">Tìm văn bản này ↗</a></div>
       <table class="t" style="margin-top:6px"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th style="width:90px"></th></tr></thead><tbody>${arr.map(l => `<tr><td>${esc(T[l.type].name)}</td><td><a ${open(l.src.doc, l.src.unit)}>${esc(lab(l.src.unit))} · ${esc(short(byId[l.src.doc]))} ↗</a></td><td>${esc(lab(l.dst.unit))}</td><td><button class="btn sm no" data-st="bac-bo" data-l="${l.id}" title="Loại liên kết sai">✕ Bác bỏ</button></td></tr>`).join("")}</tbody></table></div>`;
   }).join("") || `<p class="muted">Không có.</p>`}`;
-  $("#runCheck").onclick = async () => { $("#runCheck").disabled = true; $("#ckMsg").textContent = "Đang rà soát…"; try { const r = await autoCheck(l => !!l.dst.doc); $("#ckMsg").textContent = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`; pendingCount(); await renderReview(false); } catch (err) { $("#ckMsg").textContent = "Không rà soát được: " + err.message; $("#runCheck").disabled = false; } };
+  $("#runCheck").onclick = async () => { $("#runCheck").disabled = true; $("#ckMsg").textContent = "Đang rà soát…"; try { const r = await autoCheck(l => !!l.dst.doc); const summary = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`; pendingCount(); await renderReview(false); $("#ckMsg").textContent = summary; } catch (err) { $("#ckMsg").textContent = "Không rà soát được: " + err.message; $("#runCheck").disabled = false; } };
   main.onclick = async e => {
     const b = e.target.closest("button[data-st]"); if (!b || !location.hash.startsWith("#/cho-duyet")) return;
     b.disabled = true;
@@ -747,9 +747,10 @@ async function renderReview(runAutomatic = true) {
     $("#ckMsg").textContent = "Đang tự rà soát các liên kết có văn bản đích…";
     try {
       const r = await autoCheck(l => !!l.dst.doc);
-      $("#ckMsg").textContent = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`;
+      const summary = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`;
       pendingCount();
       await renderReview(false);
+      $("#ckMsg").textContent = summary;
     } catch (err) {
       $("#ckMsg").textContent = "Không rà soát được: " + err.message;
       $("#runCheck").disabled = false;
