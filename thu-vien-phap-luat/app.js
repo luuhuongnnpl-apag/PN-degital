@@ -719,7 +719,7 @@ async function renderReview(runAutomatic = true) {
   const lab = id => id ? LP.unitLabel({ id, t: "x" }) : "cả văn bản";
   const open = (docId, u) => `href="#/vb/${encodeURIComponent(docId)}/${encodeURIComponent(u || "")}" target="_blank" rel="noopener"`;
   main.innerHTML = `<h2 class="sec-title">LIÊN KẾT CHỜ XÁC NHẬN</h2>
-  <div class="card" style="margin-bottom:12px"><p style="margin:0 0 8px">Mỗi khi nạp văn bản, web tự dò liên kết rồi <b>tự kiểm tra</b> từng liên kết với toàn văn văn bản đích (đơn vị có tồn tại không, nội dung mới có đúng số khoản/điểm không, cụm từ bị thay có trong điều khoản không). Đạt thì tự xác nhận; không đạt thì nằm ở mục 1 kèm lý do. Mục 2 là liên kết tới văn bản chưa có trong kho: không cần làm gì, khi nạp văn bản đó web tự nối và tự kiểm tra.</p>
+  <div class="card" style="margin-bottom:12px"><p style="margin:0 0 8px">Khi mở mục này, web tự rà soát lại các liên kết có văn bản đích. Nếu đối chiếu đạt thì tự xác nhận; nếu đã tải đủ toàn văn mà đơn vị được dẫn không tồn tại thì tự bác bỏ. Trường hợp mơ hồ hoặc chưa đủ dữ liệu vẫn nằm ở mục 1 kèm lý do để biên mục xem. Mục 2 là liên kết tới văn bản chưa có trong kho; khi văn bản được nạp, web sẽ dò và kiểm tra lại.</p>
   <div class="row"><button class="btn primary" id="runCheck">Rà soát lại ngay</button><span class="muted" id="ckMsg">Mục cần xem lại sẽ được tự rà soát khi mở trang.</span></div></div>
   <h3 style="color:var(--navy)">1. Cần xem lại (${need.length})</h3>
   ${need.length ? `<table class="t"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th>Lý do máy chưa xác nhận</th><th style="width:170px">Quyết định</th></tr></thead><tbody>${need.map(l => `<tr>
