@@ -356,7 +356,7 @@ function lineHTML(line, opt, depth) {
     if (r.a < pos) return;
     html += esc(line.slice(pos, r.a));
     const s = line.slice(r.a, r.b);
-    if (r.kind === "ref") html += `<a class="iref" href="#u-${esc(r.t)}" data-u="${esc(r.t)}">${esc(s)}</a>`;
+    if (r.kind === "ref") html += `<a class="iref" href="#/vb/${encodeURIComponent(cur.d.id)}/${encodeURIComponent(r.t)}" target="_blank" rel="noopener" data-u="${esc(r.t)}">${esc(s)}</a>`;
     else if (opt.cons && r.p.links[0]) { const l = r.p.links[0]; html += l.type === "bo-cum-tu" ? `<del class="ph" title="${esc(T[l.type].name)}">${esc(s)}</del>` : `<del class="ph">${esc(s)}</del> <ins class="ph" title="Thay bởi ${esc(short(byId[l.src.doc]))}">${esc(l.newPhrase)}</ins>`; }
     else html += `<mark class="ph ${r.p.links.every(l => l.status !== "xac-nhan") ? "prop" : ""}" data-ph="${esc(r.p.unit)}" data-text="${esc(r.p.text)}">${esc(s)}</mark>`;
     pos = r.b;
@@ -408,7 +408,7 @@ function groupOut(outs) {
   }).join("") + (outs.length > 12 ? `<span class="muted">+${outs.length - 12}</span>` : "");
 }
 function onTextClick(e) {
-  const a = e.target.closest("a.iref"); if (a) { e.preventDefault(); goUnit(a.dataset.u); return; }
+  const a = e.target.closest("a.iref"); if (a) return;
   if (e.target.closest(".out a, a")) return;
   const m = e.target.closest("mark.ph"); if (m) { openPanel(m.dataset.ph, m.dataset.text); return; }
   const u = e.target.closest(".u.hl"); if (u) openPanel(u.dataset.hl);
@@ -664,7 +664,13 @@ function checkLink(l, units) {
   if (l.dst.sure === false) return { ok: false, why: "Văn bản đích được đối chiếu theo tên, kho có nhiều phiên bản cùng tên" };
   if (!l.dst.unit) return { ok: true, why: "Văn bản đích xác định theo số hiệu" };
   const has = units.some(u => u.id === l.dst.unit);
-  if (!has) return { ok: false, why: "Không tìm thấy " + LP.unitLabel({ id: l.dst.unit, t: "x" }) + " trong toàn văn văn bản đích" };
+  if (!has) {
+    const target = byId[l.dst.doc], complete = !!(target && target.nUnits > 0 && units.length === target.nUnits);
+    const why = "Không tìm thấy " + LP.unitLabel({ id: l.dst.unit, t: "x" }) + " trong toàn văn văn bản đích";
+    return complete
+      ? { ok: false, reject: true, why: why + " (đã đối chiếu toàn văn đầy đủ)" }
+      : { ok: false, why: why + " (chưa đủ dữ liệu để tự bác bỏ)" };
+  }
   if (l.type === "sua-doi") {
     if (l.note) return { ok: true, why: "Sửa tên điều; đơn vị đích có trong toàn văn" };
     if (!l.newText) return { ok: false, why: "Không thấy nội dung mới trong ngoặc kép" };
@@ -682,20 +688,28 @@ function checkLink(l, units) {
 async function autoCheck(filterFn) {
   const s = await getDocs(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), limit(3000)));
   const ls = s.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(l => !filterFn || filterFn(l));
-  const ops = []; let ok = 0, bad = 0;
+  const ops = []; let ok = 0, rejected = 0, bad = 0;
   for (const l of ls) {
     let units = [];
     if (l.dst.doc && byId[l.dst.doc]) { try { units = await loadUnits(l.dst.doc); } catch (e) { } }
-    const r = checkLink(l, units);
-    if (r.ok) { ok++; ops.push(b => b.update(doc(db, C_LINKS, l.id), { status: "xac-nhan", reviewedBy: "kiểm tra tự động", reviewedAt: Date.now(), check: { ok: true, why: r.why, at: Date.now() } })); }
-    else { bad++; ops.push(b => b.update(doc(db, C_LINKS, l.id), { check: { ok: false, why: r.why, at: Date.now() } })); }
+    const r = checkLink(l, units), at = Date.now();
+    if (r.ok) {
+      ok++;
+      ops.push(b => b.update(doc(db, C_LINKS, l.id), { status: "xac-nhan", reviewedBy: "kiểm tra tự động", reviewedAt: at, check: { ok: true, decision: "xac-nhan", why: r.why, at } }));
+    } else if (r.reject) {
+      rejected++;
+      ops.push(b => b.update(doc(db, C_LINKS, l.id), { status: "bac-bo", reviewedBy: "kiểm tra tự động", reviewedAt: at, check: { ok: false, decision: "bac-bo", why: r.why, at } }));
+    } else {
+      bad++;
+      ops.push(b => b.update(doc(db, C_LINKS, l.id), { check: { ok: false, decision: "can-xem", why: r.why, at } }));
+    }
   }
   await commit(ops);
-  return { ok, bad };
+  return { ok, rejected, bad };
 }
 
 // ───────── Duyệt liên kết ─────────
-async function renderReview() {
+async function renderReview(runAutomatic = true) {
   if (!role.editor) { main.innerHTML = `<div class="card">Cần tài khoản quản trị hoặc biên mục.</div>`; return; }
   main.innerHTML = `<p class="muted pad">Đang tải…</p>`;
   const s = await getDocs(query(collection(db, C_LINKS), where("status", "==", "de-xuat"), limit(3000)));
@@ -706,7 +720,7 @@ async function renderReview() {
   const open = (docId, u) => `href="#/vb/${encodeURIComponent(docId)}/${encodeURIComponent(u || "")}" target="_blank" rel="noopener"`;
   main.innerHTML = `<h2 class="sec-title">LIÊN KẾT CHỜ XÁC NHẬN</h2>
   <div class="card" style="margin-bottom:12px"><p style="margin:0 0 8px">Mỗi khi nạp văn bản, web tự dò liên kết rồi <b>tự kiểm tra</b> từng liên kết với toàn văn văn bản đích (đơn vị có tồn tại không, nội dung mới có đúng số khoản/điểm không, cụm từ bị thay có trong điều khoản không). Đạt thì tự xác nhận; không đạt thì nằm ở mục 1 kèm lý do. Mục 2 là liên kết tới văn bản chưa có trong kho: không cần làm gì, khi nạp văn bản đó web tự nối và tự kiểm tra.</p>
-  <div class="row"><button class="btn primary" id="runCheck">Chạy kiểm tra tự động lại</button><span class="muted" id="ckMsg"></span></div></div>
+  <div class="row"><button class="btn primary" id="runCheck">Rà soát lại ngay</button><span class="muted" id="ckMsg">Mục cần xem lại sẽ được tự rà soát khi mở trang.</span></div></div>
   <h3 style="color:var(--navy)">1. Cần xem lại (${need.length})</h3>
   ${need.length ? `<table class="t"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th>Lý do máy chưa xác nhận</th><th style="width:170px">Quyết định</th></tr></thead><tbody>${need.map(l => `<tr>
     <td>${esc(T[l.type].name)}</td>
@@ -721,13 +735,26 @@ async function renderReview() {
       <a class="btn sm" href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(nm)}" target="_blank" rel="noopener">Tìm văn bản này ↗</a></div>
       <table class="t" style="margin-top:6px"><thead><tr><th>Loại</th><th>Tại văn bản nguồn</th><th>Đơn vị đích</th><th style="width:90px"></th></tr></thead><tbody>${arr.map(l => `<tr><td>${esc(T[l.type].name)}</td><td><a ${open(l.src.doc, l.src.unit)}>${esc(lab(l.src.unit))} · ${esc(short(byId[l.src.doc]))} ↗</a></td><td>${esc(lab(l.dst.unit))}</td><td><button class="btn sm no" data-st="bac-bo" data-l="${l.id}" title="Loại liên kết sai">✕ Bác bỏ</button></td></tr>`).join("")}</tbody></table></div>`;
   }).join("") || `<p class="muted">Không có.</p>`}`;
-  $("#runCheck").onclick = async () => { $("#ckMsg").textContent = "Đang kiểm tra…"; const r = await autoCheck(); $("#ckMsg").textContent = `Đã tự xác nhận ${r.ok}; còn ${r.bad} cần xem.`; pendingCount(); setTimeout(renderReview, 1200); };
+  $("#runCheck").onclick = async () => { $("#runCheck").disabled = true; $("#ckMsg").textContent = "Đang rà soát…"; try { const r = await autoCheck(l => !!l.dst.doc); $("#ckMsg").textContent = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`; pendingCount(); await renderReview(false); } catch (err) { $("#ckMsg").textContent = "Không rà soát được: " + err.message; $("#runCheck").disabled = false; } };
   main.onclick = async e => {
     const b = e.target.closest("button[data-st]"); if (!b || !location.hash.startsWith("#/cho-duyet")) return;
     b.disabled = true;
     try { await setStatus(b.dataset.l, b.dataset.st); b.closest("tr").remove(); pendingCount(); }
     catch (err) { toast("Lỗi: " + err.message); b.disabled = false; }
   };
+  if (runAutomatic) {
+    $("#runCheck").disabled = true;
+    $("#ckMsg").textContent = "Đang tự rà soát các liên kết có văn bản đích…";
+    try {
+      const r = await autoCheck(l => !!l.dst.doc);
+      $("#ckMsg").textContent = `Đã xác nhận ${r.ok}, bác bỏ ${r.rejected}; ${r.bad} còn cần xem thủ công.`;
+      pendingCount();
+      await renderReview(false);
+    } catch (err) {
+      $("#ckMsg").textContent = "Không rà soát được: " + err.message;
+      $("#runCheck").disabled = false;
+    }
+  }
 }
 
 // ───────── Đăng nhập ─────────
