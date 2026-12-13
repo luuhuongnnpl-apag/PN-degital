@@ -23,6 +23,58 @@ function toast(msg, ms = 3500) { const t = $("#toast"); t.textContent = msg; t.h
 function hash(s) { let a = 0x811c9dc5, b = 0x01000193 ^ 0x5bd1e995; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); } return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0"); }
 const docIdOf = sh => sh ? sh.replace(/\//g, "-").replace(/\s+/g, "") : "vb-" + Date.now().toString(36);
 const TINH_TRANG = { "chua": "Chưa kiểm chứng hiệu lực", "con": "Còn hiệu lực", "mot-phan": "Hết hiệu lực một phần", "het": "Hết hiệu lực" };
+
+// Nhãn tra cứu theo số hiệu, không suy diễn tình trạng hiệu lực hoặc liên kết pháp lý.
+const LAND_TOPICS = {
+  "31/2024/QH15": "Luật nền; quyền và nghĩa vụ; quản lý đất đai; giao đất; cho thuê đất; chuyển mục đích; thu hồi đất; đăng ký đất đai; giá đất",
+  "43/2024/QH15": "Sửa đổi bổ sung; hiệu lực thi hành",
+  "47/2026/QH16": "Luật nền; luật mới; chuyển tiếp; giao đất; cho thuê đất; thu hồi đất; giá đất; đăng ký đất đai",
+  "29/2026/QH16": "Xử lý vi phạm; dự án tồn đọng; cơ chế đặc thù",
+  "254/2025/QH15": "Cơ chế đặc thù; tổ chức thi hành; tháo gỡ vướng mắc",
+  "49/2026/NĐ-CP": "Hướng dẫn nghị quyết; giao đất; cho thuê đất; thẩm quyền; thủ tục đất đai",
+  "50/2026/NĐ-CP": "Tài chính đất đai; tiền sử dụng đất; tiền thuê đất",
+  "230/2025/NĐ-CP": "Tài chính đất đai; miễn giảm; tiền sử dụng đất; tiền thuê đất",
+  "226/2025/NĐ-CP": "Sửa đổi bổ sung; hướng dẫn thi hành",
+  "102/2024/NĐ-CP": "Hướng dẫn thi hành; giao đất; cho thuê đất; chuyển mục đích; quản lý đất đai",
+  "101/2024/NĐ-CP": "Đăng ký đất đai; cấp giấy chứng nhận; điều tra cơ bản; hệ thống thông tin đất đai; sổ đỏ",
+  "103/2024/NĐ-CP": "Tài chính đất đai; tiền sử dụng đất; tiền thuê đất",
+  "88/2024/NĐ-CP": "Thu hồi đất; bồi thường; hỗ trợ; tái định cư",
+  "71/2024/NĐ-CP": "Giá đất; định giá đất; bảng giá đất",
+  "151/2025/NĐ-CP": "Thẩm quyền; phân cấp; phân quyền; chính quyền địa phương hai cấp",
+  "123/2024/NĐ-CP": "Xử lý vi phạm; xử phạt vi phạm hành chính",
+  "281/2026/NĐ-CP": "Xử lý vi phạm; xử phạt vi phạm hành chính; sửa đổi bổ sung",
+  "133/VBHN-VPQH": "Văn bản hợp nhất; luật nền",
+  "46/VBHN-BNNMT": "Văn bản hợp nhất; hướng dẫn thi hành"
+};
+function landTopics(m) {
+  const key = deacc(m.soHieu).replace(/\s+/g, "");
+  const number = Object.keys(LAND_TOPICS).find(k => deacc(k) === key);
+  if (number === "47/2026/QH16" && deacc(m.loai).trim() !== "luat") return [];
+  return number ? LAND_TOPICS[number].split("; ") : [];
+}
+function effectiveField(m) { return m.linhVuc || (landTopics(m).length ? "Đất đai" : ""); }
+function searchKw(m) { return deacc([m.kw, m.loai, m.ten, m.soHieu, m.coQuan, effectiveField(m), ...landTopics(m), (m.ngayBH || "").slice(0,4)].join(" ")); }
+async function persistLandLabels() {
+  if (!role.editor) return;
+  const rows = docs.filter(d => !d.linhVuc && landTopics(d).length);
+  if (!rows.length) return toast("Không còn văn bản đất đai thiếu nhãn.");
+  const button = $("#landLabels");
+  if (button) button.disabled = true;
+  try {
+    for (let i=0; i<rows.length; i+=400) {
+      const batch = writeBatch(db);
+      for (const d of rows.slice(i,i+400)) batch.update(doc(db,C_DOCS,d.id), {linhVuc:"Đất đai",kw:searchKw(d),updatedAt:Date.now()});
+      await batch.commit();
+    }
+    await loadDocs(true);
+    renderHome();
+    toast("Đã lưu nhãn Đất đai cho "+rows.length+" văn bản.");
+  } catch (e) {
+    toast("Chưa lưu hết nhãn: "+e.message);
+    if (button) button.disabled = false;
+  }
+}
+
 const T = LP.TYPES;
 const COLOR = { "sua-doi": "", "bo-sung": "", "thay-cum-tu": "", "bai-bo": "red", "bo-cum-tu": "red", "het-hieu-luc": "red", "huong-dan": "green", "dan-chieu": "blue" };
 const RANK = { "bai-bo": 5, "het-hieu-luc": 5, "sua-doi": 4, "bo-sung": 4, "huong-dan": 2, "dan-chieu": 1 };
@@ -101,7 +153,8 @@ async function pendingCount() {
 // Lưu văn bản + dò liên kết + đối chiếu các liên kết đang chờ văn bản này
 async function saveDoc(id, meta, units, extra) {
   const old = byId[id];
-  const kw = deacc([meta.loai, meta.ten, meta.soHieu, meta.coQuan, extra.linhVuc, (meta.ngayBH || "").slice(0, 4)].join(" "));
+  extra = { ...extra, linhVuc: extra.linhVuc || effectiveField(meta) };
+  const kw = deacc([meta.loai, meta.ten, meta.soHieu, meta.coQuan, extra.linhVuc, ...landTopics(meta), (meta.ngayBH || "").slice(0, 4)].join(" "));
   const rec = clean(Object.assign({}, meta, extra, { kw, nUnits: units.length, updatedAt: Date.now(), updatedBy: (user && user.email) || "" }, old ? {} : { createdAt: Date.now() }));
   // tách phần ≤ ~600 KB
   const parts = []; let cur = [], size = 0;
@@ -205,7 +258,7 @@ let ftState = null;
 function renderHome() {
   const loais = [...new Set(docs.map(d => d.loai).filter(Boolean))].sort();
   const years = [...new Set(docs.map(d => (d.ngayBH || "").slice(0, 4)).filter(Boolean))].sort().reverse();
-  const lvs = [...new Set(docs.map(d => d.linhVuc).filter(Boolean))].sort();
+  const lvs = [...new Set(docs.map(effectiveField).filter(Boolean))].sort();
   const cnt = {}; docs.forEach(d => cnt[d.loai || "Khác"] = (cnt[d.loai || "Khác"] || 0) + 1);
   main.innerHTML = `
   <div class="hero"><img src="../assets/logo.png" alt="" width="58" height="58" style="border-radius:50%;background:#fff;border:3px solid var(--navy)"><div><h1>THƯ VIỆN PHÁP LUẬT - PN</h1><p>TOÀN VĂN · LIÊN KẾT SỬA ĐỔI, BỔ SUNG, HƯỚNG DẪN GIỮA CÁC VĂN BẢN</p></div></div>
@@ -221,7 +274,7 @@ function renderHome() {
   <aside class="side">
     <div class="card"><h3>KHO VĂN BẢN</h3><dl class="stats"><dt>Tổng số văn bản</dt><dd>${docs.length}</dd>${Object.entries(cnt).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>
     <div class="card"><h3>CÁCH ĐỌC</h3><p class="muted" style="margin:0">Mở văn bản: phần <b style="background:var(--hl)">bôi vàng</b> đã được sửa đổi, bổ sung; <b style="background:var(--hl-red)">đỏ</b> bị bãi bỏ; <b style="background:var(--hl-green)">xanh lá</b> được quy định chi tiết. Bấm vào phần bôi màu để xem điều khoản liên quan. Tab <b>Bản cập nhật</b> hiển thị nội dung đã thay bằng quy định mới.</p></div>
-    <div class="card ed-only"><h3>QUẢN TRỊ</h3><div class="row"><a class="btn sm primary" href="#/them">＋ Thêm văn bản</a><a class="btn sm" href="#/cho-duyet">Liên kết chờ xác nhận</a><button class="btn sm" id="reAll">Dò lại toàn bộ liên kết</button></div><p class="muted" id="reMsg"></p></div>
+    <div class="card ed-only"><h3>QUẢN TRỊ</h3><div class="row"><a class="btn sm primary" href="#/them">＋ Thêm văn bản</a><a class="btn sm" href="#/cho-duyet">Liên kết chờ xác nhận</a><button class="btn sm" id="reAll">Dò lại toàn bộ liên kết</button><button class="btn sm" id="landLabels">Lưu nhãn Đất đai (${docs.filter(d => !d.linhVuc && landTopics(d).length).length})</button></div><p class="muted" id="reMsg"></p></div>
   </aside></div>`;
   if (ftState) { $("#q").value = ftState.q; $("#fLoai").value = ftState.loai; $("#fNam").value = ftState.nam; $("#fLv").value = ftState.lv; $("#fTt").value = ftState.tt; $("#fFull").checked = ftState.full; }
   const run = () => homeResults();
@@ -229,16 +282,17 @@ function renderHome() {
   ["#fLoai", "#fNam", "#fLv", "#fTt", "#fFull"].forEach(s => $(s).onchange = run);
   $("#q").oninput = () => { if (!$("#fFull").checked) run(); };
   const ra = $("#reAll"); if (ra) ra.onclick = relinkAll;
+  const ll = $("#landLabels"); if (ll) ll.onclick = persistLandLabels;
   run();
 }
 async function homeResults() {
   const st = ftState = { q: $("#q").value.trim(), loai: $("#fLoai").value, nam: $("#fNam").value, lv: $("#fLv").value, tt: $("#fTt").value, full: $("#fFull").checked };
-  let list = docs.filter(d => (!st.loai || d.loai === st.loai) && (!st.nam || (d.ngayBH || "").startsWith(st.nam)) && (!st.lv || d.linhVuc === st.lv) && (!st.tt || (d.tinhTrang || "chua") === st.tt));
+  let list = docs.filter(d => (!st.loai || d.loai === st.loai) && (!st.nam || (d.ngayBH || "").startsWith(st.nam)) && (!st.lv || effectiveField(d) === st.lv) && (!st.tt || (d.tinhTrang || "chua") === st.tt));
   const res = $("#res");
   const terms = deacc(st.q).split(/\s+/).filter(Boolean);
-  const card = (d, snip) => `<a class="doc" href="#/vb/${encodeURIComponent(d.id)}"><div class="t">${esc(full(d))}</div><div class="m">${esc(d.soHieu || "")}${d.ngayBH ? " · ban hành " + fmtD(d.ngayBH) : ""}${d.hieuLucTu ? " · hiệu lực " + fmtD(d.hieuLucTu) : ""}${d.coQuan ? " · " + esc(d.coQuan) : ""}</div><div class="m"><span class="tag ${d.tinhTrang || "chua"}">${TINH_TRANG[d.tinhTrang || "chua"]}</span>${d.linhVuc ? `<span class="tag">${esc(d.linhVuc)}</span>` : ""}${d.access !== "cong-khai" ? `<span class="tag">Nội bộ</span>` : ""}</div>${snip || ""}</a>`;
+  const card = (d, snip) => `<a class="doc" href="#/vb/${encodeURIComponent(d.id)}"><div class="t">${esc(full(d))}</div><div class="m">${esc(d.soHieu || "")}${d.ngayBH ? " · ban hành " + fmtD(d.ngayBH) : ""}${d.hieuLucTu ? " · hiệu lực " + fmtD(d.hieuLucTu) : ""}${d.coQuan ? " · " + esc(d.coQuan) : ""}</div><div class="m"><span class="tag ${d.tinhTrang || "chua"}">${TINH_TRANG[d.tinhTrang || "chua"]}</span>${effectiveField(d) ? `<span class="tag">${esc(effectiveField(d))}</span>` : ""}${d.access !== "cong-khai" ? `<span class="tag">Nội bộ</span>` : ""}</div>${snip || ""}</a>`;
   if (!st.full || !terms.length) {
-    if (terms.length) list = list.filter(d => terms.every(t => (d.kw || "").includes(t)));
+    if (terms.length) list = list.filter(d => terms.every(t => searchKw(d).includes(t)));
     res.innerHTML = list.length ? list.map(d => card(d)).join("") : `<div class="card muted">${docs.length ? "Không có văn bản phù hợp." : "Kho chưa có văn bản." + (role.editor ? ` <a href="#/them">Thêm văn bản đầu tiên</a>.` : "")}</div>`;
     return;
   }
@@ -304,7 +358,7 @@ async function renderDoc(id, unitTarget) {
     <div class="row" style="justify-content:space-between"><a href="#/" class="muted">← Danh sách văn bản</a>
       <span class="row ed-only"><button class="btn sm" id="edMeta">Sửa thông tin</button><button class="btn sm" id="reOne">Dò lại liên kết</button><a class="btn sm" href="#/them/${encodeURIComponent(id)}">Nạp lại toàn văn</a><button class="btn sm no" id="delDoc">Xóa khỏi thư viện</button></span></div>
     <h1>${esc(full(d))}</h1>
-    <div class="vb-meta"><span>Số hiệu: <b>${esc(d.soHieu || "—")}</b></span><span>Cơ quan: <b>${esc(d.coQuan || "—")}</b></span><span>Ban hành: <b>${fmtD(d.ngayBH) || "—"}</b></span><span>Hiệu lực từ: <b>${fmtD(d.hieuLucTu) || "—"}</b></span><span>Tình trạng: <span class="tag ${d.tinhTrang || "chua"}">${TINH_TRANG[d.tinhTrang || "chua"]}</span></span>${d.linhVuc ? `<span>Lĩnh vực: <b>${esc(d.linhVuc)}</b></span>` : ""}${d.nguon ? `<span><a href="${esc(d.nguon)}" target="_blank" rel="noopener">Văn bản gốc ↗</a></span>` : ""}</div>
+    <div class="vb-meta"><span>Số hiệu: <b>${esc(d.soHieu || "—")}</b></span><span>Cơ quan: <b>${esc(d.coQuan || "—")}</b></span><span>Ban hành: <b>${fmtD(d.ngayBH) || "—"}</b></span><span>Hiệu lực từ: <b>${fmtD(d.hieuLucTu) || "—"}</b></span><span>Tình trạng: <span class="tag ${d.tinhTrang || "chua"}">${TINH_TRANG[d.tinhTrang || "chua"]}</span></span>${effectiveField(d) ? `<span>Lĩnh vực: <b>${esc(effectiveField(d))}</b></span>` : ""}${landTopics(d).length ? `<span>Chủ đề: ${esc(landTopics(d).join(" · "))}</span>` : ""}${d.nguon ? `<span><a href="${esc(d.nguon)}" target="_blank" rel="noopener">Văn bản gốc ↗</a></span>` : ""}</div>
     ${hl.map(l => `<p class="cons-note red" style="margin:6px 0 0">⚠ ${esc(T[l.type].rev)} ${esc(short(byId[l.src.doc]))} (${esc(LP.unitLabel({ id: l.src.unit, t: "x" }))})${l.status === "de-xuat" ? " — máy đề xuất, chưa xác nhận" : ""}</p>`).join("")}
     <div id="metaForm"></div>
     <div class="tabs" role="tablist"><button data-tab="tv" class="${view.tab === "tv" ? "on" : ""}">Toàn văn</button><button data-tab="cn" class="${view.tab === "cn" ? "on" : ""}">Bản cập nhật</button><button data-tab="ld" class="${view.tab === "ld" ? "on" : ""}">Lược đồ liên kết</button></div>
@@ -543,13 +597,13 @@ function metaForm(d) {
   $("#metaForm").innerHTML = `<div class="card" style="margin-top:10px"><div class="form-grid">${metaFields(d)}</div><div class="row" style="margin-top:8px"><button class="btn primary" id="mfSave">Lưu thông tin</button><button class="btn ghost" id="mfX">Hủy</button></div></div>`;
   $("#mfX").onclick = () => $("#metaForm").innerHTML = "";
   $("#mfSave").onclick = async () => {
-    const v = readMeta(); v.kw = deacc([v.loai, v.ten, v.soHieu, v.coQuan, v.linhVuc, (v.ngayBH || "").slice(0, 4)].join(" "));
+    const v = readMeta(); v.kw = deacc([v.loai, v.ten, v.soHieu, v.coQuan, v.linhVuc, ...landTopics(v), (v.ngayBH || "").slice(0, 4)].join(" "));
     await updateDoc(doc(db, C_DOCS, d.id), clean(Object.assign(v, { updatedAt: Date.now() })));
     Object.assign(byId[d.id], v); toast("Đã lưu thông tin."); renderDoc(d.id);
   };
 }
 function metaFields(m) {
-  const lv = [...new Set(docs.map(d => d.linhVuc).filter(Boolean))];
+  const lv = [...new Set(docs.map(effectiveField).filter(Boolean))];
   return `<label>Loại văn bản<input id="mLoai" value="${esc(m.loai)}"></label>
   <label class="wide">Tên / trích yếu<input id="mTen" value="${esc(m.ten)}"></label>
   <label>Số hiệu<input id="mSo" value="${esc(m.soHieu)}"></label>
@@ -557,7 +611,7 @@ function metaFields(m) {
   <label>Ngày ban hành<input id="mNgay" type="date" value="${esc(m.ngayBH)}"></label>
   <label>Hiệu lực từ<input id="mHl" type="date" value="${esc(m.hieuLucTu)}"></label>
   <label>Tình trạng hiệu lực (đã kiểm chứng)<select id="mTt">${Object.entries(TINH_TRANG).map(([k, v]) => `<option value="${k}" ${(m.tinhTrang || "chua") === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-  <label>Lĩnh vực<input id="mLv" list="lvList" value="${esc(m.linhVuc || "")}"><datalist id="lvList">${lv.map(x => `<option value="${esc(x)}">`).join("")}</datalist></label>
+  <label>Lĩnh vực<input id="mLv" list="lvList" value="${esc(effectiveField(m))}"><datalist id="lvList">${lv.map(x => `<option value="${esc(x)}">`).join("")}</datalist></label>
   <label>Mức truy cập<select id="mAc"><option value="cong-khai" ${m.access !== "noi-bo" ? "selected" : ""}>Công khai</option><option value="noi-bo" ${m.access === "noi-bo" ? "selected" : ""}>Nội bộ (cần đăng nhập)</option></select></label>
   <label class="wide">Đường dẫn văn bản gốc (Google Drive, cổng thông tin…)<input id="mNg" value="${esc(m.nguon || "")}" placeholder="https://drive.google.com/…"></label>`;
 }
